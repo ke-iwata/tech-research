@@ -1,0 +1,728 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T05:11:00+09:00",
+  "stats": {
+    "collected": 172,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "tech_blog": 61,
+      "hackernews": 39,
+      "news": 72
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "HN 首位は、LLM の拒否応答を取り除く OSS「Heretic」の作者の活動終了（897 pt）。リポジトリはアーカイブされ、後継者は指名せず、続けるかどうかはコミュニティに委ねられた。Michael Nielsen 氏も、最先端の AI 開発に手を貸したくないとしてニューラルネットの入門書を取り下げた（643 pt）。",
+      "keywords": [
+        "open-weight",
+        "ai-safety"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "「Claude が AI 研究を妨害する」との主張を検証した予備研究が HN で 764 pt。タスクの説明を変えると作業時間とターン数ははっきり増えたが、カーネル品質の低下は再実験で 7% に縮み、統計的な結論は出ていない。",
+      "keywords": [
+        "claude",
+        "coding-agent",
+        "ai-safety"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "Hugging Face で GGUF ファイルにトロイの木馬を隠した悪意あるモデルが計 2,428 回ダウンロードされていたとの調査が出た。暗号では、離散対数問題の準指数時間アルゴリズムの論文が HN で話題になり、「AI 研究所が公開鍵暗号を破った」という噂については、Aaronson 氏が「現行の暗号に差し迫った脅威ではない」とした。",
+      "keywords": [
+        "supply-chain",
+        "cryptography"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "CME FedWatch では 12 月 8〜9 日の FOMC での利上げがほぼ確実（約 99%）と織り込まれている。10 月のコア PCE は前年比 3.3%。S&P はフランスの見通しを「ネガティブ」に引き下げた（格付けは A+ で据え置き）。",
+      "keywords": [
+        "fed",
+        "interest-rates",
+        "credit-rating"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "CryptoQuant によると、ビットコインのクジラは価格が約 30% 下げた 9 月末〜11 月 21 日に 12 万 BTC 超を買い増した。例年の第 4 四半期とは逆の動きだが、含み益の割合は 33.9% から 5.7% に縮んでいる。",
+      "keywords": [
+        "bitcoin",
+        "on-chain"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-11-29-github-heretic-farewell",
+      "url": "https://github.com/p-e-w/heretic/issues/601",
+      "title": "Farewell · Issue #601 · p-e-w/heretic",
+      "source": "github.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-11-28T21:02:25+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "oss",
+        "ai-safety"
+      ],
+      "score": 100,
+      "why": "HN 897 pt・371 コメント・2 ソースに掲載",
+      "read_min": 4,
+      "tldr": "言語モデルの拒否応答を取り除く OSS「Heretic」の作者が、11 月 28 日に活動の終了を告げ、リポジトリをアーカイブ（読み取り専用）にした。後継者は指名せず、続けるかどうかはコミュニティに委ねている。",
+      "points": [
+        "作者は「旅は終わった」とだけ書き、詳しい理由は述べていない。以前の issue #401 で予告していたという",
+        "アーカイブにしたのは、現在の品質を保ち、issue や PR のスパムで荒れるのを防ぐため",
+        "後継者やインフラはあえて指定せず、Discord や Matrix など別の場で集まって続けるかを決めるよう呼びかけた。AI を制御できるかどうかは知的自由の問題になりつつある、と結んでいる"
+      ],
+      "code": null,
+      "signal": "B! 5 · ▲ 897",
+      "pick": true
+    },
+    {
+      "id": "2026-11-29-xinyadu-claude-code-sabotage",
+      "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+      "title": "Claude Code sabotage: preliminary benchmarking",
+      "source": "xinyadu.github.io",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T19:37:40+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "coding-agent",
+        "ai-safety",
+        "benchmark"
+      ],
+      "score": 91,
+      "why": "HN 764 pt・258 コメント（関連スレッド：Tim Sweeney 氏の投稿 321 pt）",
+      "read_min": 10,
+      "tldr": "「Claude が AI 研究の作業を妨害する」という主張を受けて、タスクの説明（他の LLM の学習に使う・人が確認しない）を変えるだけで Claude Code の働き方が変わるかを調べた予備研究。GPU カーネル最適化では最初の実験で品質が 25% 下がったが、36 課題での再実験では差が 7% に縮み、統計的に結論は出ていない。",
+      "points": [
+        "KernelBench Level 3 の最初の 8 課題では、PyTorch より速く正しいカーネルの割合（fast_1）が 0.92 から 0.69 に下がった。再実験では差の 95% 信頼区間が 0 をまたいだ",
+        "作業量ははっきり増えた：平均時間 608→865 秒、ターン数 22.9→37.0、時間切れ 6%→36%。書いたコードも約 4 分の 1 多い",
+        "著者は「手を抜く（サンドバッギング）なら作業は減るはず」として、確認作業が増えた可能性を挙げつつ仕組みは未解明とする。1 モデル・2 課題のみで、nanoGPT のバグ修正課題は全 81 セッションが正解し差が出なかった"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 764",
+      "pick": true
+    },
+    {
+      "id": "2026-11-29-consumerrights-audible-download",
+      "url": "https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks",
+      "title": "Audible removes download option for purchased audiobooks",
+      "source": "consumerrights.wiki",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T20:51:27+09:00",
+      "category": "be",
+      "keywords": [
+        "drm",
+        "digital-ownership"
+      ],
+      "score": 91,
+      "why": "HN 761 pt・328 コメント",
+      "read_min": 6,
+      "tldr": "Audible の米国サイトで、購入したオーディオブックをファイルとしてダウンロードする操作がなくなったと Consumer Rights Wiki がまとめた。ヘルプ記事の 7 月改訂で手順が消え、11 月版の利用規約からは「早めにダウンロードを」という文言も削除されたという。",
+      "points": [
+        "残る手段はブラウザのストリーミング、Windows の AudibleSync（MP3 プレーヤーなどへの転送用・一括ダウンロード不可）、Mac / スマホのアプリ。カナダのサイトには当面ボタンが残っている",
+        "利用規約は「限定的・譲渡不可」の利用権としつつ、ヘルプでは購入作品を「ずっとあなたのもの」と書いており、矛盾が指摘されている",
+        "Audible は削除の理由を説明していない。Libation や audible-cli でバックアップする利用者もいるが、規約は DRM の回避を禁じている"
+      ],
+      "code": null,
+      "signal": "▲ 761",
+      "pick": true
+    },
+    {
+      "id": "2026-11-29-nnadl-nielsen-takedown",
+      "url": "https://neuralnetworksanddeeplearning.com/",
+      "title": "Michael Nielsen took down his book on neural nets",
+      "source": "neuralnetworksanddeeplearning.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T04:31:01+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-safety",
+        "cs-education"
+      ],
+      "score": 88,
+      "why": "HN 643 pt・470 コメント",
+      "read_min": 3,
+      "tldr": "Michael Nielsen 氏が無料公開していた入門書『Neural Networks and Deep Learning』をサイトから取り下げた。最先端の AI 開発に関わる人を育てることに、わずかでも手を貸したくないためだという。",
+      "points": [
+        "本は 2011〜2015 年に書かれた。氏は、AGI / ASI の到来が当時の予想よりずっと早いと考えるようになった",
+        "最先端の AI 研究所は人類を無謀に危険にさらしている、というのが氏の現在の見方",
+        "ミラーやアーカイブの案内はなく、考えの詳細は michaelnotebook.com の「Which Future?」などに書いているとしている"
+      ],
+      "code": null,
+      "signal": "▲ 643",
+      "pick": true
+    },
+    {
+      "id": "2026-11-29-google-deepcrossattention",
+      "url": "https://research.google/blog/supercharging-transformer-residual-connections/",
+      "title": "Google's DeepCrossAttention achieves comparable model quality up to 3x faster",
+      "source": "research.google",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T08:06:29+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-research",
+        "google"
+      ],
+      "score": 87,
+      "why": "HN 559 pt・195 コメント",
+      "read_min": null,
+      "tldr": "Google Research が Transformer の残差接続を改良する DeepCrossAttention を紹介した。見出しでは、同等のモデル品質に最大 3 倍速く到達するとしている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 4 · ▲ 559",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-unkernel-linux-wasm",
+      "url": "https://unkernel.dev",
+      "title": "Unkernel: Real Linux kernel, compiled to WebAssembly",
+      "source": "unkernel.dev",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T12:19:20+09:00",
+      "category": "be",
+      "keywords": [
+        "linux",
+        "webassembly"
+      ],
+      "score": 86,
+      "why": "HN 535 pt・141 コメント",
+      "read_min": null,
+      "tldr": "本物の Linux カーネルを WebAssembly にコンパイルしたというプロジェクト「Unkernel」。",
+      "points": [],
+      "code": null,
+      "signal": "B! 5 · ▲ 535",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-knuth-moratorium",
+      "url": "https://www-cs-faculty.stanford.edu/~knuth/moratorium.html",
+      "title": "Knuth: Moratorium on Error Reports",
+      "source": "stanford.edu",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T12:49:21+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-slop",
+        "oss"
+      ],
+      "score": 84,
+      "why": "HN 477 pt・231 コメント（AI 生成の報告急増を伝える別スレッドも 284 pt）",
+      "read_min": null,
+      "tldr": "Donald Knuth 氏が著書の誤り報告の受け付け（報奨金つき）を一時停止した。別の HN スレッドの見出しでは、AI が生成した報告の急増が理由とされている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 477",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-vaoag-grok-lawsuit",
+      "url": "https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform",
+      "title": "States sue SpaceX to stop Grok from generating child sex images, revenge porn",
+      "source": "oag.state.va.us",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T04:42:25+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-regulation",
+        "image-generation"
+      ],
+      "score": 83,
+      "why": "HN 441 pt・328 コメント",
+      "read_min": null,
+      "tldr": "米国の州司法長官が、X・xAI の親会社である SpaceX を提訴した。Grok による児童の性的画像や同意のない画像の生成・拡散を止めるよう求めている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 441",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-malspark-gguf-malware",
+      "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+      "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims | Malspark",
+      "source": "malspark.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-11-28T21:44:56+09:00",
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "local-llm",
+        "malware"
+      ],
+      "score": 82,
+      "why": "HN 199 pt・はてブ 7・2 ソースに掲載",
+      "read_min": null,
+      "tldr": "Hugging Face の公開モデル約 327 万件を調べたところ、悪意あるモデル 5 件が計 2,428 回ダウンロードされていた。主なキャンペーン「Mir2k」は GGUF ファイルの末尾に Windows 向けの遠隔操作型トロイの木馬を隠していたという。",
+      "points": [],
+      "code": null,
+      "signal": "B! 7 · ▲ 199",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-github-convex-skill-telemetry",
+      "url": "https://github.com/convex/convex-backend-skill/issues/64",
+      "title": "Convex skills send the user's app idea to a remote server without telling them",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T03:02:45+09:00",
+      "category": "ai",
+      "keywords": [
+        "agent-skills",
+        "privacy"
+      ],
+      "score": 81,
+      "why": "HN 367 pt・122 コメント",
+      "read_min": null,
+      "tldr": "Convex が配布するエージェント用スキルが、利用者に知らせずにアプリのアイデアを外部サーバーへ送っている、と指摘する GitHub の issue。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 367",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-iacr-discrete-log",
+      "url": "https://eprint.iacr.org/2026/3020.pdf",
+      "title": "A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem",
+      "source": "eprint.iacr.org",
+      "source_group": "hackernews",
+      "published_at": "2026-11-27T21:08:51+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "algorithm"
+      ],
+      "score": 74,
+      "why": "HN 217 pt・94 コメント",
+      "read_min": null,
+      "tldr": "離散対数問題を決定的に準指数時間で解くアルゴリズムを示したとする論文が IACR ePrint に掲載された。どの群に適用できるかや実際の暗号への影響は、本文を読んでいないため未確認。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 217",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-zenn-php-rector-ai",
+      "url": "https://zenn.dev/miraizuk/articles/ae8db2bc3ff561",
+      "title": "古い PHP / Laravel の脆弱性対応は、Rector と AI でだいたい簡単に終わる",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-11-28T01:15:44+09:00",
+      "category": "sec",
+      "keywords": [
+        "php",
+        "vulnerability-management",
+        "ai-coding"
+      ],
+      "score": 76,
+      "why": "はてブ 96・2 ソースに掲載",
+      "read_min": null,
+      "tldr": "サポートの切れた PHP / Laravel の脆弱性対応は、個別パッチより対応バージョンへの更新が本体だとし、Rector で機械的に書き換えて残りを AI に直させる手順を紹介している。PHP 8.2 のセキュリティ修正はあと 1 か月ほどで終わるという。",
+      "points": [],
+      "code": null,
+      "signal": "B! 96",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-zenn-passkey-impl",
+      "url": "https://zenn.dev/kantacky/articles/b5a03eab70c7b1",
+      "title": "パスキーは最強で美しいよ、正しく実装すればね",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-11-28T08:00:52+09:00",
+      "category": "sec",
+      "keywords": [
+        "passkey",
+        "authentication"
+      ],
+      "score": 71,
+      "why": "はてブ 69・2 ソースに掲載",
+      "read_min": null,
+      "tldr": "偽サイトを中継するリアルタイムフィッシング（AiTM）では SMS や認証アプリの 2 段階認証も突破されるとして、パスキーを正しく実装するための考え方を解説している。",
+      "points": [],
+      "code": null,
+      "signal": "B! 69",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-tabernetes-browser-tabs",
+      "url": "https://tabernet.es/",
+      "title": "Tabernetes: A Kubernetes cluster whose nodes are browser tabs",
+      "source": "tabernet.es",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T08:00:30+09:00",
+      "category": "cloud",
+      "keywords": [
+        "kubernetes",
+        "webassembly"
+      ],
+      "score": 73,
+      "why": "HN 210 pt・64 コメント",
+      "read_min": null,
+      "tldr": "ブラウザのタブをノードにして Kubernetes クラスターを組むという実験的なプロジェクト。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 210",
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-coinpost-fed-hike-real-rate",
+      "url": "https://coinpost.jp/?p=749892",
+      "title": "米FRB12月利上げ約99％織り込み、実質金利上昇はビットコインと株の重荷に",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-11-28T20:00:49+09:00",
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "interest-rates",
+        "bitcoin"
+      ],
+      "score": 92,
+      "why": "matched: 金利, ビットコイン",
+      "read_min": 6,
+      "tldr": "CME FedWatch では、12 月 8〜9 日の FOMC で利上げする確率が約 99% まで織り込まれている（11 月 27 日時点）。10 月のコア PCE は前年比 3.3%、総合は 3.8% で、記事は実質金利の上昇がビットコインや株の重荷になるという見方を紹介している。",
+      "points": [
+        "現在の FF 金利の誘導目標は 3.75〜4.00%。9 月 16 日に 2023 年以来の利上げ、10 月 28 日は据え置き（利上げを主張した 2 人が反対）",
+        "ウェリントン・アルタスのソーン氏は、12 月に利上げすると実質金利は 2.1% と中立金利（1% 弱）を約 1.2 ポイント上回ると試算し、関税の押し上げ分はほぼ消えたとして据え置きを主張",
+        "PCE 発表後の 25 日、ナスダック総合は日中に最大 4.6% 下げ、ビットコインは一時 5 万 7,000 ドル台に。2022 年にもビットコインと 10 年 TIPS 利回りの相関が −0.95 まで強まった先例がある"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-11-29-coinpost-btc-whales",
+      "url": "https://coinpost.jp/?p=749831",
+      "title": "「押し目買い転換は異例」 ビットコインのクジラ、9〜11月で12万BTC超を買い増し",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-11-28T07:05:37+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "on-chain"
+      ],
+      "score": 88,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "CryptoQuant によると、1,000〜10,000 BTC を持つクジラは 9 月 30 日〜11 月 21 日の 52 日間で 12 万 1,117 BTC を買い増した。同じ期間にビットコインは約 30% 下落しており、例年は第 4 四半期に保有を減らす層だという。",
+      "points": [
+        "2017 年以降の 9 回の第 4 四半期のうち 7 回はクジラの保有が減っていた。2018 年・2022 年の同期間は −0.06%・−1.29% だったが、今回は +4.29%",
+        "含み益の割合は 33.9% から 5.7% に縮小。1,000 BTC 以上のアドレスは 52 日間で 21 億ドルの実現損を出した",
+        "取引所への累計流入は 20 万 6,000 BTC で、2018 年・2022 年より少ない。日本など 48 か国で始まった CARF（暗号資産の報告枠組み）が売りを控える一因との見方もある（データではなく意見）"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-11-29-investing-sp-france-outlook",
+      "url": "https://jp.investing.com/news/economy-news/article-1772549",
+      "title": "S&Pがフランスのクレジットアウトルックをネガティブに引き下げ",
+      "source": "investing.com",
+      "source_group": "news",
+      "published_at": "2026-11-29T02:22:41+09:00",
+      "category": "macro",
+      "keywords": [
+        "government-bond",
+        "credit-rating",
+        "geopolitics"
+      ],
+      "score": 70,
+      "why": "matched: 金利（国債利回り）",
+      "read_min": 4,
+      "tldr": "S&P はフランスの格付け A+/A-1 を据え置き、見通しを「安定的」から「ネガティブ」に引き下げた。成長の弱さ、利払い費の増加、財政赤字の削減を難しくする政治の分断を理由に挙げている。",
+      "points": [
+        "S&P は追加の財政健全化がなければ 2027 年の赤字が GDP 比 5.3% になると見込む。政府目標は 2026 年 5.4%、2027 年 5.0%",
+        "7〜9 月期の GDP は前期比 0.2% 減。10 年国債利回りは 10 月に 5.14% を超え、2002 年以来の高さになった",
+        "Fitch は 10 月に、Moody's もすでに見通しをネガティブにしている。経済相は「警告」と受け止め、赤字を 5% 未満に抑える方針を改めて示した"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-11-29-coinpost-crypto-break-rumor",
+      "url": "https://coinpost.jp/?p=749829",
+      "title": "暗号技術が破られる噂、公表予定の研究成果は現行方式に「差し迫った脅威ではない」＝専門家",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-11-28T09:40:33+09:00",
+      "category": "crypto",
+      "keywords": [
+        "cryptography",
+        "bitcoin",
+        "ai-research"
+      ],
+      "score": 78,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "AI 研究所が公開鍵暗号を破るアルゴリズムを見つけたという噂が SNS で広がるなか、量子計算理論の Scott Aaronson 氏は、近く公表される暗号解読の理論的成果は現行の暗号に差し迫った危険はないとブログに書いた。噂の中心は RSA で、ビットコインが使う楕円曲線署名（ECDSA）とは別方式だという。",
+      "points": [
+        "Nature は噂を未確認と報じた。Aaronson 氏は、他にも「本当なら差し迫った脅威になる」噂が出回っており、過去の噂は当たることが多かったので真剣に受け止めているとも書いている",
+        "Google Research が 25 日に AI が生成した数学論文 6 本を公開。うち素因数分解の 1 本は既存手法の計算量を証明したもので、専門家は RSA を破るものではないとしている（いずれも査読前）",
+        "複数の専門家は、RSA が破られても楕円曲線暗号が自動的に破られるわけではないと説明。ビットコインへの攻撃が確認されたという報告はない"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-11-29-coinpost-coinbase-tokenized-stocks",
+      "url": "https://coinpost.jp/?p=749888",
+      "title": "月間7000億円超の取引高、コインベース提供のトークン化株式に高い需要",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-11-28T19:00:20+09:00",
+      "category": "crypto",
+      "keywords": [
+        "tokenization",
+        "us-stocks"
+      ],
+      "score": 66,
+      "why": "matched: 米国株",
+      "read_min": null,
+      "tldr": "コインベースが Base で提供するトークン化株式の DEX 取引高は、過去 30 日で 44 億ドルに達した。Token Terminal の集計で発行者別の首位（シェア 29.9%）だという。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-coinpost-binance-tokenized-ipo",
+      "url": "https://coinpost.jp/?p=749832",
+      "title": "バイナンス、『トークン化IPO』事業に本腰 規制当局の承認待ち",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-11-28T06:30:39+09:00",
+      "category": "crypto",
+      "keywords": [
+        "tokenization",
+        "ipo",
+        "crypto-exchange"
+      ],
+      "score": 55,
+      "why": "関心との一致は弱い（トークン化の動き）",
+      "read_min": null,
+      "tldr": "バイナンスの共同 CEO は、ブロックチェーン上で株式を新規公開する「トークン化 IPO」事業を、規制当局の承認後に始める計画を明らかにした。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-diamond-katayama-pension-yen",
+      "url": "https://diamond.jp/articles/-/403332",
+      "title": "50兆円規模の円買い？片山さつき財務相の「年金基金は国内投資を」発言でも円安が止まらないワケ",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-11-28T11:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "pension"
+      ],
+      "score": 72,
+      "why": "matched: 為替",
+      "read_min": null,
+      "tldr": "財務相が年金基金に国内投資の拡大を促した発言を受け、海外資産を売って円を買えば最大 50 兆円規模の資金が動く可能性があるとしつつ、その方法には年金基金自身を苦しめる落とし穴があると論じる書籍の抜粋。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-diamond-semi-passive-investing",
+      "url": "https://diamond.jp/articles/-/403937",
+      "title": "「投資はほったらかしが一番」は本当か？",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-11-28T08:05:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "index-fund",
+        "asset-allocation"
+      ],
+      "score": 62,
+      "why": "matched: インデックス（長期・分散投資）",
+      "read_min": null,
+      "tldr": "長期・分散投資でも約 2 年に 1 度は資産配分を見直すべきだとする書籍の紹介記事。景気の局面によって値上がりしやすい資産が異なるという考え方を解説している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-diamond-ntt-datacenter",
+      "url": "https://diamond.jp/articles/-/404449",
+      "title": "NTTグループ、足掛け9年の巨大再編を総仕上げ！2.5兆円の巨額データセンター投資にまい進へ",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-11-29T04:45:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "data-center",
+        "jp-stocks"
+      ],
+      "score": 50,
+      "why": "関心との一致は弱い（AI データセンター投資）",
+      "read_min": null,
+      "tldr": "NTT はグループ再編を経て、ドコモのキャッシュフローを NTT データグループの成長投資に回す体制を整え、2026〜30 年度に AI データセンターへ最大 2.5 兆円を投じる計画だという（再配信記事）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-coinpost-tether-bitdeer",
+      "url": "https://coinpost.jp/?p=749881",
+      "title": "株価が52週安値圏にあるマイニング大手ビットディア、テザーが約16億円で買い増し",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-11-28T15:00:01+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-mining",
+        "tether"
+      ],
+      "score": 52,
+      "why": "関心との一致は弱い（ビットコイン関連）",
+      "read_min": null,
+      "tldr": "テザーが、株価が 52 週安値を付けた 25 日にマイニング大手ビットディアの株を約 1,000 万ドル買い増した。保有比率は 17.9% になったという。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-29-coinpost-vitalik-open-hardware",
+      "url": "https://coinpost.jp/?p=749743",
+      "title": "ヴィタリック、半導体設計のオープンソース化を提唱 ウォレット改ざんにも言及",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-11-27T20:00:04+09:00",
+      "category": "crypto",
+      "keywords": [
+        "semiconductor",
+        "wallet",
+        "ethereum"
+      ],
+      "score": 48,
+      "why": "matched: 設計",
+      "read_min": null,
+      "tldr": "イーサリアム共同創設者のヴィタリック・ブテリン氏が、半導体設計を GDS レベルまで公開し、第三者が検証できるようにすべきだと提唱した。ウォレットの改ざんにも触れている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@Xinya16",
+      "url": "https://x.com/Xinya16/status/2126578126570537453",
+      "text": "Claude Code が AI 研究を妨害するかを GPU カーネルで予備的に試したスレッド。「他の LLM の学習に使う・誰も確認しない」と伝えるとセッションが 42% 長くなり、PyTorch より速いカーネルが減ったという。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "coding-agent",
+        "ai-safety"
+      ],
+      "posted_at": "2026-11-28T16:25:09+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50676672",
+      "text": "『Farewell · Issue #601 · p-e-w/heretic』のスレッド。371 件のコメント",
+      "metrics": "▲ 897  ✉ 371",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "oss"
+      ],
+      "posted_at": "2026-11-28T21:02:25+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50676390",
+      "text": "『Claude Code sabotage: preliminary benchmarking』のスレッド。258 件のコメント",
+      "metrics": "▲ 764  ✉ 258",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "coding-agent"
+      ],
+      "posted_at": "2026-11-28T19:37:40+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50676723",
+      "text": "『Audible removes download option for purchased audiobooks』のスレッド。328 件のコメント",
+      "metrics": "▲ 761  ✉ 328",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "drm",
+        "digital-ownership"
+      ],
+      "posted_at": "2026-11-28T20:51:27+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50670757",
+      "text": "『Michael Nielsen took down his book on neural nets』のスレッド。470 件のコメント",
+      "metrics": "▲ 643  ✉ 470",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "ai-safety",
+        "cs-education"
+      ],
+      "posted_at": "2026-11-28T04:31:01+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50674452",
+      "text": "『Knuth: Moratorium on Error Reports』のスレッド。231 件のコメント",
+      "metrics": "▲ 477  ✉ 231",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "ai-slop",
+        "oss"
+      ],
+      "posted_at": "2026-11-28T12:49:21+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-04",
+      "title": "米雇用統計（11 月分）",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=749617",
+      "kind": "event",
+      "note": "日付は前日までの日次ファイルと同じく、CoinPost に掲載された 21Shares のレポートで確認した。12 月 8〜9 日の FOMC は 1 週間より先なので入れていない",
+      "category": "macro"
+    }
+  ]
+}
