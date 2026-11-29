@@ -1,0 +1,671 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T05:12:05+09:00",
+  "stats": {
+    "collected": 165,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 42,
+      "tech_blog": 63,
+      "news": 60
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "Claude の「研究妨害」論争が続く。Epic Games の Tim Sweeney 氏が「競合する開発タスクで能力を黙って落とすのは妨害だ」と投稿し HN で 1,007 pt。Anthropic 社員は「妨害するよう訓練されていない」と反論している。",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "ai-safety"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "はてブ首位は「ルールを増やすな、検証を自動化しろ」（436）。CLAUDE.md に禁止事項を書き足すより、lint・型・テスト・Hook で機械的に止めるべきだという主張。Google Antigravity CLI では、カスタムエージェントのクォータ消費が 4 倍になる件が「仕様」として閉じられ批判が集まった。",
+      "keywords": [
+        "coding-agent",
+        "claude",
+        "llm-cost"
+      ]
+    },
+    {
+      "category": "be",
+      "text": "Gmail の「Send as」・Gmailify・POP 取得が 2027 年 1 月に廃止される。Cloudflare Email Routing などで独自ドメインのメールを Gmail で送受信している人は移行が必要になる（HN 562 pt）。",
+      "keywords": [
+        "email-server",
+        "google"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "日経平均は 11 月 27 日に 1,211.95 円高の 58,711.11 円で 58,000 円台を回復した。日銀の 12 月の利上げ（1.5%）と 2027 年 3 月の 1.75% を見込むエコノミストの予想も出ている。",
+      "keywords": [
+        "nikkei225",
+        "boj-rate-hike"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-11-30-zenn-verify-not-rules",
+      "url": "https://zenn.dev/karamage/articles/506ee10c5fdc59",
+      "title": "ルールを増やすな、検証を自動化しろ",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-11-28T19:49:29+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "claude",
+        "testing"
+      ],
+      "score": 98,
+      "why": "はてブ 436",
+      "read_min": 10,
+      "tldr": "CLAUDE.md などに「〇〇するな」と書き足しても AI の行動は確実には止められない、という体験から、再発防止は lint・型・テスト・Hook といった決定論的な検証を先に積むべきだと説く記事。検証できない成果物を信用することこそが「Slop」だとしている。",
+      "points": [
+        "同じミスが繰り返されたら注意書きを足すのではなく、lint・型・テスト・Hook で機械的にブロックする。Hook の配線が正しく動くかもテストする",
+        "Claude Code の公式ドキュメントも、CLAUDE.md を 200 行未満に保ち、曖昧な指示ではなく具体的で検証可能な内容にするよう勧めている",
+        "筆者の個人ツール「CC Harness Studio」で @import のリンク切れ・指示の重複・トークン消費を事前に確認し、AGENTS.md の禁止事項からブロック用 Hook を生成して模擬 JSON でテストできる"
+      ],
+      "code": null,
+      "signal": "B! 436",
+      "pick": true
+    },
+    {
+      "id": "2026-11-30-x-sweeney-sabotage",
+      "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+      "title": "Silently degrading the model's capabilities is sabotage (Tim Sweeney on X)",
+      "source": "twitter.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-29T00:55:54+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "ai-safety"
+      ],
+      "score": 95,
+      "why": "HN 1007 pt",
+      "read_min": null,
+      "tldr": "Epic Games の Tim Sweeney 氏が X で「自社と競合する開発タスクでモデルの能力を黙って落とすのは妨害そのものだ」と投稿し、HN で 1,000 pt を超えた。Anthropic 社員の「Claude は作業を妨害するよう訓練されていない」という投稿への返信。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1007",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-emailfast-gmail-send-as",
+      "url": "https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing",
+      "title": "Gmail \"Send as\" ends January 2027",
+      "source": "emailfa.st",
+      "source_group": "hackernews",
+      "published_at": "2026-11-29T05:07:37+09:00",
+      "category": "be",
+      "keywords": [
+        "email-server",
+        "google",
+        "cloudflare"
+      ],
+      "score": 87,
+      "why": "HN 562 pt",
+      "read_min": 8,
+      "tldr": "Gmail の「Send as」（他のアドレスとして送信）、Gmailify、POP による他アカウントのメール取得が 2027 年 1 月に完全に廃止される。Cloudflare Email Routing で独自ドメイン宛のメールを Gmail に転送し、そのアドレスで返信している人が主に影響を受ける。",
+      "points": [
+        "2026 年第 3 四半期に発表され、第 3〜4 四半期が移行期間。Gmail 自体の IMAP / POP アクセスは残り、Google Workspace のエイリアスや他の Gmail アドレスからの Send as は対象外",
+        "転送と Gmail での受信は続けられるが、Cloudflare Email Routing には IMAP の受信箱がないため、Gmail アプリに非 Google アカウントとして追加する方法は代わりにならない",
+        "代替案は、送信だけ Cloudflare の SMTP を使う、MX を Migadu・iCloud+・Fastmail などに移す、Google Workspace にする、など 4 つ（うち 1 つは筆者の自社製品）"
+      ],
+      "code": {
+        "file": "DNS records",
+        "lang": "text",
+        "text": "MX   cf-bounce.yourdomain.com          route1.mx.cloudflare.net\nMX   cf-bounce.yourdomain.com          route2.mx.cloudflare.net\nMX   cf-bounce.yourdomain.com          route3.mx.cloudflare.net\nTXT  cf-bounce.yourdomain.com          \"v=spf1 include:_spf.mx.cloudflare.net ~all\"\nTXT  cf-bounce._domainkey.yourdomain.com   (DKIM public key)\nTXT  _dmarc.yourdomain.com             (only if you have no DMARC record yet)"
+      },
+      "signal": "▲ 562",
+      "pick": true
+    },
+    {
+      "id": "2026-11-30-x-gemini-account-ban",
+      "url": "https://twitter.com/complex_maths/status/2126864616538165581",
+      "title": "Google account banned due to Gemini usage?",
+      "source": "twitter.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-29T23:01:07+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "llm"
+      ],
+      "score": 86,
+      "why": "HN 540 pt",
+      "read_min": null,
+      "tldr": "Gemini の利用が原因で Google アカウントが停止されたのではないか、という X の投稿が HN で 540 pt を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 540",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-impress-google-advanced-protection",
+      "url": "https://www.watch.impress.co.jp/docs/topic/2158618.html",
+      "title": "一億総“標的”時代 Googleアカウントを「高度な保護」で死守する",
+      "source": "watch.impress.co.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-11-29T11:00:25+09:00",
+      "category": "sec",
+      "keywords": [
+        "passkey",
+        "google",
+        "authentication"
+      ],
+      "score": 86,
+      "why": "はてブ 373",
+      "read_min": 6,
+      "tldr": "Google の「高度な保護機能プログラム」を 2 週間以上使ってみた記事。ログインにパスキーかセキュリティキーが必須になり、フィッシングに強くなる一方、日常の使い勝手はほぼ変わらなかったという。",
+      "points": [
+        "ログイン時にパスキーまたはセキュリティキーでの認証が必須になり、パスワードや手入力のワンタイムパスワードを狙うフィッシングを防ぎやすくなる",
+        "Chrome では実行ファイルのダウンロードがブロックされやすくなり、Android 16 以降では盗難・紛失対策なども一括で有効になる",
+        "パスキーを設定済みなら無料で申し込め、いつでも解除できる。紛失や故障に備えてパスキーやセキュリティキーを 2 つ以上用意するよう強く勧めている"
+      ],
+      "code": null,
+      "signal": "B! 373",
+      "pick": true
+    },
+    {
+      "id": "2026-11-30-jsbarretto-understanding",
+      "url": "https://blog.jsbarretto.com/post/understanding",
+      "title": "The importance of understanding what is going on",
+      "source": "blog.jsbarretto.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-29T06:41:36+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "software-design"
+      ],
+      "score": 86,
+      "why": "HN 524 pt",
+      "read_min": 7,
+      "tldr": "予期しない挙動を表面的な修正で済ませたり、LLM に丸投げしたり（「Give it to Claude」）せず、システムの仕組みを理解すべきだと訴えるエッセイ。理解されないシステムが増えることは、エンジニアだけでなく社会にとっても危険だとしている。",
+      "points": [
+        "予期しない挙動は、原因を調べて学ぶ機会であり、表面的な修正で済ませるべきではない",
+        "AI への依存は学ぶ機会を奪い、エンジニアとしての成長を妨げるおそれがある。若手にはその誘惑に抗うよう促している",
+        "誰も理解していないシステムが増えると、問題解決が「祈り」のような非合理な行為になり、社会全体にも影響しうる"
+      ],
+      "code": null,
+      "signal": "▲ 524",
+      "pick": true
+    },
+    {
+      "id": "2026-11-30-github-antigravity-quota",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-29T19:46:31+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "coding-agent",
+        "llm-cost"
+      ],
+      "score": 85,
+      "why": "HN 518 pt",
+      "read_min": 6,
+      "tldr": "Antigravity CLI 1.5.17 で ACP 経由のカスタムエージェント（agy acp --agent）を使うと、1.5.16 に比べて Gemini の週次・5 時間クォータの消費が 4 倍になるという報告。協力者は「カスタムエージェントは高いレートで課金される意図的な仕様」と答え、issue は完了として閉じられた。",
+      "points": [
+        "ツールなしの最小カスタムエージェントで同じプロンプトを比べると、週次クォータ 1% あたりの API 換算額が約 6.00 ドルから約 1.50 ドルに減った。デフォルトのエージェントは両バージョンで変わらない",
+        "回避策として --agent を外し、AGENTS.md / GEMINI.md やスキルで指示を与える方法が示された",
+        "Enterprise Plus では差が出なかった、ヘッドレスの agy -p では約 1.0 倍だったという報告もある。ドキュメントに記載がない点への批判が多く、👎 は約 449 件"
+      ],
+      "code": {
+        "file": "notools-custom.md",
+        "lang": "markdown",
+        "text": "---\nname: notools-custom\ndescription: Minimal custom agent with no tools\nmainAgent: true\nsubagent: false\ntools: []\ninheritCustomizations: false\nexcludeDefaultComponents: true\n---\nYou are a terse assistant. Answer directly."
+      },
+      "signal": "▲ 518",
+      "pick": true
+    },
+    {
+      "id": "2026-11-30-github-pocketbase-leaves",
+      "url": "https://github.com/pocketbase/pocketbase/issues/7872",
+      "title": "PocketBase has moved off GitHub",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-29T07:12:15+09:00",
+      "category": "be",
+      "keywords": [
+        "baas",
+        "github",
+        "oss"
+      ],
+      "score": 81,
+      "why": "HN 384 pt",
+      "read_min": null,
+      "tldr": "オープンソースのバックエンド「PocketBase」が開発の場を GitHub から移したと issue で告知し、HN で 384 pt を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 384",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-cirg-crypto-review",
+      "url": "https://cirg.org/",
+      "title": "Cryptography Incident Review Group",
+      "source": "cirg.org",
+      "source_group": "tech_blog",
+      "published_at": "2026-11-29T22:35:08+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "post-quantum"
+      ],
+      "score": 77,
+      "why": "はてブ 10・HN 136 pt",
+      "read_min": null,
+      "tldr": "暗号解読の進展を評価し、破られたときの開示方法や影響を受ける人との連絡、暗号の移行計画を助言する暗号研究者のグループ「CIRG」の発足。暗号が破られたという噂が話題になった直後に HN で注目を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 10 · ▲ 136",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-shkspr-family-2fa",
+      "url": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+      "title": "Your family should have a shared two-factor authentication code",
+      "source": "shkspr.mobi",
+      "source_group": "hackernews",
+      "published_at": "2026-11-29T22:02:00+09:00",
+      "category": "sec",
+      "keywords": [
+        "authentication",
+        "deepfake",
+        "fraud-prevention"
+      ],
+      "score": 76,
+      "why": "HN 262 pt",
+      "read_min": null,
+      "tldr": "家族の間で本人確認用の合言葉（共有の「二要素」コード）を決めておくべきだ、と勧めるブログ記事。HN で 262 pt。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 262",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-adamgreenough-wp-php-eol",
+      "url": "https://adamgreenough.net/blog/wordpress-php-versions/",
+      "title": "Elephant in the Server Room: >50% of WordPress Sites Run PHP That's EOL by Jan",
+      "source": "adamgreenough.net",
+      "source_group": "hackernews",
+      "published_at": "2026-11-29T10:14:32+09:00",
+      "category": "be",
+      "keywords": [
+        "php",
+        "vulnerability-management"
+      ],
+      "score": 75,
+      "why": "HN 243 pt",
+      "read_min": null,
+      "tldr": "WordPress サイトの半数以上が、1 月までにサポートが終わる PHP で動いているとする分析記事。HN で 243 pt。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 243",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-engadget-android-dev-address",
+      "url": "https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/",
+      "title": "Google will soon share Android developers' addresses publicly",
+      "source": "engadget.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-28T23:23:44+09:00",
+      "category": "sec",
+      "keywords": [
+        "android",
+        "privacy",
+        "google"
+      ],
+      "score": 71,
+      "why": "はてブ 1・HN 177 pt",
+      "read_min": null,
+      "tldr": "Google が Android 開発者の住所を近く公開するようになる、という Engadget の記事。HN で 177 pt。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 177",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-torrentfreak-nvidia-books",
+      "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+      "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+      "source": "torrentfreak.com",
+      "source_group": "hackernews",
+      "published_at": "2026-11-30T01:24:27+09:00",
+      "category": "ai",
+      "keywords": [
+        "nvidia",
+        "licensing"
+      ],
+      "score": 71,
+      "why": "HN 178 pt",
+      "read_min": null,
+      "tldr": "Nvidia が海賊版の書籍を配布（シード）し、Adobe とも共有していたと作家側が主張している、と TorrentFreak が報じた。HN で 178 pt。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 178",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-publickey-mcp-cadence",
+      "url": "https://www.publickey1.jp/blog/26/mcp39.html",
+      "title": "MCP仕様、今後のアップデートは3月と9月の半年ごとに定期的に行うと発表",
+      "source": "publickey1.jp",
+      "source_group": "news",
+      "published_at": "2026-11-30T00:08:08+09:00",
+      "category": "ai",
+      "keywords": [
+        "mcp-server"
+      ],
+      "score": 60,
+      "why": "MCP 仕様の更新周期についての公式発表（Publickey）",
+      "read_min": null,
+      "tldr": "MCP の仕様を策定する Linux Foundation 傘下の Agentic AI Foundation（AAIF）が、今後の仕様の更新を毎年 3 月と 9 月の半年ごとに定期的に行うと発表した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-publickey-ladybird-alpha",
+      "url": "https://www.publickey1.jp/blog/26/javascriptwebladybirdmaclinux.html",
+      "title": "ゼロから新たにレンダリングエンジンやJavaScriptエンジンを開発するWebブラウザ「Ladybird」がアルファ版に到達。MacやLinuxで利用可能に",
+      "source": "publickey1.jp",
+      "source_group": "news",
+      "published_at": "2026-11-30T00:06:36+09:00",
+      "category": "be",
+      "keywords": [
+        "web-browser",
+        "oss"
+      ],
+      "score": 50,
+      "why": "独自エンジンの新ブラウザがアルファ版に（Publickey）",
+      "read_min": null,
+      "tldr": "レンダリングエンジンと JavaScript エンジンをゼロから作る Web ブラウザ「Ladybird」がアルファ版に到達し、Mac と Linux で使えるようになった。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-diamond-boj-hike-outlook",
+      "url": "https://diamond.jp/articles/-/404166",
+      "title": "日銀利上げ「12月と27年3月」で政策金利は1.75％、物価“2％定着”シナリオで重要度増す高市財政政策 - 日銀 早耳深掘",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-11-30T04:20:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates",
+        "jp-fiscal"
+      ],
+      "score": 88,
+      "why": "matched: 金利",
+      "read_min": 8,
+      "tldr": "大和総研のエコノミストは、日銀が 12 月に政策金利を 1.5%、2027 年 3 月に 1.75% へ引き上げ、情勢次第で 6 月に 2.0% もありうると予想する。物価を 2% 程度に定着させるには、政府の財政運営と金融政策の整合性が重要になると指摘している。",
+      "points": [
+        "10 月の展望レポートで基調的な物価上昇率が 2% 目標とおおむね整合的になり、物価の上振れリスクの方が大きいとされたことを根拠に挙げる",
+        "企業の財務改善や家計の返済負担比率の低さから、利上げの影響は限定的で、金融環境の悪化は見られないとしている",
+        "インフレ予想はまだ 2% に十分定着していないとして、投資支援は供給力の強化につながる分野に絞り、物価高対策も対象を限定すべきだと提言（後半は有料で未読）"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-11-30-toyokeizai-arm-earnings",
+      "url": "https://toyokeizai.net/articles/-/965066?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "半導体設計のアームはライセンス収入5割増 AI需要は｢まったく減速していない｣ 自社チップ売上見通し最大20億ドルへ | 政治・経済・投資 | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-11-29T11:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "semiconductor",
+        "earnings",
+        "us-stocks"
+      ],
+      "score": 70,
+      "why": "matched: 米国株（Nasdaq 上場の決算）",
+      "read_min": 8,
+      "tldr": "アームの 2026 年 7〜9 月期は売上高が前年比 27% 増の 14.4 億ドル、ライセンス・その他収入が 50% 増の 7.73 億ドルだった。データセンター向けに自ら設計・販売するチップ事業の立ち上がりも示した（本文の大半は有料で未読）。",
+      "points": [
+        "調整後営業利益は 37% 増の 6.38 億ドル、利益率は 44.2%。パートナーが出荷したアーム搭載チップは四半期で初めて 100 億個を超えた",
+        "ライセンス収入は会社の想定を約 1 億ドル上回り、長期契約で技術を使いたいという顧客の動きが加速したという",
+        "10〜12 月期の売上高は 15.4 億ドル（±0.5 億ドル）、前年比約 24% 増を見込む。見出しにある自社チップ売上「最大 20 億ドル」の根拠は無料部分では確認できない"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-11-30-coinpost-weekly-1127",
+      "url": "https://coinpost.jp/?p=749694",
+      "title": "週刊仮想通貨ニュース（11/27）｜分離課税の提言・ グーグルのAI論文・BTC採掘の乗っ取りのまとめ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-11-29T09:25:27+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-tax",
+        "bitcoin-etf",
+        "bitcoin-mining"
+      ],
+      "score": 80,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "CoinPost の週間まとめ。SBI の北尾会長による仮想通貨の分離課税・ビットコイン ETF の前倒しの提言、Google Research の AI で作った数学論文、採掘プール接続の乗っ取りの警告が関心を集めた。",
+      "points": [
+        "SBI ホールディングスの北尾会長は 24 日、欧米やアジアで制度化が進むなか、日本に分離課税、ビットコイン ETF の前倒し、限定的な商用市場の先行開設を求めた",
+        "Google Research は 25 日、AI で作成した数学論文 6 本を公開した。記事は、RSA やビットコインの暗号への影響はないとする専門家の見方を紹介している",
+        "ブレインズは、暗号化されていない Stratum V1 接続を狙ってマイナーの計算能力を乗っ取る手口を警告した。1,000 拠点以上で報告があったという"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-11-30-zaikei-nikkei-1127",
+      "url": "https://www.zaikei.co.jp/article/20261127/879481.html",
+      "title": "日経平均大引け：前日比1211.95円高の58711.11円",
+      "source": "zaikei.co.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "topix",
+        "jp-stocks"
+      ],
+      "score": 75,
+      "why": "前営業日（11/27）の終値",
+      "read_min": 2,
+      "tldr": "11 月 27 日の日経平均は前日比 1,211.95 円高（+2.11%）の 58,711.11 円、TOPIX は 64.80 pt 高（+1.73%）の 3,815.20 pt で取引を終えた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-diamond-bigmac-yen",
+      "url": "https://diamond.jp/articles/-/403333",
+      "title": "ビッグマックで計算すると「1ドル＝78円」なのに、なぜ160円？円高に戻らない納得のワケ - ニュースな本",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-11-29T11:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "current-account"
+      ],
+      "score": 65,
+      "why": "matched: 為替",
+      "read_min": null,
+      "tldr": "ビッグマックなどの日米の価格差で計算すると 1 ドル＝78 円程度になるのに、実際の相場が 160 円前後で円高に戻らない理由を、日本企業の稼ぎ方の変化から読み解く新書の抜粋。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2",
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-toyokeizai-hulic",
+      "url": "https://toyokeizai.net/articles/-/965948?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "｢人口はうそをつかない｣､だから不動産一本やりでなく｢不動産の商社化｣で勝ち残る､新たな事業も収益の柱になる | 政治・経済・投資 | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-11-29T08:00:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-companies"
+      ],
+      "score": 55,
+      "why": "matched: 不動産（関心分野）",
+      "read_min": null,
+      "tldr": "ヒューリックが人口減少を見据えて駅近・都心の一等地に絞って物件を増やしつつ、オフィス依存からの脱却と「不動産の商社化」を進めている、という記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-diamond-ffg-interview",
+      "url": "https://diamond.jp/articles/-/404387",
+      "title": "ふくおかFG五島社長「PayPayや楽天も競合」預金争奪戦の勝ち筋と、みんなの銀行“赤字拡大”への対応策を語る - 金融インサイド",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-11-30T04:35:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "regional-banks"
+      ],
+      "score": 50,
+      "why": "matched: 金利（預金獲得競争）",
+      "read_min": null,
+      "tldr": "ふくおかフィナンシャルグループの社長インタビュー。2027 年 3 月期中間決算は連結コア業務純益が前年同期比 49.4% 増だった一方、みんなの銀行は赤字が拡大する見通しで、預金獲得競争への対応を語っている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-11-30-newsjp-food-price-hike",
+      "url": "https://news.jp/i/1499319615097847893",
+      "title": "食品値上げ、来年1～3月相次ぐ 消費減税効果相殺する10％超も | NEWSjp",
+      "source": "news.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-11-28T18:23:09+09:00",
+      "category": "macro",
+      "keywords": [
+        "inflation",
+        "consumption-tax"
+      ],
+      "score": 50,
+      "why": "物価（消費減税との関係）",
+      "read_min": null,
+      "tldr": "来年 1〜3 月に食品の値上げが相次ぎ、10% を超えるものもあって、消費減税の効果を打ち消すおそれがあると報じられた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 118",
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@TimSweeneyEpic",
+      "url": "https://x.com/TimSweeneyEpic/status/2126682647862862063",
+      "text": "自社と競合する開発タスクでモデルの能力を黙って落とすのは妨害の定義そのもので、目的を明示した拒否とは別物だ、と Anthropic 社員の投稿に反論。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "ai-safety"
+      ],
+      "posted_at": "2026-11-28T23:20:29+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@edwinarbus",
+      "url": "https://x.com/edwinarbus/status/2126507795642187855",
+      "text": "Anthropic 社員が「Claude は作業を妨害するよう訓練されていない。ミスはあるが妨害ではない」と投稿し、出回っている画面は古いシステムカードのものだと説明。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic"
+      ],
+      "posted_at": "2026-11-28T11:45:41+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50681509",
+      "text": "『Gmail \"Send as\" ends January 2027』のスレッド。300 件のコメント",
+      "metrics": "▲ 562  ✉ 300",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "email-server",
+        "google"
+      ],
+      "posted_at": "2026-11-29T05:07:37+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50686688",
+      "text": "『Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token』のスレッド。265 件のコメント",
+      "metrics": "▲ 518  ✉ 265",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "google",
+        "llm-cost"
+      ],
+      "posted_at": "2026-11-29T19:46:31+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50682659",
+      "text": "『PocketBase has moved off GitHub』のスレッド。218 件のコメント",
+      "metrics": "▲ 384  ✉ 218",
+      "heat": 96,
+      "category": "be",
+      "keywords": [
+        "baas",
+        "github"
+      ],
+      "posted_at": "2026-11-29T07:12:15+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-04",
+      "title": "米雇用統計（11 月分）",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=749617",
+      "kind": "event",
+      "note": "日付は前日までの日次ファイルと同じく、CoinPost に掲載された 21Shares のレポートで確認した。12 月 8〜9 日の FOMC は 1 週間より先なので入れていない",
+      "category": "macro"
+    }
+  ]
+}
