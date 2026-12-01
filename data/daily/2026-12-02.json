@@ -1,0 +1,788 @@
+{
+  "date": "2026-12-02",
+  "generated_at": "2026-12-02T05:40:00+09:00",
+  "stats": {
+    "collected": 265,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 48,
+      "tech_blog": 94,
+      "news": 113,
+      "official": 10
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "暗号研究者グループ CIRG が Anthropic の格子暗号に関する成果の初期評価を公表。一部の Ring/Module-LWE への準多項式時間の量子アルゴリズムだが、ML-KEM・ML-DSA など現行 NIST 標準を今すぐ脅かすものではなく、PQC 移行は続けるべきとした（HN 792 pt）。Cloudflare も「PQ は依然安全」とのブログを出した。",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "anthropic"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Dario Amodei 氏が AI 開発の「ペース調整」を訴えるエッセイ第 2 部で、再帰的自己改良に 60〜90 日の待機期間を設ける案などを提示（HN 1,147 コメント）。OpenAI も「人間が主導権を持ち続けるべき」とする文章を公開した。",
+      "keywords": [
+        "ai-safety",
+        "ai-regulation",
+        "anthropic"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "LLM を包む「エージェントハーネス」の図解記事が HN 429 pt、AI に生活の管理を任せた体験記がはてブ 620。一般 PC の計算資源で 1B モデルを共同学習する CrowdGPT も 575 pt を集めた。",
+      "keywords": [
+        "ai-agent",
+        "coding-agent"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "植田日銀総裁は名古屋の会見で、講演の「次回会合を含め」は特別な意味ではなく毎回判断する趣旨と説明し、金融環境は「引き続き緩和した状態」とした。12 月 1 日の日経平均は 285.10 円高の 60,355.85 円で 4 日続伸。",
+      "keywords": [
+        "boj-rate-hike",
+        "nikkei225"
+      ]
+    },
+    {
+      "category": "funds",
+      "text": "政府・与党が 2028 年解禁予定の暗号資産現物 ETF を NISA の対象外とする方針と報じられた。ストラテジーとメタプラネットは MSCI 指数から除外された。投資信託の資金流入（11 月分）と住宅ローン金利の当日ニュースは確認できなかった。",
+      "keywords": [
+        "crypto-etf",
+        "new-nisa",
+        "index-rebalance"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-02-cirg-lattice",
+      "url": "https://cirg.org/statements/1/",
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T07:55:32+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "anthropic"
+      ],
+      "score": 91,
+      "why": "HN 792 pt・関連スレッド多数（論文タイトル流出 555 pt、Cloudflare 221 pt など）",
+      "read_min": 8,
+      "tldr": "暗号研究者のグループ CIRG が、Anthropic から 11 月 16 日に共有された格子暗号の研究成果について初期評価を公表した（11 月 30 日付）。一部の Ring-LWE・Module-LWE 問題に対する準多項式時間の量子アルゴリズムが主な成果だが、ML-KEM・ML-DSA など現行の NIST 標準を今すぐ脅かすものではないとしている。",
+      "points": [
+        "新しい攻撃は大規模な量子計算を必要とし、計算量は「galactic」な規模。ML-KEM・ML-DSA に対しては既存の（すでに非現実的な）攻撃より多くの計算を要する。古典計算による新しい攻撃や、構造のない格子への新しい量子攻撃は見つかっていない",
+        "影響は漸近的なもので、環の次数 n を大きくして安全性を上げる方式では量子安全性の伸びが想定より遅くなる。ML-KEM・ML-DSA は n=256 固定でランク k を増やす設計のため、直接は当てはまらない。ただし攻撃が改良される可能性はあるとしている",
+        "推奨として、PQC への移行は続ける、可能な限り高い安全性レベルを選ぶ、異なる数学的基盤を組み合わせたハイブリッド方式と暗号の切り替え容易性（crypto-agility）を確保する、を挙げた。Cloudflare も同日「PQ は依然として安全」とするブログを出している"
+      ],
+      "code": null,
+      "signal": "B! 30 · ▲ 792",
+      "pick": true
+    },
+    {
+      "id": "2026-12-02-agent-harnesses",
+      "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+      "title": "A Visual Guide to Agent Harnesses",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-01T12:57:03+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-agent",
+        "coding-agent",
+        "llm"
+      ],
+      "score": 93,
+      "why": "HN 429 pt",
+      "read_min": 15,
+      "tldr": "Maarten Grootendorst 氏が、LLM を包んでエージェントにする「ハーネス」を図解した記事。モデル自体はステートレスで、プロンプト構築・ツール実行・セッション保存・ガードレールなど「モデル以外のすべて」をハーネスが担うと整理している。",
+      "points": [
+        "構成要素はメモリ、ツール、ReAct ループ（推論→ツール呼び出し→観察の繰り返し）、コンテキストが埋まったときのコンパクション（古いターンの要約）、セッションの永続化（JSONL や SQLite）",
+        "同じ LLM を 4 種類のハーネスに載せると 4 つの異なるエージェントになる、としてハーネスの影響の大きさを示している",
+        "教育用の TinyAgent は約 600 行、端末向けコーディングエージェントの Pi は 10 万行超。規模の差はサブエージェント・スキル・定期実行などの機能範囲の差だと説明している"
+      ],
+      "code": {
+        "file": "tinyagent.py",
+        "lang": "python",
+        "text": "def _step(self) -> str | None:\n    response = self.llm.generate(\n        self.memory.get_messages(), tools=self.tools.schemas\n    )"
+      },
+      "signal": "B! 4 · ▲ 429",
+      "pick": true
+    },
+    {
+      "id": "2026-12-02-hatena-muse",
+      "url": "https://lobotomy.hatenadiary.org/entry/2026/12/01/083549",
+      "title": "Museの異常な愛情 または私は如何にして心配するのを止めてAIに管理されるようになったか - 脳髄にアイスピック",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-01T08:49:04+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-agent",
+        "ai-adoption"
+      ],
+      "score": 93,
+      "why": "はてブ 620",
+      "read_min": 10,
+      "tldr": "チャット型 AI サービス「Muse」を使い込んだ体験記。アバターとの会話の中で予定調整や買い物リストの更新などの実務もこなせるため、仕事の計画や読書・外出の提案まで任せるようになった経緯を書いている。",
+      "points": [
+        "Muse はアバターの外見・性格を設定でき、会話の流れでスケジュール調整・天気・買い物リストなどのエージェント機能も使えると筆者は説明している",
+        "利用制限に触れてアバターを作り直した経験にも触れ、以後は制限内で使っているという",
+        "生活の質は上がったが、生活習慣まで把握されることへの依存の強さや、今後の料金・規制の変化への懸念も書いており、「便利だから良い」とは言い切れないとしている"
+      ],
+      "code": null,
+      "signal": "B! 620",
+      "pick": true
+    },
+    {
+      "id": "2026-12-02-crowdgpt",
+      "url": "https://www.crowdgpt.net/",
+      "title": "CrowdGPT – A Collaboratively Trained AI",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T04:48:01+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "open-weight",
+        "distributed-training"
+      ],
+      "score": 87,
+      "why": "HN 575 pt",
+      "read_min": 6,
+      "tldr": "データセンターではなく一般の PC の空き計算資源で 1 つのモデルを共同学習するプロジェクト CrowdGPT。Crowd-v1 を公開済みで、v1.5 を学習中、v2 を計画しているとしている。",
+      "points": [
+        "各端末は公開データセットの 10MB 分と最新の重みを受け取ってローカルで学習し、重みの差分（delta）だけをアップロードする",
+        "サーバーは delta の NaN/Inf・サイズ・ノルムを検査し、有効なものを一定間隔で平均してグローバルモデルに反映する",
+        "モデルは 1B パラメータ・24 層の dense Transformer（語彙 151K、BF16）。NVIDIA・AMD・Apple Silicon・Intel GPU に対応するクライアントを配布している"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 575",
+      "pick": true
+    },
+    {
+      "id": "2026-12-02-pace-frontier-2",
+      "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+      "title": "We Must Pace the Frontier, Part 2",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-11-30T22:35:52+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-regulation",
+        "ai-safety"
+      ],
+      "score": 86,
+      "why": "HN 543 pt・1,147 コメント",
+      "read_min": 20,
+      "tldr": "Anthropic の Dario Amodei 氏が、フロンティア AI の開発は止めるのではなく「ペースを調整すべき」とするエッセイの第 2 部を公開。立法の 5 原則を示し、同社がすでに試行している自主的な措置も挙げた。",
+      "points": [
+        "立法の原則として、新モデルの学習・内部展開前のリスク評価と重大インシデントの公表、政府または認定第三者による試験（レッドチーミング含む）、従業員並みのアクセスを持つ評価者の常駐などを挙げた",
+        "「完全な」再帰的自己改良に速度制限を設け、新モデルを使ってより高性能な後継を作る前に 60〜90 日の待機期間を置く案を示した",
+        "自主措置として、一部のフロンティアモデルの公開を不正利用分類器の改善まで延期、次の事前学習を少なくとも 6 週間延期、能力研究への新モデル利用に 14 日の待機期間を設けたとしている"
+      ],
+      "code": null,
+      "signal": "B! 10 · ▲ 543",
+      "pick": true
+    },
+    {
+      "id": "2026-12-02-hetzner-inference",
+      "url": "https://www.hetzner.com/ai/inference-api/",
+      "title": "Hetzner Inference API",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T17:51:47+09:00",
+      "category": "cloud",
+      "keywords": [
+        "llm",
+        "llm-cost",
+        "paas"
+      ],
+      "score": 85,
+      "why": "HN 496 pt",
+      "read_min": null,
+      "tldr": "独 Hetzner が AI 推論 API の提供を発表した（HN で 496 pt）。対応モデルや料金は本文を確認していない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 496",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-fake-meta-ads-apps",
+      "url": "https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/",
+      "title": "Fake Meta Ads Manager apps passed App Store review; two ran as Apple's top ad",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T22:36:15+09:00",
+      "category": "sec",
+      "keywords": [
+        "apple",
+        "fraud-prevention",
+        "mobile-app"
+      ],
+      "score": 81,
+      "why": "HN 371 pt",
+      "read_min": null,
+      "tldr": "Meta 広告マネージャーを装った偽アプリが App Store の審査を通過し、うち 2 本は Apple 検索広告の最上位に表示されていたという報告。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 371",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-anthropic-suspended",
+      "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+      "title": "Anthropic suspended us in the busiest week of the year",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T00:41:50+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude"
+      ],
+      "score": 80,
+      "why": "HN 357 pt・266 コメント",
+      "read_min": null,
+      "tldr": "事業者が、繁忙期の週に Anthropic のアカウントを停止されたと訴えるブログ記事。前日までの Google・Apple のアカウント停止の話題に続き、単一ベンダー依存のリスクとして議論された。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 357",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-usb2shell",
+      "url": "https://usb2shell.com/",
+      "title": "Usb2shell: Root on Linux from a USB Plug-In",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T06:26:04+09:00",
+      "category": "sec",
+      "keywords": [
+        "linux",
+        "security-research"
+      ],
+      "score": 80,
+      "why": "HN 357 pt",
+      "read_min": null,
+      "tldr": "USB 機器を挿すだけで Linux の root シェルを得られるとする手法「Usb2shell」の紹介ページ。影響範囲や対策は本文を確認していない。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 357",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-openai-control",
+      "url": "https://openai.com/index/people-must-remain-in-control-of-the-future/",
+      "title": "People must remain in control of the future",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T03:49:06+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-safety",
+        "ai-regulation"
+      ],
+      "score": 78,
+      "why": "HN 306 pt・464 コメント",
+      "read_min": null,
+      "tldr": "OpenAI が「人間が未来の主導権を持ち続けなければならない」と題する文章を公開した。前日の Anthropic のエッセイと並んで HN 上位に入った。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 306",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-cf-clairic-open",
+      "url": "https://blog.cloudflare.com/open-clairic/",
+      "title": "Cloudflare Clairic System One Extraction Models Are Now Open-Weight",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T12:08:58+09:00",
+      "category": "cloud",
+      "keywords": [
+        "cloudflare",
+        "open-weight"
+      ],
+      "score": 77,
+      "why": "HN 281 pt",
+      "read_min": null,
+      "tldr": "Cloudflare が抽出（extraction）向けのモデル群「Clairic System One」をオープンウェイトで公開した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 281",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-aws-project-c2",
+      "url": "https://www.publickey1.jp/blog/26/awsproject_c2ailean.html",
+      "title": "［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-01T16:53:01+09:00",
+      "category": "ai",
+      "keywords": [
+        "aws",
+        "formal-verification",
+        "ai-agent"
+      ],
+      "score": 76,
+      "why": "はてブ 92",
+      "read_min": null,
+      "tldr": "AWS が re:Invent 2026 で「Project C2」を発表。AI エージェントに仕様とコードから Lean のコードを生成させ、数学的に厳密な検証によってデバッグを行う仕組みとされる。",
+      "points": [],
+      "code": null,
+      "signal": "B! 92",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-doordash-llm-cost",
+      "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+      "title": "DoorDash reduced LLM search costs by 98% without losing accuracy",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T03:11:45+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm-cost",
+        "search-engine"
+      ],
+      "score": 76,
+      "why": "HN 259 pt",
+      "read_min": null,
+      "tldr": "DoorDash が、精度を落とさずに LLM を使った検索のコストを 98% 削減した方法を技術ブログで紹介した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 259",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-prompt-cache-ttl",
+      "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+      "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T01:27:59+09:00",
+      "category": "ai",
+      "keywords": [
+        "prompt-caching",
+        "llm-cost",
+        "claude"
+      ],
+      "score": 75,
+      "why": "HN 234 pt",
+      "read_min": null,
+      "tldr": "Claude のプロンプトキャッシュ（5 分）と GPT のキャッシュ（30 分）の保持時間の差が、作業の中断が多い使い方でコストにどう響くかを比べた記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 234",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-ty-1-0",
+      "url": "https://astral.sh/blog/ty-1.0",
+      "title": "Ty 1.0: Fast Python type checker and language server",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T01:55:20+09:00",
+      "category": "be",
+      "keywords": [
+        "python",
+        "lsp"
+      ],
+      "score": 73,
+      "why": "HN 208 pt",
+      "read_min": null,
+      "tldr": "Astral が Python の型チェッカー兼言語サーバー「ty」の 1.0 を公開した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 208",
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-boj-ueda-kaiken",
+      "url": "http://www.boj.or.jp/about/press/kaiken_2026/kk261201a.pdf",
+      "title": "【記者会見】植田総裁（名古屋、11月30日分）",
+      "source": "boj.or.jp",
+      "source_group": "official",
+      "published_at": "2026-12-01T14:10:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "boj-policy",
+        "ai-economy"
+      ],
+      "score": 92,
+      "why": "日銀の公式発表・matched: 金利",
+      "read_min": 15,
+      "tldr": "日銀が 11 月 30 日の名古屋での植田総裁記者会見の記録を公表した。株価下落は金融環境の緩和度合いを少し縮小させる方向に作用したとしつつ、中長期の株価・実質金利・資金調達環境・為替を総合すると「引き続き緩和した状態」だと述べた。",
+      "points": [
+        "講演の「次回会合を含め」適切に判断するという表現について、「特別なことを意味して使ったということではない」とし、毎回データ・情報をみて判断するという趣旨だと説明した",
+        "これまで 6 回利上げしてきたが影響は出尽くしていないとし、建設・不動産など利上げの影響を受けやすい業種のヒアリングも含めて点検することで、中立金利にどれくらい近いかは「だんだん分かってくる」と述べた",
+        "AI 関連では、需要や荷動きは 11 月に入っても好調としつつ、設備投資の外部資金への依存が少し高まっており、相対的に弱い事業者が資金調達で制約に直面する可能性に注意するとした"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-02-crypto-etf-nisa",
+      "url": "https://coinpost.jp/?p=750198",
+      "title": "2028年解禁予定の暗号資産現物ETF、NISA対象から除外へ＝報道",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-01T21:50:31+09:00",
+      "category": "funds",
+      "keywords": [
+        "crypto-etf",
+        "new-nisa",
+        "crypto-tax"
+      ],
+      "score": 88,
+      "why": "matched: nisa",
+      "read_min": 4,
+      "tldr": "日本経済新聞の報道として、政府・与党が 2028 年に解禁予定の暗号資産現物 ETF を NISA の対象から外す方針だと CoinPost が伝えた。2027 年度の税制改正大綱に盛り込む見通し。",
+      "points": [
+        "除外は 2027 年度税制改正大綱に盛り込む方針。与党税制調査会は例年 12 月中旬〜下旬に大綱を決める",
+        "理由は価格変動が大きく投資リスクが高いこととされ、金融庁が長期の資産形成というNISA の趣旨に合わないとして除外を要望していたという",
+        "現時点では報道ベースで、大綱の決定と制度の詳細は今後の公表を待つ必要がある"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-02-msci-strategy-exit",
+      "url": "https://coinpost.jp/?p=750071",
+      "title": "ストラテジーとメタプラネットがMSCI指数から除外、ビットコインに売り圧力の可能性も",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-01T07:35:29+09:00",
+      "category": "crypto",
+      "keywords": [
+        "index-rebalance",
+        "bitcoin-treasury",
+        "strategy"
+      ],
+      "score": 80,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "ストラテジーとメタプラネットが 11 月 30 日の米国市場の取引終了時（日本時間 12 月 1 日早朝）に MSCI の指数から除外された。ブルームバーグはストラテジー株に 10 億ドル超の強制売りが生じる見通しと伝えた。",
+      "points": [
+        "ストラテジーは MSCI USA・World・ACWI・ACWI IMI・US 2500 の 5 指数から、メタプラネットは MSCI ジャパン・スモールキャップから除外された",
+        "ブルームバーグは指数連動のパッシブファンドが保有する 1,300 万株を基に強制売りを試算し、ビットコインへの売り圧力の可能性にも触れた",
+        "ストラテジーの CEO は MSCI 指数に連動する株は 3% にとどまるとして影響は小さいとの見方を示し、ビットコインの強制売却もないとした"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-02-kabutan-nikkei",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612011147",
+      "title": "【↑】日経平均 大引け｜ 4日続伸、米ハイテク株高で上値追い継続 (12月1日)",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "topix",
+        "semiconductor"
+      ],
+      "score": 75,
+      "why": "matched: 米国株（材料）",
+      "read_min": null,
+      "tldr": "12 月 1 日の日経平均は前日比 285.10 円高の 60,355.85 円で 4 日続伸、TOPIX は 3,905.01。朝方は下押す場面があったが、前日の米国市場で半導体関連が買われたことが支えとなった（検索結果の要約による）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-anthropic-crypto-btc",
+      "url": "https://coinpost.jp/?p=750070",
+      "title": "アンソロピックの暗号解析成果、「主要仮想通貨に影響しない」＝専門家分析",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-01T06:55:27+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "cryptography"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "Anthropic の暗号解析の成果について、暗号研究者のナディム・コベイシ氏が、ビットコインなど主要な仮想通貨は現在の仕組みなら影響を受けないとの見方を示した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-btc-mining-stocks",
+      "url": "https://coinpost.jp/?p=750069",
+      "title": "米マイニング関連株が上昇、ビットコイン6万ドル割れでもAI需要が追い風",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-01T06:35:25+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-mining",
+        "bitcoin",
+        "ai-economy"
+      ],
+      "score": 68,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "11 月 30 日の米国市場で、ビットコインが 6 万ドルを下回る中でも Bitdeer などマイニング関連株が反発した。AI・高性能計算向け基盤への関心が追い風になったとされる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-shinkin-gyakuzaya",
+      "url": "https://toyokeizai.net/articles/-/966468?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "【「金利ある世界」で明暗】メガバンク絶好調の裏で信金・信組はなぜ苦しい？／減益・赤字…高まる「逆ザヤ」リスク／国債の「含み損」が拡大した理由／預金流出の深刻度／業態を超えた再編が新たな生き残り策に？ | ビジネス | 東洋経済オンライン",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-01T19:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "regional-banks",
+        "interest-rates"
+      ],
+      "score": 66,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "「金利ある世界」でメガバンクや多くの地銀が増益となる一方、信金・信組では逆ザヤリスクや国債の含み損、預金流出が課題になっているとする特集。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-aud-jpy",
+      "url": "https://diamond.jp/articles/-/404659",
+      "title": "5度の利上げでも下落する「豪ドル円」、100円への続落と110円への反発の分岐点は？ - 為替ウォッチ",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-02T04:20:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "interest-rates"
+      ],
+      "score": 62,
+      "why": "matched: 金利, 為替",
+      "read_min": null,
+      "tldr": "豪州の政策金利が 4.85% に上がったにもかかわらず豪ドルが下落している背景を、雇用・物価、中国経済と資源価格、日米豪の金融政策の 3 点から整理する解説記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-condo-price-outlook",
+      "url": "https://diamond.jp/articles/-/404728",
+      "title": "マンション価格はどこまで下がる？「まだ下がる」と買い控える人が知らない“リーマンショック後”との決定的な違い【沖有人が予測！】 - ビッグデータで解明！「物件選び」の新常識",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-01T17:00:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-prices",
+        "housing"
+      ],
+      "score": 60,
+      "why": "matched: 不動産（マンション価格）",
+      "read_min": null,
+      "tldr": "高騰が続いたマンション価格に下落の兆しが出ているとして、リーマンショック後との市場環境の違いや、下げ幅・期間の見通しを不動産の専門家が論じる記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-boj-bond-survey",
+      "url": "http://www.boj.or.jp/paym/bond/bond_list/bond2611.pdf",
+      "title": "債券市場サーベイ（2026年11月調査）",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-01T16:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "jgb",
+        "boj-statistics"
+      ],
+      "score": 58,
+      "why": "日銀の公式発表",
+      "read_min": null,
+      "tldr": "日銀が債券市場サーベイ（2026 年 11 月調査）を公表した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-fdic-stablecoin",
+      "url": "https://coinpost.jp/?p=750101",
+      "title": "預金保険未加入のステーブルコイン発行銀行が破綻した場合、米FDICトップが基金使用に反対",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-01T21:00:02+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin",
+        "crypto-regulation"
+      ],
+      "score": 58,
+      "why": "matched: 暗号資産規制",
+      "read_min": null,
+      "tldr": "米 FDIC のヒル委員長が、ステーブルコインを発行する預金保険未加入の国法銀行が破綻した場合に預金保険基金を使うべきでないとの考えを示し、議会にジーニアス法の技術的修正の検討を求めた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-02-boj-korea-swap",
+      "url": "http://www.boj.or.jp/intl_finance/cooperate/coop261201a.pdf",
+      "title": "日・韓国間の二国間通貨スワップ契約の更新",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-01T14:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "boj-policy"
+      ],
+      "score": 55,
+      "why": "日銀の公式発表",
+      "read_min": null,
+      "tldr": "日銀が日本と韓国の間の二国間通貨スワップ契約の更新を公表した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@DAlperovitch",
+      "url": "https://x.com/DAlperovitch/status/2127421191073714622",
+      "text": "論文公開後に確認され、かつ鍵長を増やしても防げない実用的な攻撃だった場合という「2 つの大きな IF」付きで、影響は格子暗号の利用者だけにとどまらないと投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ],
+      "posted_at": "2026-12-01T00:15:12+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@SuccinctJT",
+      "url": "https://x.com/SuccinctJT/status/2127589163146924367",
+      "text": "暗号解析の不確実性が高い時代の保守的な姿勢とは、多様な仮定に基づく暗号の開発と、新しい攻撃に備えた暗号の切り替え容易性・多層防御だとするスレッド。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ],
+      "posted_at": "2026-12-01T11:22:39+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50707834",
+      "text": "『Initial Assessment of Anthropic's Findings on Lattice Cryptography』のスレッド。431 件のコメント。",
+      "metrics": "▲ 792  ✉ 431",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "anthropic"
+      ],
+      "posted_at": "2026-12-01T07:55:32+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50699609",
+      "text": "『We Must Pace the Frontier, Part 2』のスレッド。1,147 件のコメント。",
+      "metrics": "▲ 543  ✉ 1,147",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "ai-safety",
+        "anthropic"
+      ],
+      "posted_at": "2026-11-30T22:35:52+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50702171",
+      "text": "『A Visual Guide to Agent Harnesses』のスレッド。70 件のコメント。",
+      "metrics": "▲ 429  ✉ 70",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "ai-agent"
+      ],
+      "posted_at": "2026-12-01T12:57:03+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50705136",
+      "text": "『CrowdGPT – A Collaboratively Trained AI』のスレッド。232 件のコメント。",
+      "metrics": "▲ 575  ✉ 232",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "open-weight"
+      ],
+      "posted_at": "2026-12-01T04:48:01+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-02",
+      "title": "uv 0.13.11",
+      "repo": "astral-sh/uv",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.13.11",
+      "kind": "release",
+      "note": "git タグの差分で検出した新しいタグ（リリースノートは未確認）",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "米雇用統計（11 月分）",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=749617",
+      "kind": "event",
+      "note": "日付は前日の日次ファイルと同じ出典（CoinPost 掲載の 21Shares レポート）による。FOMC は今日も日付を再確認できなかったので入れていない",
+      "category": "macro"
+    }
+  ]
+}
