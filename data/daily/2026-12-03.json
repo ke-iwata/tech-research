@@ -1,0 +1,715 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T05:40:00+09:00",
+  "stats": {
+    "collected": 260,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 50,
+      "tech_blog": 89,
+      "news": 108,
+      "official": 13
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "Amazon が re:Invent で初のオープンウェイトモデル「Amazon Ergo」を公開（HN 1,758 pt）。開発・エージェント向けで、米国製オープンウェイトで報告した 7 つのコーディングベンチマークすべて 1 位と発表したが、Kimi K3.1 Pro が上回る項目もある。",
+      "keywords": [
+        "open-weight",
+        "aws",
+        "ai-coding"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "NSA が国家安全保障システムに耐量子暗号への即時移行を勧告（HN 1,018 pt、本文は未取得）。一方で NSA・CISA・ONCD の共同声明は AI ラボの成果を「即時かつ広範な脅威ではない」としたと報じられ、騒ぎ自体を批判する「Cryptopocalypse」も 746 pt を集めた。",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "anthropic"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Google DeepMind が薬に対する細胞の反応を予測するモデル CellGemma（Gemma 4 E4B ベース）を公開。Simon Willison 氏の「画像はコードで描かせる方が使える」論も 434 pt。",
+      "keywords": [
+        "open-weight",
+        "ai-research",
+        "image-generation"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "ウォーレン・バフェット氏が 96 歳で死去（12 月 1 日、バークシャー発表）。米国株は 11 月第 3 週に AI 関連株の下落で調整局面入りしたと振り返る記事も。12 月 2 日の日経平均終値は検索で確認できなかった。",
+      "keywords": [
+        "us-stocks",
+        "ai-economy"
+      ]
+    },
+    {
+      "category": "funds",
+      "text": "金融庁の調査で 2026 年 6 月末の NISA 口座数は 3,048 万（半年で 8.1% 増）、1〜6 月の買付額は約 13.8 兆円。投資信託の 11 月の資金流入はまだ確認できず、住宅ローンはフラット 35 の 12 月据え置き予想（3.810%）が出ている。",
+      "keywords": [
+        "new-nisa",
+        "index-fund",
+        "mortgage-rates"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-03-aws-ergo",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T02:52:30+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "llm",
+        "aws",
+        "ai-coding"
+      ],
+      "score": 100,
+      "why": "HN 1,758 pt・674 コメント（TechCrunch 177 pt、Publickey はてブ 30 にも掲載）",
+      "read_min": 7,
+      "tldr": "Amazon が re:Invent 2026 で、ソフトウェア開発とエージェント用途向けの初のオープンウェイトモデル「Amazon Ergo」を公開した（12 月 1 日付）。Amazon の発表では、米国製オープンウェイトモデルの中で、報告した 7 つのコーディングベンチマークすべてで 1 位としている。",
+      "points": [
+        "Amazon 発表のスコアは DeepSWE 74.2、AutomationBench-AA 70.0、FMR-Bench AI SWE 65.4、Terminal-Bench 4.0 46.2% など。ただし同じ図表では Kimi K3.1 Pro が DeepSWE 77.9、Terminal-Bench 4.0 63.3 と上回る項目もあり、「1 位」は比較対象の取り方による",
+        "AI SWE の 1 タスクあたりで 14.3 分・1.41 ドル（Kimi K3.1 Pro は 21.7 分・1.58 ドル）とし、速度とコストの優位を強調している",
+        "発表ページ本文にはパラメータ数・ライセンス名・API 価格の記載は見当たらなかった。X 上では Amazon 関係アカウントなどが、総パラメータ 1.1 兆・アクティブ 550 億の MoE、Hugging Face で重み公開、Bedrock で入力 100 万トークンあたり 1 ドル・出力 3 ドルと伝えている"
+      ],
+      "code": null,
+      "signal": "B! 3 · ▲ 1758",
+      "pick": true
+    },
+    {
+      "id": "2026-12-03-nsa-pqc",
+      "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+      "title": "NSA advises immediate transition to post-quantum cryptography",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T00:52:27+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ],
+      "score": 95,
+      "why": "HN 1,018 pt・638 コメント（米国家安全保障局の公式発表）",
+      "read_min": 5,
+      "tldr": "NSA が国家安全保障システムに対し、耐量子暗号（PQC）への移行を直ちに進めるよう勧告したプレスリリース（本文は取得できず、見出しのみ確認）。前日からの格子暗号をめぐる議論の続きとして HN で 1,000 pt を超えた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 1018",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-advent-of-code",
+      "url": "https://adventofcode.com/2026",
+      "title": "Advent of Code 2026",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T22:47:57+09:00",
+      "category": "be",
+      "keywords": [
+        "programming-language",
+        "algorithm"
+      ],
+      "score": 91,
+      "why": "HN 758 pt",
+      "read_min": 3,
+      "tldr": "毎年 12 月恒例のプログラミングパズル「Advent of Code」の 2026 年版が始まった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 758",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-argmin-cryptopocalypse",
+      "url": "https://www.argmin.net/p/cryptopocalypse",
+      "title": "Cryptopocalypse",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T00:37:49+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "anthropic"
+      ],
+      "score": 90,
+      "why": "HN 746 pt・416 コメント",
+      "read_min": 8,
+      "tldr": "AI ラボが暗号を破ったという噂の広がりと、実際に公表された Anthropic の格子暗号の成果との落差を論じたブログ。成果は特定の方式に対する「galactic」な規模の量子アルゴリズムで、騒ぎは発表の仕方が招いたと批判している。",
+      "points": [
+        "「AI ラボが暗号の大発見を抱えている」という見方が広まり、2048 ビット RSA が破られたといった噂まで出て、一部の大手メディアや著名人が拡散した",
+        "実際の成果は、ある耐量子暗号方式に対する準多項式時間の量子アルゴリズムで、宇宙より大きな量子計算機を要する規模だと著者は説明する",
+        "11 月 16 日に MIT の会合で禁輸付きで発表された経緯を不要だったと批判し、Shor のアルゴリズムも 32 年たって RSA を実用的に破っていないと指摘した"
+      ],
+      "code": null,
+      "signal": "▲ 746",
+      "pick": true
+    },
+    {
+      "id": "2026-12-03-deepmind-cellgemma",
+      "url": "https://deepmind.google/models/gemma/cellgemma/",
+      "title": "CellGemma – Model built to help accelerate discovery of new cancer therapies",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T17:41:23+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-research",
+        "google"
+      ],
+      "score": 86,
+      "why": "HN 529 pt（Google ブログ版 302 pt も同話題）",
+      "read_min": 6,
+      "tldr": "Google DeepMind が、薬に対するヒト細胞の反応を予測する生物学向け基盤モデル「CellGemma」を公開した。Gemma 4 E4B をベースにし、1 枚のワークステーション GPU で動くとしている。",
+      "points": [
+        "細胞を遺伝子の並び（cell sentence）として表現し、約 2 万のヒト遺伝子専用トークンを持つ。薬剤などの摂動に対して、平均的な反応と比べて上下に動く遺伝子のリストを出力する",
+        "研究で用いた 32 のベンチマーク評価すべてで「集団平均」を上回った唯一のモデルだとしている",
+        "論文 PDF、Google Colab、Hugging Face、Google AI Edge で提供。ライセンスの記載はページ上で確認できなかった"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 529",
+      "pick": true
+    },
+    {
+      "id": "2026-12-03-rochko-objections-ai",
+      "url": "https://eugenrochko.com/robots",
+      "title": "Objections to \"AI\"",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T23:34:39+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-adoption",
+        "ai-safety"
+      ],
+      "score": 83,
+      "why": "HN 440 pt・631 コメント",
+      "read_min": 8,
+      "tldr": "生成 AI への異論をまとめた個人ブログ。HN で 600 件超のコメントがつく議論になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 440",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-willison-code-illustrations",
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "title": "Code-driven AI illustrations are more useful than images from image models",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T10:56:11+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "image-generation",
+        "ui-design"
+      ],
+      "score": 83,
+      "why": "HN 434 pt",
+      "read_min": 5,
+      "tldr": "Simon Willison 氏が、LLM に SVG・HTML・Canvas のコードとしてイラストを描かせる方が、画像生成モデルのビットマップより実用的だと論じた。2026 年後半のテキスト系モデルは視覚的な推論が大きく向上したとしている。",
+      "points": [
+        "2026 年後半のフロンティア LLM は、コードを書くことで実用的な 2D 画像や 3D モデルまで作れるようになった",
+        "SVG で作ったポスターは文字の直接修正や Inkscape での編集ができる。画像モデルの出力はビットマップで、拡大時の崩れや文字の一貫性、要素単位の修正が難しい",
+        "写真のような画像は画像モデル向きだが、図解・ポスター・UI 部品・可視化・ゲーム素材はコード生成の方が良い選択だとまとめた"
+      ],
+      "code": null,
+      "signal": "▲ 434",
+      "pick": true
+    },
+    {
+      "id": "2026-12-03-atproto-spaces",
+      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+      "title": "ATProto's private data protocol is now in beta",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T04:07:37+09:00",
+      "category": "be",
+      "keywords": [
+        "privacy",
+        "oss"
+      ],
+      "score": 82,
+      "why": "HN 399 pt",
+      "read_min": 5,
+      "tldr": "Bluesky が使う AT Protocol で、非公開データを扱う仕組み「Spaces」のパブリックベータが始まった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 399",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-backblaze-b2-tracker",
+      "url": "https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b",
+      "title": "Backblaze sending the names of files on B2 to an ad tracker again",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T02:14:13+09:00",
+      "category": "cloud",
+      "keywords": [
+        "object-storage",
+        "privacy"
+      ],
+      "score": 81,
+      "why": "HN 363 pt",
+      "read_min": 2,
+      "tldr": "Backblaze が B2 上のファイル名を広告トラッカーに送っている、という Bluesky 上の指摘が HN で話題になった（タイトルによれば再発）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 363",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-falco-cpp",
+      "url": "https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast",
+      "title": "C++ needs to catch up",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-01T17:18:00+09:00",
+      "category": "be",
+      "keywords": [
+        "programming-language",
+        "memory-safety"
+      ],
+      "score": 80,
+      "why": "HN 352 pt・400 コメント",
+      "read_min": 8,
+      "tldr": "C++ は他言語に追いつく必要があると訴える論考。HN で 400 件のコメントが集まった。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 352",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-bitter-lesson-ai-factory",
+      "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+      "title": "The Bitter Lesson Ate Your AI Factory",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T20:52:13+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-agent",
+        "ai-coding"
+      ],
+      "score": 79,
+      "why": "HN 317 pt・253 コメント",
+      "read_min": 7,
+      "tldr": "「Bitter Lesson」（汎用的な計算資源の活用が作り込みに勝つ）を、AI を使った開発の仕組みづくりに当てはめた論考。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 317",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-shubs-vuln-fud",
+      "url": "https://shubs.io/can-we-stop-with-the-vulnerability-fear-uncertainty-and-doubt-please/",
+      "title": "Can we stop with the vulnerability fear, uncertainty and doubt, please",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T09:52:21+09:00",
+      "category": "sec",
+      "keywords": [
+        "vulnerability-management",
+        "security-industry"
+      ],
+      "score": 79,
+      "why": "HN 325 pt・247 コメント",
+      "read_min": 6,
+      "tldr": "脆弱性をめぐる過度な不安のあおり（FUD）をやめようと呼びかけるセキュリティ研究者のブログ。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 325",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-wirelesswire-generated-os",
+      "url": "https://wirelesswire.jp/2026/12/95023/",
+      "title": "アプリがすべて生成されるOS。AIはついにOSそのものを変えてしまった",
+      "source": "wirelesswire.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-02T16:37:22+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-adoption",
+        "on-device-ai"
+      ],
+      "score": 78,
+      "why": "はてブ 218",
+      "read_min": 8,
+      "tldr": "アプリをインストールするという数十年変わらなかった行為が、AI がアプリを生成する OS によって変わりつつある、という論考。",
+      "points": [],
+      "code": null,
+      "signal": "B! 218",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-tinygo-0-45",
+      "url": "https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0",
+      "title": "TinyGo 0.45.0",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T12:49:59+09:00",
+      "category": "be",
+      "keywords": [
+        "go",
+        "webassembly"
+      ],
+      "score": 78,
+      "why": "HN 294 pt",
+      "read_min": 3,
+      "tldr": "マイコンや WebAssembly 向けの Go コンパイラ TinyGo の 0.45.0 がリリースされた（リリースノートは未確認）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 294",
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-cnbc-buffett",
+      "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+      "title": "Warren Buffett has died",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-02T08:04:12+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "corporate-governance"
+      ],
+      "score": 90,
+      "why": "matched: 米国株（HN 2,045 pt、東洋経済・CoinPost も報道）",
+      "read_min": 5,
+      "tldr": "バークシャー・ハサウェイは 12 月 1 日（米国時間）、ウォーレン・バフェット氏が 96 歳で死去したと発表した。同社は同日の終値で時価総額 1.2 兆ドル。",
+      "points": [
+        "約 60 年にわたる経営で年率ほぼ 20% の複利リターンを上げ、S&P 500 のほぼ 2 倍だったと CNBC は伝えている",
+        "2025 年末に CEO をグレッグ・アベル氏に譲り、2026 年 9 月に会長を退いて名誉会長に。後任の会長はハワード・バフェット氏",
+        "2006 年に資産の 99% を寄付すると表明し、これまでに 600 億ドル超を寄付。東洋経済は日本の商社株投資の背景を、CoinPost は暗号資産に懐疑的だった姿勢を取り上げた"
+      ],
+      "code": null,
+      "signal": "▲ 2045",
+      "pick": true
+    },
+    {
+      "id": "2026-12-03-fsa-nisa-2606",
+      "url": "https://www.fsa.go.jp/policy/nisa/20261002.html",
+      "title": "NISA口座の利用状況に関する調査結果（令和８年６月末時点）について更新しました。",
+      "source": "金融庁",
+      "source_group": "official",
+      "published_at": "2026-12-03T02:00:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "new-nisa",
+        "index-fund",
+        "fsa"
+      ],
+      "score": 88,
+      "why": "matched: nisa, インデックス・金融庁の公式発表",
+      "read_min": 4,
+      "tldr": "金融庁の調査で、2026 年 6 月末の NISA 口座数は 3,048 万口座となり、2025 年 12 月末から 8.1% 増えた。2026 年の利用枠での買付額は 1〜6 月で約 13.8 兆円。",
+      "points": [
+        "買付額の内訳は成長投資枠が約 10.2 兆円、つみたて投資枠が約 3.7 兆円。商品別では投資信託が約 62%、上場株式が約 34%",
+        "つみたて投資枠の買付額のうち約 88% が指定インデックス投資信託",
+        "口座数の増加率は 10 歳代（+56%）・20 歳代（+15%）が高い。買付額は 50 歳代が約 23% で最も多い"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-03-diamond-ai-stocks",
+      "url": "https://diamond.jp/articles/-/404824",
+      "title": "AI関連株総崩れで米国株は調整局面入り、1週間で4兆ドル強の富が吹き飛ぶ - KEYWORDで世界を読む",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-12-03T04:20:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "ai-economy",
+        "semiconductor"
+      ],
+      "score": 82,
+      "why": "matched: 米国株",
+      "read_min": 5,
+      "tldr": "11 月第 3 週（16〜20 日）に米国株が調整局面入りした経緯を整理した記事。好決算や大型 IPO が続いた中で、AI インフラ投資の膨張への懸念が強まったとしている。",
+      "points": [
+        "S&P 500 は 7 営業日続落し、最高値から 10% 超下落。ナスダック総合指数はこの週だけで 10% 下げ、週間下落幅は 2020 年 3 月以来の大きさ",
+        "ナスダック総合指数ベースで 1 週間に 4 兆ドル（約 630 兆円）超の時価総額が失われたとしている",
+        "同じ週にはエヌビディアの過去最高の四半期決算や Anthropic の大型 IPO があったが、ハイパースケーラーの業績の伸びに陰りが見え始めたことが懸念材料とされた（記事後半は有料で未読）"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-03-coinpost-fireblocks-pqb",
+      "url": "https://coinpost.jp/?p=750391",
+      "title": "Fireblocks、ソフトフォーク不要の量子耐性ビットコイン送金方式を公開",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-02T22:30:54+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-custody"
+      ],
+      "score": 80,
+      "why": "matched: ビットコイン, 設計",
+      "read_min": 4,
+      "tldr": "Fireblocks が、量子計算機への耐性を持たせたビットコインの送金方式「Post-Quantum Bitcoin（PQB）」をオープンソースで公開した。現在のコンセンサスルールのまま使え、ソフトフォークは不要としている。",
+      "points": [
+        "楕円曲線暗号の代わりにハッシュ関数で BTC をロックし、使うときは一度きりの秘密の一部の開示と 3 つのハッシュパズルの解答が必要。通常の ECDSA 署名も併用し、攻撃者は両方を破る必要がある",
+        "通常のノードは PQB 取引を中継しないため、マイナーが直接受け付ける必要があり、MARA が Slipstream で受け付ける",
+        "性能・安全性の数値は Fireblocks 自身の見積もりで、第三者監査は未公表。長期的には耐量子署名を加えるソフトフォークが最善と同社も見ている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-03-boj-loan-rate-2610",
+      "url": "http://www.boj.or.jp/statistics/dl/loan/yaku/yaku2610.pdf",
+      "title": "貸出約定平均金利（10月）",
+      "source": "日本銀行",
+      "source_group": "official",
+      "published_at": "2026-12-02T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "boj-statistics"
+      ],
+      "score": 70,
+      "why": "matched: 金利・日銀の公式発表",
+      "read_min": 2,
+      "tldr": "日本銀行が 10 月分の貸出約定平均金利を公表した（本文は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-boj-monetary-base-11",
+      "url": "http://www.boj.or.jp/statistics/boj/other/mb/mb.htm",
+      "title": "マネタリーベース（11月）",
+      "source": "日本銀行",
+      "source_group": "official",
+      "published_at": "2026-12-02T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-statistics"
+      ],
+      "score": 55,
+      "why": "日銀の公式発表",
+      "read_min": 2,
+      "tldr": "日本銀行が 11 月のマネタリーベースを公表した（本文は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-coinpost-btc-glassnode",
+      "url": "https://coinpost.jp/?p=750246",
+      "title": "6万ドル前後のビットコイン、2024年以降のサポート水準試す展開＝グラスノード",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-02T11:30:47+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "on-chain"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "グラスノードは、ビットコインが 2024 年以降の支持帯 5.4 万〜5.9 万ドルを試しているとの分析を示した。週足終値で割り込むかどうかを分岐点として挙げている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-coinpost-fed-stablecoin",
+      "url": "https://coinpost.jp/?p=750227",
+      "title": "米FRB副議長、ステーブルコイン規則は1月18日の施行に間に合わない可能性",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-02T11:00:56+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin",
+        "crypto-regulation",
+        "fed"
+      ],
+      "score": 62,
+      "why": "matched: 暗号資産規制",
+      "read_min": 3,
+      "tldr": "FRB のボウマン副議長は、ステーブルコイン規則の最終決定が 2027 年 1 月 18 日のジーニアス法施行に間に合わない可能性があると述べた。OCC は主要規則を確定済みとされる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-coinpost-bc-caucus-tax",
+      "url": "https://coinpost.jp/?p=750184",
+      "title": "ブロックチェーン推進議連、オンチェーン金融と暗号資産税制を議論",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-02T14:10:32+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-tax",
+        "tokenization",
+        "stablecoin"
+      ],
+      "score": 60,
+      "why": "matched: 暗号資産規制（税制）",
+      "read_min": 3,
+      "tldr": "自民党のブロックチェーン推進議員連盟が 12 月 1 日に会合を開き、トークン化株式の定義や円建てステーブルコインのほか、法人税の時価評価やステーキング報酬など暗号資産税制の見直し要望が出された。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-03-diamond-okushon",
+      "url": "https://diamond.jp/articles/-/404795",
+      "title": "「億ションが数千万円値下げ」でも不動産価格は下がっていない？2027年に起きる3つの異変 - 不動産の新教科書",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-12-03T05:00:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-prices",
+        "housing"
+      ],
+      "score": 58,
+      "why": "matched: 不動産（マンション価格）",
+      "read_min": 6,
+      "tldr": "高額マンションの値下げが話題になる一方、それだけで不動産価格が本格的に下がったとは言えないとして、2027 年の市場の変化を解説する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@AWSOpen",
+      "url": "https://x.com/AWSOpen/status/2127891087670878264",
+      "text": "Amazon Ergo を「ソフトウェア開発とエージェント向けのフロンティア級オープンウェイトモデル」と紹介し、米国製オープンウェイトの中で報告した 7 つのコーディングベンチマークすべてで 1 位、重みは Hugging Face で公開と投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "aws"
+      ],
+      "posted_at": "2026-12-02T07:22:24+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@rohanpaul_ai",
+      "url": "https://x.com/rohanpaul_ai/status/2127877158500753460",
+      "text": "Amazon 初のオープンウェイトモデルは総パラメータ 1.1 兆・アクティブ 550 億の MoE で、100 万トークンのコンテキストを持ち、長時間のエージェント作業向けと整理。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "llm"
+      ],
+      "posted_at": "2026-12-02T06:27:03+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@dnvolz",
+      "url": "https://x.com/dnvolz/status/2128152203898626343",
+      "text": "NSA・CISA・ONCD がフロンティア AI ラボによる暗号の進展について共同声明を出し、現時点の評価では「即時かつ広範な脅威ではない」としていると伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ],
+      "posted_at": "2026-12-03T00:39:59+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@DAlperovitch",
+      "url": "https://x.com/DAlperovitch/status/2128157193153228863",
+      "text": "NSA が国家安全保障システムに耐量子暗号への即時移行を勧告したと紹介。勧告文はフロンティア企業が現在使われる一部の暗号に影響する発見を責任ある形で米政府に開示したと述べている。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ],
+      "posted_at": "2026-12-03T00:59:48+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@ReutersJapan",
+      "url": "https://x.com/ReutersJapan/status/2127901547522895973",
+      "text": "【速報】バークシャー・ハサウェイがウォーレン・バフェット氏の死去を発表したと報じた。",
+      "metrics": null,
+      "heat": null,
+      "category": "stocks",
+      "keywords": [
+        "us-stocks"
+      ],
+      "posted_at": "2026-12-02T08:03:58+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@UN_NERV",
+      "url": "https://x.com/UN_NERV/status/2127907012021506493",
+      "text": "NHK ニュース速報として、米著名投資家ウォーレン・バフェット氏が 96 歳で死去したと伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "stocks",
+      "keywords": [
+        "us-stocks"
+      ],
+      "posted_at": "2026-12-02T08:25:40+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-03",
+      "title": "uv 0.13.12",
+      "repo": "astral-sh/uv",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.13.12",
+      "kind": "release",
+      "note": "git タグの差分で検出した新しいタグ（リリースノートは未確認）",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-04",
+      "title": "米雇用統計（11 月分）",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=749617",
+      "kind": "event",
+      "note": "日付は前日までの日次ファイルと同じ出典（CoinPost 掲載の 21Shares レポート）による。FOMC・日銀会合は 1 週間以内ではないため入れていない",
+      "category": "macro"
+    }
+  ]
+}
