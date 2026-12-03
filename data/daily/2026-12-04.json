@@ -1,0 +1,717 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T06:00:00+09:00",
+  "stats": {
+    "collected": 202,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 49,
+      "tech_blog": 64,
+      "news": 81,
+      "official": 8
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "NSA の耐量子暗号への即時移行勧告を受け、米テック 8 社が支持を表明。Cloudflare は全面耐量子化を 2027 年に前倒し、WireGuard も v2 の検討を始めた。",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "cloudflare"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "暗号解読への懸念からビットコインは一時 5.2 万ドル台まで下げて年初来安値を更新。イーサリアム財団は 2027 年末までの耐量子化を目標に掲げた。",
+      "keywords": [
+        "bitcoin",
+        "ethereum",
+        "post-quantum"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Dwarkesh Patel 氏が AI 研究所の社内専用モデルの一般公開を求める論考を公開し、HN で 500 超のコメントが付いた。",
+      "keywords": [
+        "ai-safety",
+        "anthropic",
+        "openai"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "日経平均は 12 月 3 日に 6 日続伸し 6 万 1,609 円。住宅ローンは利上げを受けて変動金利が 12 月から上がる動き。",
+      "keywords": [
+        "nikkei225",
+        "mortgage-rates"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-04-cloudflare-pq-2027",
+      "url": "https://blog.cloudflare.com/project-quantum-leap/",
+      "title": "Cloudflare will be fully post-quantum in 2027",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-03T22:24:29+09:00",
+      "category": "cloud",
+      "keywords": [
+        "post-quantum",
+        "cloudflare",
+        "cryptography"
+      ],
+      "score": 98,
+      "why": "HN 634 pt・341 コメント（はてブ 19）",
+      "read_min": 10,
+      "tldr": "Cloudflare が全製品と社内基盤の耐量子化の目標を 2029 年から 2027 年に前倒しした。AI による暗号研究の加速と、NSA・CISA・ONCD の共同声明を理由に挙げている。",
+      "points": [
+        "鍵交換の耐量子化はほぼ済んでおり、人間による接続の約 73% が耐量子暗号を使う。残る課題は証明書・トークン・署名による認証の耐量子化",
+        "2026 年末に社内 CA などの主要部品、2027 年 Q1 に耐量子の Merkle Tree Certificates 発行、Q2 に耐量子 JWT・TLS・SSH の認証に対応する計画",
+        "オリジン側が未対応でも Cloudflare Tunnel 経由なら耐量子暗号化でき、耐量子暗号と MTC は無料で提供するとしている"
+      ],
+      "code": null,
+      "signal": "B! 19 · ▲ 634",
+      "pick": true
+    },
+    {
+      "id": "2026-12-04-filippo-nsa-advisory",
+      "url": "https://words.filippo.io/nsa-advisory/",
+      "title": "What to Make of the NSA Advisory",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T04:24:41+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "nsa"
+      ],
+      "score": 96,
+      "why": "HN 1,102 pt・316 コメント（8 社共同声明 HN 454 pt、ITmedia・CNET・GIGAZINE でも報道）",
+      "read_min": 8,
+      "tldr": "暗号技術者 Filippo Valsorda 氏が、NSA の耐量子暗号への即時移行勧告を読み解いた。勧告の対象リストから、P-256 や X25519・Ed25519 など多くの楕円曲線暗号が弱体化している可能性を推測している。同日、Amazon・Anthropic・Apple・Cloudflare・Google・Microsoft・OpenAI・Oracle の 8 社が勧告を支持する共同声明を出した。",
+      "points": [
+        "勧告のインベントリ対象は P-384・P-521 以外の楕円曲線と EdDSA を挙げており、RSA は名指ししていない。量子計算への言及はなく、AI 企業が見つけた古典的な攻撃とみている",
+        "NSA・CISA・ONCD の共同声明は「即時かつ広範な脅威ではない」とし、最近の格子暗号への結果も ML-KEM / ML-DSA の評価を変えないと説明している",
+        "推奨手順は、TLS の鍵交換を X25519MLKEM768 に移し、プライベート PKI を ML-DSA（難しければ RSA 3072 / P-384）へ、WebPKI の更新準備、OpenSSH 10.6 と ML-DSA 鍵への更新"
+      ],
+      "code": null,
+      "signal": "B! 20 · ▲ 1102",
+      "pick": true
+    },
+    {
+      "id": "2026-12-04-wireguard-pq-v2",
+      "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
+      "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T06:26:00+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "networking",
+        "cryptography"
+      ],
+      "score": 94,
+      "why": "HN 974 pt・220 コメント",
+      "read_min": 4,
+      "tldr": "WireGuard 作者の Jason A. Donenfeld 氏がメーリングリストで、AI による暗号解析の進展を受けた当面の対策と、WireGuard v2 の検討開始を明らかにした。",
+      "points": [
+        "安全な経路で 256 ビットの事前共有鍵（PSK）を配れば、安全性は非対称暗号ではなく対称鍵 ChaCha20 に依存するため当面の対策になる",
+        "PSK を安全に配れない場合は、確立したトンネル内で耐量子鍵交換を行い、その結果を PSK スロットに入れる方法を挙げた（一部 VPN 事業者は実施済み）",
+        "v2 は「バージョン付き暗号」の設計で入れ替える方針。日程・採用する暗号・互換性はまだ示していない"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 974",
+      "pick": true
+    },
+    {
+      "id": "2026-12-04-dwarkesh-internal-models",
+      "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+      "title": "Anthropic and OpenAI should release their secret internal models",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T05:28:54+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-safety",
+        "anthropic",
+        "openai"
+      ],
+      "score": 92,
+      "why": "HN 838 pt・547 コメント",
+      "read_min": 12,
+      "tldr": "Dwarkesh Patel 氏が、AI 研究所は社内でだけ使う先端モデルを一定期間一般公開すべきだと論じた。Dario Amodei 氏の「次世代モデルの開発に使う前の待機期間」案に、最低 90 日の一般公開を条件に加える修正案。",
+      "points": [
+        "評価はモデルがテストを見抜くため信頼性が下がっており、一般公開が整合性を確かめる主な手段だと主張",
+        "放っておくと社内と社外のモデル差は広がり、権力の集中や競争の過熱を招くと懸念",
+        "立法者には公開を妨げるのではなく促すよう求め、研究所にも自主的な対応を促している"
+      ],
+      "code": null,
+      "signal": "▲ 838",
+      "pick": true
+    },
+    {
+      "id": "2026-12-04-marcarea-freelance-end",
+      "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
+      "title": "The end of freelance web development",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T03:00:41+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "ai-economy",
+        "coding-agent"
+      ],
+      "score": 88,
+      "why": "HN 607 pt・496 コメント",
+      "read_min": 6,
+      "tldr": "17 年続けたフリーランスのウェブ開発業を、生成 AI で顧客が安く同等の成果を得られるようになったため畳むという個人ブログ。一方で、AI で新しい個人プロジェクトが楽しくなったとも書いている。",
+      "points": [
+        "コーディングエージェントの出力はほぼすべてレビューが必要で、開発がコードレビュー漬けになったと述べる",
+        "Claude Code で和仏辞書データなどを macOS 辞書に変換し、数週間かかる作業が数日で済んだ",
+        "Demucs・WhisperX・LLM 翻訳を組み合わせ、日本語字幕の翻訳を数時間で作れた（手直しは必要）"
+      ],
+      "code": null,
+      "signal": "▲ 607",
+      "pick": true
+    },
+    {
+      "id": "2026-12-04-nvidia-spacex-dc",
+      "url": "https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880",
+      "title": "Nvidia partners with SpaceX to launch datacenters into space",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T00:41:51+09:00",
+      "category": "cloud",
+      "keywords": [
+        "nvidia",
+        "data-center"
+      ],
+      "score": 86,
+      "why": "HN 551 pt・1,599 コメント",
+      "read_min": 5,
+      "tldr": "Nvidia が SpaceX と組み、データセンターを宇宙に打ち上げる計画を進めると The Next Platform が報じた。HN では実現性や冷却をめぐり大きな議論になっている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 551",
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-ai-killchain",
+      "url": "https://ai-killchain.airwars.org",
+      "title": "Anatomy of an AI Kill Chain",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T17:18:38+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-safety",
+        "geopolitics"
+      ],
+      "score": 85,
+      "why": "HN 513 pt・377 コメント",
+      "read_min": 5,
+      "tldr": "紛争監視団体 Airwars による、軍事の標的選定に AI が組み込まれる過程（キルチェーン）を解説するサイト。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 513",
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-openssh-pq",
+      "url": "https://www.openssh.org/pq.html",
+      "title": "OpenSSH Post-Quantum Cryptography",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T04:42:32+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "openssh",
+        "cryptography"
+      ],
+      "score": 77,
+      "why": "HN 271 pt（NSA 勧告に関連して注目）",
+      "read_min": 5,
+      "tldr": "OpenSSH の耐量子暗号への対応状況をまとめた公式ページ。NSA の勧告を受けて改めて注目された。",
+      "points": [],
+      "code": null,
+      "signal": "B! 7 · ▲ 271",
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-prelude-9b",
+      "url": "https://openeurollm.eu/blog/prelude-announcement",
+      "title": "Prelude 9B open European model",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T02:32:51+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "llm"
+      ],
+      "score": 82,
+      "why": "HN 393 pt",
+      "read_min": 5,
+      "tldr": "欧州の OpenEuroLLM プロジェクトが、オープンな 9B パラメータのモデル「Prelude」を発表した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 393",
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-minimax-m4",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "title": "Introducing MiniMax M4",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T00:52:34+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "llm"
+      ],
+      "score": 78,
+      "why": "HN 289 pt",
+      "read_min": 5,
+      "tldr": "中国 MiniMax が新モデル「MiniMax M4」を GitHub で公開した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 289",
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-laravel-go",
+      "url": "https://github.com/laravel/go",
+      "title": "Laravel Go",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T03:16:11+09:00",
+      "category": "be",
+      "keywords": [
+        "go",
+        "oss"
+      ],
+      "score": 78,
+      "why": "HN 293 pt・223 コメント",
+      "read_min": 5,
+      "tldr": "Laravel が Go 向けのリポジトリ「laravel/go」を公開し、HN で PHP フレームワークの Go 進出として議論になっている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 293",
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-agent-harness-ebpf",
+      "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+      "title": "Agent harnesses need their eBPF",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-03T12:55:54+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-agent",
+        "sandbox"
+      ],
+      "score": 77,
+      "why": "HN 269 pt",
+      "read_min": 5,
+      "tldr": "AI エージェントの実行基盤（ハーネス）にも、Linux の eBPF のような安全に拡張・観測できる仕組みが必要だと論じる記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 269",
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-aurora-pg-branching",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/",
+      "title": "Announcing database branching for Amazon Aurora PostgreSQL (Preview)",
+      "source": "tech",
+      "source_group": "news",
+      "published_at": "2026-12-03T01:00:00+09:00",
+      "category": "be",
+      "keywords": [
+        "postgres",
+        "aws",
+        "ai-coding"
+      ],
+      "score": 49,
+      "why": "AWS 公式発表（Publickey でも報道）",
+      "read_min": 5,
+      "tldr": "AWS が Amazon Aurora PostgreSQL のデータベースブランチ機能をプレビュー公開した。開発者や AI コーディングエージェント、プルリクエストごとに本番データの独立したブランチを作り、変更を安全に試せる。",
+      "points": [],
+      "code": null,
+      "signal": "B! 28",
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-aws-ai-factories-claude",
+      "url": "https://www.publickey1.jp/blog/26/aws_ai_factoriesclaudeopenai_chatgpt.html",
+      "title": "「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ",
+      "source": "tech",
+      "source_group": "news",
+      "published_at": "2026-12-04T00:29:28+09:00",
+      "category": "cloud",
+      "keywords": [
+        "aws",
+        "anthropic",
+        "openai"
+      ],
+      "score": 48,
+      "why": "Publickey・GIGAZINE（はてブ）で報道",
+      "read_min": 5,
+      "tldr": "AWS が、顧客のデータセンター内に AI 基盤を構築する「AWS AI Factories」で、Anthropic と OpenAI のモデルを提供すると発表した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-coinpost-btc-pq-selloff",
+      "url": "https://coinpost.jp/?p=750581",
+      "title": "米IT大手8社、耐量子暗号への早期移行を支持 BTC一時5.2万ドル台",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-03T18:23:40+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-market"
+      ],
+      "score": 95,
+      "why": "matched: ビットコイン（年初来安値の記事も統合）",
+      "read_min": 5,
+      "tldr": "米 IT 大手 8 社が耐量子暗号への早期移行を求める米政府指針を支持したことを受け、ビットコインは 3 日に一時 5 万 2,183 ドル（Bitstamp）まで下げ、年初来安値を更新した。米政府は「即時かつ広範な脅威ではない」としている。",
+      "points": [
+        "24 時間の清算額は約 19 億ドル、恐怖・強欲指数は 13（極度の恐怖）。マスク氏の投稿後は 5 万 7,000 ドル台に戻した",
+        "別の記事では清算の約 93% がロングで、下落はデリバティブ主導。先月末のバイナンスの資産流出で現物の流動性が下がっていたことも指摘",
+        "今後の予定として 12 月 4 日の米雇用統計、10 日の FOMC、16 日の米 PMI を挙げている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-04-coinpost-eth-pq-2027",
+      "url": "https://coinpost.jp/?p=750494",
+      "title": "イーサリアム財団、2027年末までの耐量子（PQ）セキュリティを目標と表明",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-03T16:00:03+09:00",
+      "category": "crypto",
+      "keywords": [
+        "ethereum",
+        "post-quantum"
+      ],
+      "score": 80,
+      "why": "matched: 暗号資産（耐量子）",
+      "read_min": 3,
+      "tldr": "イーサリアム財団が、2027 年末までに安全性・稼働継続性・分散性を損なわずに耐量子セキュリティを実現する目標を表明した。",
+      "points": [
+        "量子コンピュータと AI の両方の脅威に備える「PQAI」を進め、計画は strawmap.org で公開",
+        "財団研究者は先月、耐量子と AI 対策の移行完了を 2028 年 12 月までとしていた。今回はこれを前倒しする形",
+        "暗号学者グループ CIRG の多くが過去にイーサリアムに貢献していると記事は伝えている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-04-recruit-mortgage-dec",
+      "url": "https://finance.recruit.co.jp/article/n292/",
+      "title": "住宅ローンの変動金利、12月から上昇の動き 固定金利は11月に低下",
+      "source": "finance.recruit.co.jp",
+      "source_group": "news",
+      "published_at": "2026-11-27T00:00:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "interest-rates",
+        "housing"
+      ],
+      "score": 85,
+      "why": "matched: 住宅ローン, 金利",
+      "read_min": 6,
+      "tldr": "9 月の日銀利上げを受け、大手行の短期プライムレートは 2.375% から 2.625% に上がり、住宅ローンの変動金利は 12 月から新規借入分で上がる見込み（11 月 27 日公開の記事）。10 年固定は 11 月に大手 4 行が引き下げていた。",
+      "points": [
+        "三菱 UFJ 銀行は新規借入の変動金利の基準金利を 12 月 1 日から見直すと発表。ネット銀行の一部は 11 月に引き上げ済み",
+        "11 月時点の新規の最低金利は三菱 UFJ 銀行が変動 1.195%・10 年固定 3.89%、三井住友銀行が変動 1.225〜1.525%・10 年固定 3.70%",
+        "多くの金融機関は融資実行月の金利を適用するため、引き渡し時期によって契約時より金利が上がりうる点に注意を促している"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-04-kabutan-nikkei-1203",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612031049",
+      "title": "【↑】日経平均 大引け｜ 6日続伸、グーグルDC計画でAI半導体株が高い (12月3日)",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 80,
+      "why": "matched: 株式（前営業日の終値）",
+      "read_min": 3,
+      "tldr": "12 月 3 日の日経平均は 6 日続伸し、前日比 977.17 円（1.61%）高の 6 万 1,609.90 円で終えた。AI・半導体関連が買われた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-diamond-nvidia-finance",
+      "url": "https://diamond.jp/articles/-/405010",
+      "title": "「フアン氏CEO復帰」でも続くAI株の調整、新興企業支える“エヌビディア金融”の縮小がブーム変調リスクに - Diamond マーケットラボ",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-04T04:20:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nvidia",
+        "us-stocks",
+        "ai-economy"
+      ],
+      "score": 72,
+      "why": "matched: 米国株",
+      "read_min": 6,
+      "tldr": "エヌビディアはフアン氏が 11 月 23 日に CEO に復帰したが、株価は 10 月の最高値より約 3 割低い水準にとどまる。記事は、GPU 担保融資などで AI 新興企業を支えてきた資金の流れの縮小をリスクとして論じている（後半は有料）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-coinpost-apechain-hack",
+      "url": "https://coinpost.jp/?p=750427",
+      "title": "エイプチェーンでハッキング事件、15億円相当のApeCoinが流出",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-03T09:10:13+09:00",
+      "category": "crypto",
+      "keywords": [
+        "exchange-hack",
+        "security-incident"
+      ],
+      "score": 65,
+      "why": "matched: 暗号資産（ハッキング）",
+      "read_min": 5,
+      "tldr": "エイプチェーンでハッキングが起き、約 987 万ドル相当の ApeCoin がイーサリアム上から流出した。ApeCoin は 24 時間で 17.7% 下落した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-coinpost-trump-media-btc",
+      "url": "https://coinpost.jp/?p=750600",
+      "title": "トランプ・メディア、一部のビットコイン所有権を移転 320億円借り入れ",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-03T22:45:42+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-treasury"
+      ],
+      "score": 68,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "トランプ・メディアがブロックチェーン・ドットコムから 2 億ドルを借り入れ、一部のビットコインの所有権を移転した。年利 8.15%、満期の定めはない。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-coinpost-nri-canton",
+      "url": "https://coinpost.jp/?p=750463",
+      "title": "野村総研、日本金融機関向けにカントン上のトークン化資産提供で合意",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-03T11:30:30+09:00",
+      "category": "crypto",
+      "keywords": [
+        "tokenization"
+      ],
+      "score": 55,
+      "why": "matched: 暗号資産（トークン化）",
+      "read_min": 5,
+      "tldr": "野村総合研究所とデジタルアセットが、カントン・ネットワーク上のトークン化資産を日本の金融機関に提供するための基本合意書を結んだ。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-investing-waymo",
+      "url": "https://jp.investing.com/news/stock-market-news/article-1778791",
+      "title": "WaymoがIPO前に従業員株式売却で約140億ドルの評価額を目指す――Bloomberg",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-04T04:39:29+09:00",
+      "category": "stocks",
+      "keywords": [
+        "ipo",
+        "us-stocks"
+      ],
+      "score": 50,
+      "why": "matched: 米国株（IPO 前の評価額）",
+      "read_min": 5,
+      "tldr": "Bloomberg によると、Waymo は IPO 前の従業員株式売却で約 140 億ドルの評価額を目指している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-diamond-condo-market",
+      "url": "https://diamond.jp/articles/-/404990",
+      "title": "マンション相場は「暴落」してるの？下げ止まりはいつ？今買う場合の鉄則は？【マンションインフルエンサー座談会5】 - マンション羅針盤 管理＆売買",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-04T04:25:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-prices",
+        "housing"
+      ],
+      "score": 55,
+      "why": "matched: 不動産",
+      "read_min": 5,
+      "tldr": "上昇から下落に転じたマンション相場の先行きを、マンションインフルエンサーが座談会形式で議論する連載記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-04-fsa-aichi-trust",
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/202612kenei.html",
+      "title": "あいち銀行に対する信託兼営認可について公表しました。",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-02T19:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fsa",
+        "regional-banks"
+      ],
+      "score": 45,
+      "why": "金融庁の公式発表",
+      "read_min": 2,
+      "tldr": "金融庁があいち銀行に信託業務の兼営を認可した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@dnvolz",
+      "url": "https://x.com/dnvolz/status/2128152203898626343",
+      "text": "NSA・CISA・ONCD が先端 AI 研究所による暗号分野の進展について共同声明を出し、現時点の評価では「即時かつ広範な脅威ではない」としていると紹介。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@jackhidary",
+      "url": "https://x.com/jackhidary/status/2128284058425721204",
+      "text": "NSA が国家安全保障システムの所有者・運用者・ベンダーに耐量子暗号への移行を「直ちに加速」するよう求め、6 つの即時対応を示したと要約。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "nsa"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50744609",
+      "text": "『Cloudflare will be fully post-quantum in 2027』のスレッド。341 件のコメント",
+      "metrics": "▲ 634  ✉ 341",
+      "heat": 100,
+      "category": "cloud",
+      "keywords": [
+        "post-quantum",
+        "cloudflare"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50736464",
+      "text": "『Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth』のスレッド。220 件のコメント",
+      "metrics": "▲ 974  ✉ 220",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "networking"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@CertiK",
+      "url": "https://x.com/CertiK/status/2128570284269875355",
+      "text": "AI 支援の暗号研究が広く使われる暗号への懸念を生み、12 月 2 日に NSA が耐量子暗号への移行加速を求め、Anthropic・OpenAI など 8 社が支持したと整理。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "bitcoin"
+      ],
+      "posted_at": null
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-04",
+      "title": "米雇用統計（11 月分）",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=749523",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（米国時間）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "FOMC 結果発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=749523",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（12 月 10 日）。日銀会合は 12 月 17〜18 日で 1 週間以内ではない",
+      "category": "macro"
+    }
+  ]
+}
