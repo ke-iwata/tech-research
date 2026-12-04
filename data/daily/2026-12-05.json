@@ -1,0 +1,782 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T05:40:00+09:00",
+  "stats": {
+    "collected": 221,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "tech_blog": 85,
+      "hackernews": 48,
+      "news": 78,
+      "official": 10
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "crypto",
+      "text": "耐量子暗号への移行要請を受けた売りで、ビットコイン保有者の 12 月 3 日の実現損失は約 40 億ドルと過去最大に。メタプラネットは保有 BTC の一部売却を容認し、10 万 BTC 目標を取り下げた。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "bitcoin-treasury"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "Chrome が 2027 年 3 月 15 日から ECDSA P-256 の認証局鍵を信頼しない方針を発表。Tailscale も v1.106 で耐量子の鍵交換を導入した。",
+      "keywords": [
+        "web-browser",
+        "post-quantum",
+        "cryptography"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Alibaba が Qwen4-35B-A3B（活性 3B の MoE）を Apache 2.0 で公開し、Raschka 氏はオープンウェイトの遅れを 2〜6 か月と分析。",
+      "keywords": [
+        "open-weight",
+        "local-llm"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "日経平均は 12 月 4 日に 1,665 円安の 5 万 9,944 円と急反落。AI・半導体株が売られ、フラット35 の 12 月金利は 3.85% で過去最高を更新した。",
+      "keywords": [
+        "nikkei225",
+        "mortgage-rates"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-05-superlogical-rex",
+      "url": "https://www.superlogical.com/updates/rex-available-to-everyone",
+      "title": "Rex is now available to everyone",
+      "source": "superlogical.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T02:20:53+09:00",
+      "category": "be",
+      "keywords": [
+        "cli",
+        "oss"
+      ],
+      "score": 95,
+      "why": "HN 1050 pt・369 コメント",
+      "read_min": 5,
+      "tldr": "ターミナル画面とマルチプレクサのバックエンドを一体化した「Rex」が招待制ウェイトリストを外し、誰でもアカウントなしでダウンロードできるようになった。セッションはサーバー側で動き続け、切断や再起動後も別端末から同じ状態に戻れる。",
+      "points": [
+        "無料・アカウント不要・セルフホスト可能で、テレメトリや追跡は行わないと説明している",
+        "macOS アプリ、iPhone / iPad、Linux・Windows・FreeBSD 向けの Rex Server で提供。Windows 版はアルファで 2027 年初頭の一般公開を見込む",
+        "CLI からコマンド実行・完了待ち・出力の取得ができ、テスト実行などをスクリプトから扱える"
+      ],
+      "code": {
+        "file": "shell",
+        "lang": "bash",
+        "text": "$ rex run --label tests --split=below -- make test\n$ rex wait tests; echo $?\n$ rex capture -b tests | grep -- '--- FAIL'"
+      },
+      "signal": "B! 3 · ▲ 1050",
+      "pick": true
+    },
+    {
+      "id": "2026-12-05-google-chrome-p256",
+      "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+      "title": "Keeping HTTPS Connections Safe in Chrome",
+      "source": "blog.google",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-04T15:00:53+09:00",
+      "category": "sec",
+      "keywords": [
+        "web-browser",
+        "post-quantum",
+        "cryptography"
+      ],
+      "score": 94,
+      "why": "HN 473 pt・はてブ 80",
+      "read_min": 6,
+      "tldr": "Google は Chrome で 2027 年 3 月 15 日以降、ECDSA P-256（secp256r1）の鍵を持つ認証局を信頼しない方針を発表した。該当 CA の証明書チェーンを使うサイトは、期限までに P-256 以外の鍵の CA から証明書を取り直す必要がある。",
+      "points": [
+        "期限後は P-256 の CA 鍵に連なる証明書のサイトを開くと、Chrome がフルページの警告を表示する",
+        "サーバー側の鍵交換はハイブリッド方式の X25519MLKEM768 の採用を推奨している",
+        "耐量子の認証方式として Merkle Tree Certificates（MTC）を CA と協力し 2027 年初頭に提供する計画"
+      ],
+      "code": null,
+      "signal": "B! 80 · ▲ 473",
+      "pick": true
+    },
+    {
+      "id": "2026-12-05-qwen4-35b-a3b",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "title": "Qwen4-35B-A3B",
+      "source": "huggingface.co",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T11:12:12+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "local-llm",
+        "llm"
+      ],
+      "score": 94,
+      "why": "HN 945 pt・226 コメント",
+      "read_min": 4,
+      "tldr": "Alibaba の Qwen チームが、総 35B・活性 3B パラメータのマルチモーダル MoE モデル Qwen4-35B-A3B を Apache 2.0 で公開した。線形注意とスパース注意を組み合わせ、ネイティブで約 100 万トークンの文脈長を持つ。",
+      "points": [
+        "40 層・256 エキスパート（8 ルーティング＋1 共有）の MoE で、ネイティブ文脈長は 1,048,576 トークン",
+        "モデルカード掲載値は GPQA Diamond 86.9、Terminal Bench 4.1 21.2 など（独立検証ではない）",
+        "公開直後から Unsloth の GGUF（約 18GB RAM で動作）や Ollama などローカル実行の対応が相次いだ"
+      ],
+      "code": {
+        "file": "load.py",
+        "lang": "python",
+        "text": "# pip install -U transformers accelerate\nfrom transformers import AutoProcessor, AutoModelForMultimodalLM\n\nprocessor = AutoProcessor.from_pretrained(\"Qwen/Qwen4-35B-A3B\")\nmodel = AutoModelForMultimodalLM.from_pretrained(\"Qwen/Qwen4-35B-A3B\", device_map=\"auto\")"
+      },
+      "signal": "B! 1 · ▲ 945",
+      "pick": true
+    },
+    {
+      "id": "2026-12-05-raschka-open-weight-gap",
+      "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+      "title": "How far behind are open-weight models?",
+      "source": "sebastianraschka.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T01:22:57+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "benchmark",
+        "llm"
+      ],
+      "score": 91,
+      "why": "HN 792 pt・611 コメント",
+      "read_min": 12,
+      "tldr": "Sebastian Raschka 氏が、オープンウェイトモデルはプロプライエタリの最先端モデルに対しておおむね 2〜6 か月遅れていると分析した。12 月 3 日時点で中国系と米国系の最上位オープンウェイトモデルの間にも約 3 か月の差があるとしている。",
+      "points": [
+        "中国系首位の Kimi K3.1 Pro は、同水準にプロプライエタリ側が達してから約 3 か月遅れ（公開時点では 64 日）",
+        "米国系首位の Amazon Ergo は約 6 か月遅れ（公開時点で 175 日）",
+        "過去の主要モデル公開時の遅れは Llama 3.1 405B が 71 日、DeepSeek-R1 が 130 日。各ラボが非公開モデルで先に同水準に達していた可能性も指摘"
+      ],
+      "code": null,
+      "signal": "▲ 792",
+      "pick": true
+    },
+    {
+      "id": "2026-12-05-drawsolve-quit-big-tech",
+      "url": "https://drawsolve.com/blog/building-with-ai",
+      "title": "I quit big tech to build with AI",
+      "source": "drawsolve.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T09:55:48+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "ai-economy"
+      ],
+      "score": 92,
+      "why": "HN 814 pt・429 コメント",
+      "read_min": null,
+      "tldr": "大手テック企業を辞めて AI を使った開発に取り組むことにした個人の体験記。HN で 400 件超のコメントが付いた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 814",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-melurna-bank-ssn",
+      "url": "https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/",
+      "title": "US banks are sharing Social Security numbers with advertising giants Reddit, X",
+      "source": "melurna.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T21:37:52+09:00",
+      "category": "sec",
+      "keywords": [
+        "privacy"
+      ],
+      "score": 86,
+      "why": "HN 527 pt・203 コメント",
+      "read_min": null,
+      "tldr": "米国の銀行のオンラインフォームが、社会保障番号などの入力情報を広告事業者に送っている可能性を指摘する調査記事。タイトルでは Reddit や X が送信先に挙がっている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 527",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-ecc-nsa-rediscover",
+      "url": "https://an.dywa.ng/ecc.html",
+      "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+      "source": "an.dywa.ng",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T01:00:11+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "post-quantum",
+        "nsa"
+      ],
+      "score": 85,
+      "why": "HN 490 pt・319 コメント",
+      "read_min": null,
+      "tldr": "NSA が警告した楕円曲線暗号の「最近の発見」は NSA が 2015 年頃から把握していた攻撃の再発見で、LLM でも再現できるようになったため公表に至ったのではないかと推測する論考。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 490",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-nixos-2611",
+      "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+      "title": "NixOS 26.11",
+      "source": "nixos.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T04:24:34+09:00",
+      "category": "cloud",
+      "keywords": [
+        "linux",
+        "oss"
+      ],
+      "score": 85,
+      "why": "HN 483 pt・230 コメント",
+      "read_min": null,
+      "tldr": "NixOS の安定版 26.11 がリリースされた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 483",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-tailscale-pqc",
+      "url": "https://tailscale.com/blog/pqc-key-exchange",
+      "title": "Post-quantum key exchange in Tailscale v1.106",
+      "source": "tailscale.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T03:29:02+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "networking"
+      ],
+      "score": 85,
+      "why": "HN 497 pt・95 コメント",
+      "read_min": null,
+      "tldr": "Tailscale が v1.106 で耐量子の鍵交換を導入したと発表した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 497",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-gcp-ai-billing-alert",
+      "url": "https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/",
+      "title": "Google sent me to collections: GCP's 20-min AI alert fired 10h late ($76K bill)",
+      "source": "reddit.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T22:35:38+09:00",
+      "category": "cloud",
+      "keywords": [
+        "google",
+        "llm-cost"
+      ],
+      "score": 84,
+      "why": "HN 479 pt・284 コメント",
+      "read_min": null,
+      "tldr": "GCP の予算アラートが 10 時間遅れて発報し、AI 関連の利用で 7.6 万ドルの請求を受けたという利用者の投稿。HN でクラウド課金アラートの遅延が議論になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 479",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-laravel-cobol",
+      "url": "https://github.com/pihedy/laravel-cobol",
+      "title": "Laravel for COBOL",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T01:37:44+09:00",
+      "category": "be",
+      "keywords": [
+        "php",
+        "programming-language"
+      ],
+      "score": 84,
+      "why": "HN 468 pt・169 コメント",
+      "read_min": null,
+      "tldr": "Laravel 風の開発体験を COBOL で実現するとうたう GitHub プロジェクト。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 468",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-rakuten-sec-leak-3rd",
+      "url": "https://www.rakuten-sec.co.jp/web/info/info20261204-02.html",
+      "title": "お客様情報漏えいに関する経緯と今後の対応について（第3報）:楽天証券",
+      "source": "rakuten-sec.co.jp",
+      "source_group": "official",
+      "published_at": "2026-12-04T17:16:36+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident"
+      ],
+      "score": 83,
+      "why": "はてブ 304",
+      "read_min": null,
+      "tldr": "楽天証券が 11 月に公表した顧客情報漏えい事案について、経緯と今後の対応をまとめた第 3 報を公表した。報道では、検証環境に置かれた本番データが WAF の設定漏れを突いた SQL インジェクションで窃取されたとされる。",
+      "points": [],
+      "code": null,
+      "signal": "B! 304",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-technoedge-agent-ambition",
+      "url": "https://www.techno-edge.net/article/2026/12/04/5897.html",
+      "title": "AIエージェントの限界を決めるのは「頼む側の野心」 Claude Code開発者が説く、10倍の目標と検証の作り方 | テクノエッジ TechnoEdge",
+      "source": "techno-edge.net",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-04T09:54:52+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "claude"
+      ],
+      "score": 83,
+      "why": "はてブ 300",
+      "read_min": null,
+      "tldr": "Claude Code の開発に携わる人物が「あなたの野心がエージェントのボトルネックだ」と題した論考を X で公開し、表示回数は約 334 万回に達した。目標を 10 倍に設定することと検証の仕組みづくりを説いている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 300",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-deepseek-v41-flash-4090",
+      "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+      "source": "axel-labs.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T05:30:54+09:00",
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "open-weight"
+      ],
+      "score": 82,
+      "why": "HN 393 pt・101 コメント",
+      "read_min": null,
+      "tldr": "748B パラメータの DeepSeek-v4.1-Flash を、改変なしで RTX 4090 1 枚で動かしたとする実験報告。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 393",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-futurism-openai-capital",
+      "url": "https://futurism.com/artificial-intelligence/openai-financial-trouble",
+      "title": "OpenAI Is Struggling to Raise Capital: \"Air has come out of the bubble\"",
+      "source": "futurism.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T13:14:12+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-economy"
+      ],
+      "score": 80,
+      "why": "HN 346 pt・315 コメント",
+      "read_min": null,
+      "tldr": "OpenAI の資金調達が難航しているとする Futurism の記事。同日には第 4 四半期の売上目標の達成が遅れているとの報道も伝わり、ハイテク株の売り材料になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 346",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-coinpost-btc-realized-loss",
+      "url": "https://coinpost.jp/?p=750776",
+      "title": "ビットコイン保有者の実現損失、1日約6400億円で過去最大に＝グラスノード",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-04T22:00:56+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-market"
+      ],
+      "score": 92,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "グラスノードによると、ビットコイン保有者が 12 月 3 日に確定させた実現損失は約 40 億ドルで、1 日として過去最大になった。NSA の耐量子暗号への移行要請が売りのきっかけとみられ、価格は一時 2 年 4 か月ぶりの安値を付けた。",
+      "points": [
+        "3 日の実現損失は約 40 億ドル（約 6,439 億円）で、2022 年 6 月の約 32 億ドルを 25% 上回った",
+        "BTC は一時 5 万 1,000 ドルを割り込み、2024 年 8 月以来の安値。1 日の下落率は一時 10% を超えた",
+        "1 時間で約 9.6 億ドル分のポジションが清算された（コイングラス）。業界幹部は実用的な量子攻撃は実証されていないと反論している"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-05-coinpost-metaplanet-sell",
+      "url": "https://coinpost.jp/?p=750717",
+      "title": "メタプラネット、保有ビットコインの約15％売却を容認 10万BTC目標を撤回",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-04T13:02:52+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-treasury",
+        "bitcoin"
+      ],
+      "score": 86,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "メタプラネットが資本配分方針を改定し、保有ビットコインの一部売却を容認した。2026 年末に 10 万 BTC を保有する目標は取り下げた。",
+      "points": [
+        "9 月末時点の保有は 4 万 4,000 BTC で、約 15%（約 6,600 BTC）が売却の目安とされる",
+        "売却は市場環境や mNAV、資金需要を踏まえて段階的に行う。21 万 BTC は期限なしの長期目標として残す",
+        "売却資金は自社株買い、種類株式の償還、安定収益資産への投資、BTC の買い戻しに充てるとしている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-05-fsa-startup-lending",
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/20261204/20261204.html",
+      "title": "「スタートアップ企業向け融資の持続的・安定的な発展に向けた考え方」（案）について公表しました。",
+      "source": "fsa.go.jp",
+      "source_group": "official",
+      "published_at": "2026-12-05T02:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fsa",
+        "bank-supervision"
+      ],
+      "score": 70,
+      "why": "金融庁の公式発表",
+      "read_min": 3,
+      "tldr": "金融庁が「スタートアップ企業向け融資の持続的・安定的な発展に向けた考え方」の案を公表し、意見募集を始めた。金融審議会の提言を受け、金融機関との意見交換や海外調査の成果を整理したもの。",
+      "points": [
+        "意見募集の期限は 2027 年 1 月 3 日 17 時（必着）で、e-Gov から提出する",
+        "2026 年 5 月公表の事業性融資に関する基本的な考え方の別紙として公表される予定",
+        "先行して取り組む金融機関などとの意見交換や海外調査を踏まえて取りまとめた"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-05-coinpost-sec-tokenized-stocks",
+      "url": "https://coinpost.jp/?p=750659",
+      "title": "米SEC委員長、トークン化株式の取引容認は「最初の一歩」",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-04T17:00:47+09:00",
+      "category": "crypto",
+      "keywords": [
+        "tokenization",
+        "crypto-regulation"
+      ],
+      "score": 72,
+      "why": "matched: 米国株（トークン化株式）",
+      "read_min": 4,
+      "tldr": "米 SEC のアトキンス委員長が、トークン化株式の取引を条件付きで認める「イノベーション免除制度」を正式な規則づくりへの最初の一歩と位置付けた。数か月以内にトークン化証券の規則検討が進むことにも期待を示した。",
+      "points": [
+        "免除制度は 9 月に承認された 5 年間の時限措置で、許可制の AMM と流動性プールでトークン化した米国上場株を売買する場を「取引所」の定義から外す",
+        "トークン化前に発行体へ通知が必要で、発行体は 30 日以内に異議を申し立てられる。アマゾンやテスラなどが異議を表明している",
+        "トレードスルー・ルール（規則 611）の撤廃提案についてはパブリックコメントを精査中と説明した"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-05-kabutan-nikkei-1204",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612041211",
+      "title": "【↓】日経平均 大引け｜ 7日ぶり急反落、AI関連が売られ6万円割れ (12月4日)",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": "2026-12-04T15:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 84,
+      "why": "matched: 米国株（日経平均の終値）",
+      "read_min": null,
+      "tldr": "12 月 4 日の日経平均は前日比 1,665 円安の 5 万 9,944 円と 7 営業日ぶりに急反落し、6 万円を割り込んだ。暗号技術への懸念による米ハイテク株安や OpenAI の売上目標未達の報道を受け、AI・半導体関連が売られた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-nhk-flat35-dec",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261201de84310",
+      "title": "フラット35 12月の適用金利 2か月ぶりに過去最高を更新",
+      "source": "NHK",
+      "source_group": "news",
+      "published_at": "2026-12-01T00:00:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "interest-rates"
+      ],
+      "score": 82,
+      "why": "matched: 住宅ローン, 金利",
+      "read_min": null,
+      "tldr": "フラット35 の 12 月の適用金利は、最長 35 年の最も低い金利が 3.85% となり、2 か月ぶりに過去最高を更新したと報じられた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-coinpost-jpm-btc-short-cover",
+      "url": "https://coinpost.jp/?p=750668",
+      "title": "JPモルガン、ビットコイン売り方の買い戻し開始と分析 ETF流出も一服",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-04T15:00:13+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-etf",
+        "bitcoin"
+      ],
+      "score": 74,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "JP モルガンは 2 日付のリポートで、ビットコインと金のモメンタム系トレーダーの「極端」な売り持ちの買い戻しが始まったと分析した。米 BTC 現物 ETF は 10 営業日ぶりに資金流入へ転じたが、翌 3 日に価格は急落した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-coinpost-solana-pq",
+      "url": "https://coinpost.jp/?p=750636",
+      "title": "ソラナが耐量子のロードマップ発表、2027年3月末までに資産保護実現へ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-04T09:02:12+09:00",
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "blockchain-infra"
+      ],
+      "score": 66,
+      "why": "matched: 暗号資産・耐量子",
+      "read_min": null,
+      "tldr": "ソラナ財団が量子コンピュータのリスクへの対策ロードマップを発表し、2027 年 3 月末までにメインネット上の資産を保護する対策を完了する目標を示した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-coinpost-jpyc-redemption",
+      "url": "https://coinpost.jp/?p=750712",
+      "title": "JPYC、償還上限を1日100万円から1回100万円に引き上げ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-04T13:05:57+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin"
+      ],
+      "score": 58,
+      "why": "日本円ステーブルコインの制度変更",
+      "read_min": null,
+      "tldr": "JPYC が JPYC EX の償還上限を 1 日 100 万円から 1 回 100 万円に変更した。発行・償還ともに 1 回 100 万円の取引ができるようになった。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-nikkei-equipment-expense",
+      "url": "https://www.nikkei.com/article/DGXZQOUA0320K0T01C26A2000000/",
+      "title": "企業の備品経費基準30年ぶり引き上げ、13万円未満に 政府・与党 - 日本経済新聞",
+      "source": "nikkei.com",
+      "source_group": "news",
+      "published_at": "2026-12-03T18:35:14+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal"
+      ],
+      "score": 62,
+      "why": "税制改正（はてブ 85）",
+      "read_min": null,
+      "tldr": "政府・与党は 2027 年度税制改正で、企業が備品などを一度に全額経費にできる上限を 10 万円未満から 13 万円未満に引き上げる方針。物価上昇を踏まえ約 30 年ぶりに見直す。",
+      "points": [],
+      "code": null,
+      "signal": "B! 85",
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-toyokeizai-anthropic-spacex",
+      "url": "https://toyokeizai.net/articles/-/966597?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "『米国会社四季報』編集長が解説､巨額IPOのアンソロピックとスペースXの決算から見えるAI相場を動かすカネの流れ | ビジネス | 東洋経済オンライン",
+      "source": "東洋経済",
+      "source_group": "news",
+      "published_at": "2026-12-04T17:01:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "ipo",
+        "anthropic",
+        "us-stocks"
+      ],
+      "score": 64,
+      "why": "matched: 米国株",
+      "read_min": null,
+      "tldr": "『米国会社四季報』編集長が、上場したアンソロピックとスペース X の決算から AI 相場を動かす資金の流れを解説する記事。両社は計算資源をめぐり顧客・供給者の関係にあるとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-05-posfie-mortgage-prepay",
+      "url": "https://posfie.com/@petaritape/p/fsgmXIL",
+      "title": "あの、住宅ローンってわざわざ繰り上げ返済する必要あるんですか？ 団信もついてるし、インフレで借金の実質的な価値も下がる。 だったら35年かけてゆっくり返した方が得じゃないですか？？→「繰上げ返済で完済しました 負債なしです」",
+      "source": "posfie.com",
+      "source_group": "news",
+      "published_at": "2026-12-04T15:39:15+09:00",
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "housing"
+      ],
+      "score": 70,
+      "why": "matched: 住宅ローン, 金利（はてブ 215）",
+      "read_min": null,
+      "tldr": "住宅ローンの繰り上げ返済は必要かという問いに、金利上昇下での総返済額や資産運用との比較など賛否の意見が集まった投稿まとめ。",
+      "points": [],
+      "code": null,
+      "signal": "B! 215",
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@ModelScope2022",
+      "url": "https://x.com/ModelScope2022/status/2128671392749199813",
+      "text": "Qwen4-35B-A3B を紹介。総 35B・活性 3B、ネイティブ 100 万トークン文脈のオープンウェイトのマルチモーダルモデルで、ローカル実行向けとしている。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "local-llm"
+      ],
+      "posted_at": "2026-12-04T11:03:03+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@UnslothAI",
+      "url": "https://x.com/UnslothAI/status/2128672937003917660",
+      "text": "Qwen4 35B-A3B を Unsloth の Dynamic GGUF で 18GB RAM から動かせると告知。MLX 版の量子化モデルも公開した。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "open-weight"
+      ],
+      "posted_at": "2026-12-04T11:09:11+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@AndrewCurran_",
+      "url": "https://x.com/AndrewCurran_/status/2128760019546144966",
+      "text": "Chrome が 3 か月後に ECDSA P-256（secp256r1）の鍵を信頼しなくなると短く紹介。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "web-browser",
+        "post-quantum"
+      ],
+      "posted_at": "2026-12-04T16:55:13+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@CoinDesk",
+      "url": "https://x.com/CoinDesk/status/2128496439403663535",
+      "text": "暗号解読への懸念で BTC が 5.3 万ドルを割り、14 億ドルのレバレッジポジションが清算されたと速報。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "posted_at": "2026-12-03T23:27:51+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@coingecko",
+      "url": "https://x.com/coingecko/status/2128786169114612175",
+      "text": "量子コンピュータへの懸念による売りで、ビットコインは史上最高値から 60% 下落した水準にあると投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market"
+      ],
+      "posted_at": "2026-12-04T18:39:08+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@IIICapital",
+      "url": "https://x.com/IIICapital/status/2128637866347503620",
+      "text": "仮に署名が破られても BIP-32 ウォレットの多くの BTC を回復する道筋が既に提案されていると指摘し、売りの理由に疑問を示した。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "posted_at": "2026-12-04T08:49:50+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-05",
+      "title": "opentelemetry-go v1.48.0",
+      "repo": "open-telemetry/opentelemetry-go",
+      "url": "https://github.com/open-telemetry/opentelemetry-go/releases/tag/v1.48.0",
+      "kind": "release",
+      "note": "git タグの差分で検出",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-05",
+      "title": "uv 0.13.13",
+      "repo": "astral-sh/uv",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.13.13",
+      "kind": "release",
+      "note": "git タグの差分で検出",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "FOMC 結果発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=749523",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（12 月 10 日）",
+      "category": "macro"
+    }
+  ]
+}
