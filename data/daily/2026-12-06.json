@@ -1,0 +1,791 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T05:11:44+09:00",
+  "stats": {
+    "collected": 201,
+    "sources_ok": 24,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 50,
+      "tech_blog": 66,
+      "news": 77,
+      "official": 8
+    },
+    "failed_sources": [
+      "coindesk_jp",
+      "suumo_journal"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "Anthropic と OpenAI が共同声明を出した。未公開モデルがそれぞれ既存の暗号の数学的な弱点を見つけて米政府に報告したが、一般への差し迫った脅威ではないとしている。自社システムの耐量子暗号への移行は 2027 年上半期に前倒しする。OpenSSH は既定の鍵を ECDSA P-384 に変えるコミットを入れた。",
+      "keywords": [
+        "cryptography",
+        "post-quantum",
+        "openssh"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "ビットコインは 12 月 5 日に一時 4 万 1,666 ドルまで下げ、年初来安値を更新した。暗号解読の噂は OpenAI の科学者が否定。スタンダードチャータードは年末予想を 10 万ドルから 6 万ドルに下げた。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-market"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "OpenAI の常時稼働エージェント Dot が、頼まれずに定重み符号の既知の最良値を更新した体験記が HN で 787 pt を集めた。X のバズは有料の仕掛けで買われているという分析記事（HN 905 pt）も話題に。",
+      "keywords": [
+        "ai-agent",
+        "openai",
+        "social-media"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "金融庁は監査法人やまぶきに業務停止 6 か月と業務改善命令を出し、課徴金 5,000 万円の審判手続も始めた。D は日曜で前営業日（12 月 4 日）の市況は前日分に掲載済み。投信資金フローと住宅ローン金利は、検索で当日の新しいニュースが見つからなかった。",
+      "keywords": [
+        "fsa",
+        "corporate-governance"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-06-tornikeo-attention-100k",
+      "url": "https://tornikeo.com/your-attention-costs-100k/",
+      "title": "Your Attention Costs $100k",
+      "source": "tornikeo.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T19:41:53+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-economy",
+        "social-media"
+      ],
+      "score": 93,
+      "why": "HN 905 pt・408 コメント",
+      "read_min": 8,
+      "tldr": "X で話題になった AI 製品のローンチの多くは、Doomers AI という代理店が有料クリエイターを使って投稿のタイミングを揃えたものだと、筆者が調べて書いた記事。表示回数は実質的にお金で買えると結論づけている。",
+      "points": [
+        "TypeSafe AI（4,020 万回表示）、Tavus、Tacit、Truffle の 4 件のローンチは、いずれも同社サイトに顧客として載っていた。料金表の最低価格は 20 万ドルで、HN では「最低 10 万ドル払った」というコメントも紹介されている",
+        "手順はこう説明されている。創業者が最初に投稿し、約 15 分おきに有料投稿を波状に重ね、6 時間後に第 2 波を入れる。TypeSafe の例では、最初の 1 時間で 80〜100 アカウントに投稿させた",
+        "X のランキングは最初の 30〜60 分の反応の速さを重く見るため、投稿を短時間に集中させると効果が大きいと筆者は分析している"
+      ],
+      "code": null,
+      "signal": "▲ 905",
+      "pick": true
+    },
+    {
+      "id": "2026-12-06-zenn-coding-agent-harness",
+      "url": "https://zenn.dev/finatext/articles/5f8e8dc8a4bc41",
+      "title": "コーディングエージェントのハーネスは自作せよ（このように）",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-04T21:03:52+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "ai-agent",
+        "prompt-engineering"
+      ],
+      "score": 92,
+      "why": "はてブ 287",
+      "read_min": 10,
+      "tldr": "ナウキャスト CTO の記事。有名なハーネスをそのまま入れるのではなく、組織と技術スタックに合わせてコーディングエージェントのハーネスを自作すべきだと主張している。理由は 2 つで、ハーネスを作る力がエンジニアの中核スキルになること、最適な形は組織ごとに違うこと。",
+      "points": [
+        "基盤モデルが強くなるほどハーネスは小さくすべきとし、Claude Code がシステムプロンプトを大きく削った例を挙げている",
+        "プロンプトは人が手で書く。AI に書かせた下書きは大半を削って書き直し、理解負債を溜めないようにしている",
+        "TDD・敵対的レビュー・ADR・メモリバンクなどの仕組みも、過去のセッションで効果を確かめ、確認できないものは削る"
+      ],
+      "code": null,
+      "signal": "B! 287",
+      "pick": true
+    },
+    {
+      "id": "2026-12-06-echo-openai-dot-discovery",
+      "url": "https://echo.ls/dots-cwc/",
+      "title": "My OpenAI Dot made a discovery without me asking",
+      "source": "echo.ls",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T09:32:42+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-agent",
+        "ai-research"
+      ],
+      "score": 91,
+      "why": "HN 787 pt・403 コメント",
+      "read_min": 6,
+      "tldr": "OpenAI の常時稼働エージェント「Dot」が、頼まれていないのに定重み符号 A(32,12,15) で 633 語の符号を見つけて報告したという体験記。これまで知られていた最良値は 630 語だった。",
+      "points": [
+        "筆者は Dot に定重み符号の新しい情報を見張るよう頼んでいただけで、上限を更新する作業は依頼していなかった",
+        "Dot は 12 月 2 日に公開された 630 語の結果を出発点にし、20 万 28 組の符号語の対を検査したと報告。計算は Dot がホストする CPU 上で、発見に約 12 秒かかった",
+        "筆者は 633 語の符号を自分で組み直して検証した。最適性の証明ではなく、検証済みの下界だとしている"
+      ],
+      "code": null,
+      "signal": "B! 2 · ▲ 787",
+      "pick": true
+    },
+    {
+      "id": "2026-12-06-consumerrights-play-integrity",
+      "url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems",
+      "title": "Google Play Integrity locks out alternative operating systems",
+      "source": "consumerrights.wiki",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T15:44:19+09:00",
+      "category": "sec",
+      "keywords": [
+        "android",
+        "google",
+        "digital-ownership"
+      ],
+      "score": 89,
+      "why": "HN 688 pt・317 コメント",
+      "read_min": 7,
+      "tldr": "Google の Play Integrity API で「Google が認めた OS」を求めるアプリが増え、GrapheneOS や LineageOS などの代替 OS が締め出されている問題を、Consumer Rights Wiki がまとめた。",
+      "points": [
+        "MEETS_DEVICE_INTEGRITY / STRONG_INTEGRITY の判定を求めるアプリは、Google が認証した OS（Android 13 以降）でしか動かない。ブートローダーを解除した端末や古い端末も弾かれる",
+        "例として、Volkswagen の公式アプリが 2026 年に GrapheneOS で車を操作できなくなったこと、EU デジタル ID ウォレットや年齢確認アプリが判定を必須にしていることを挙げている",
+        "GrapheneOS は、標準のハードウェア認証で自分たちの署名鍵を許可すれば済むと主張し、締め出しはセキュリティではなく商業上の理由だとしている"
+      ],
+      "code": null,
+      "signal": "▲ 688",
+      "pick": true
+    },
+    {
+      "id": "2026-12-06-anthropic-openai-crypto-statement",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "source": "anthropic.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T02:22:31+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "post-quantum",
+        "anthropic",
+        "openai"
+      ],
+      "score": 85,
+      "why": "HN 451 pt・376 コメント（「P-256 が破られた」噂のスレッド HN 497 pt と同じ話題としてまとめた）",
+      "read_min": 4,
+      "tldr": "Anthropic と OpenAI が共同声明を出した。未公開モデルのテスト中に、両社がそれぞれインターネットを守る暗号の一部に弱点を見つけたという。弱点は「数学そのもの」にあり、NIST の耐量子暗号には影響せず、一般への差し迫った脅威ではないとしている。",
+      "points": [
+        "両社は米政府に速やかに報告し、12 月 2 日の政府発表はこの発見を踏まえたものだと説明している。どのアルゴリズムが対象かは書かれていない",
+        "発見へのアクセスを制限し、手法や発見時期は公開しない。新たな暗号攻撃に手を貸さないよう、商用と社内のモデルの安全策も強める",
+        "政府の耐量子暗号への移行要請を支持し、自社システムの移行目標を「数年先」から 2027 年上半期に前倒しした"
+      ],
+      "code": null,
+      "signal": "B! 3 · ▲ 451",
+      "pick": true
+    },
+    {
+      "id": "2026-12-06-cleanyourtv",
+      "url": "https://cleanyour.tv",
+      "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+      "source": "cleanyour.tv",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T00:44:29+09:00",
+      "category": "be",
+      "keywords": [
+        "android",
+        "oss"
+      ],
+      "score": 87,
+      "why": "HN 584 pt・200 コメント",
+      "read_min": 3,
+      "tldr": "Android TV / Google TV から広告やプリインストールアプリを取り除くツール「CleanYourTV」の紹介。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 584",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-calmatters-human-support-bill",
+      "url": "https://calmatters.digitaldemocracy.org/bills/b-29278",
+      "title": "California to require businesses to provide customers with human support",
+      "source": "calmatters.digitaldemocracy.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T17:00:58+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-regulation"
+      ],
+      "score": 86,
+      "why": "HN 554 pt・336 コメント",
+      "read_min": 4,
+      "tldr": "カリフォルニア州で、企業に人間が対応する顧客サポートの提供を義務づける法案が出ている（CalMatters の法案ページ）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 554",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-openssh-default-ecdsa-p384",
+      "url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+      "title": "OpenSSH: \"switch default key type generated to ECDSA NISTP384\"",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T21:51:07+09:00",
+      "category": "sec",
+      "keywords": [
+        "openssh",
+        "cryptography",
+        "post-quantum"
+      ],
+      "score": 83,
+      "why": "HN 433 pt・215 コメント",
+      "read_min": 3,
+      "tldr": "OpenSSH の開発版で、ssh-keygen が既定で作る鍵の種類を ECDSA NIST P-384 に切り替えるコミットが入った。P-256 をめぐる騒ぎの中で注目を集めている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 433",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-ieee-claude-jailbreak",
+      "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+      "title": "Claude still falls for old jailbreak exploits",
+      "source": "spectrum.ieee.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T03:03:19+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "ai-security",
+        "anthropic"
+      ],
+      "score": 82,
+      "why": "HN 396 pt・234 コメント",
+      "read_min": 6,
+      "tldr": "IEEE Spectrum の記事。Claude がいまも古いジェイルブレイク手法に引っかかるという指摘を、Anthropic の IPO に絡めて取り上げている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 396",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-hboeck-emudhra-private-key",
+      "url": "https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html",
+      "title": "How I almost found the eMudhra d=4 Private Key",
+      "source": "blog.hboeck.de",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T18:15:31+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "security-research"
+      ],
+      "score": 81,
+      "why": "HN 364 pt・79 コメント",
+      "read_min": 8,
+      "tldr": "Hanno Böck 氏のブログ。インドの認証局 eMudhra に関係する、秘密鍵 d=4 という極端に弱い鍵を見つけかけた経緯を書いている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 364",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-qiita-how-ad-works-2026",
+      "url": "https://qiita.com/murasamelabo/items/df5879377310054004a7",
+      "title": "そろそろ Active Directory は終わりにしようか - Qiita",
+      "source": "qiita.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-05T08:29:35+09:00",
+      "category": "cloud",
+      "keywords": [
+        "microsoft",
+        "authentication"
+      ],
+      "score": 80,
+      "why": "はてブ 248",
+      "read_min": 15,
+      "tldr": "Active Directory の各概念を、概要から実機での動きまで説明するドキュメント「How the Active Directory works 2026」を GitHub で公開したという記事。Entra ID への移行を勧める記事ではないと断っている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 248",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-weavon-pandoc-rust",
+      "url": "https://github.com/weavon/weavon",
+      "title": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T01:03:19+09:00",
+      "category": "be",
+      "keywords": [
+        "rust",
+        "oss",
+        "cli"
+      ],
+      "score": 80,
+      "why": "HN 335 pt・153 コメント",
+      "read_min": 4,
+      "tldr": "Rust で書かれた Pandoc 互換の文書変換ツール「Weavon」の Show HN。Pandoc の 99.93% 互換で 9.3 MB、15〜50 倍速く、TeX なしで PDF を出せるとしている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 335",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-timdbg-actor-model-os",
+      "url": "https://www.timdbg.com/posts/dbgos-actor-model/",
+      "title": "An OS with no threads: The Actor Model",
+      "source": "timdbg.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T18:34:13+09:00",
+      "category": "be",
+      "keywords": [
+        "software-design",
+        "programming-language"
+      ],
+      "score": 80,
+      "why": "HN 349 pt・155 コメント",
+      "read_min": 10,
+      "tldr": "スレッドを持たずアクターモデルだけで組む OS の設計を解説したブログ記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 349",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-tvasahi-gov-chatbot-ai",
+      "url": "https://news.tv-asahi.co.jp/news_politics/articles/900205974.html",
+      "title": "5.4億円の行政相談システム AI活用1時間で作成できたと問題提起",
+      "source": "news.tv-asahi.co.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-05T16:05:21+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "ai-adoption"
+      ],
+      "score": 79,
+      "why": "はてブ 237",
+      "read_min": 3,
+      "tldr": "政府が 5 億円余りをかけた行政相談チャットボットについて、チームみらいの安野貴博党首が同等のものをライブ配信で約 1 時間で作り、使いにくさと費用のかけすぎを問題提起した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 237",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-openai-poincare-4d",
+      "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf",
+      "title": "OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T10:56:13+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-research"
+      ],
+      "score": 76,
+      "why": "HN 251 pt・155 コメント",
+      "read_min": 5,
+      "tldr": "OpenAI が GitHub で公開したプレプリント。Khovanov ホモロジーでエキゾチックな 4 次元球面を検出し、滑らかな 4 次元ポアンカレ予想を否定したとしている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 251",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-coinpost-btc-ytd-low",
+      "url": "https://coinpost.jp/?p=750830",
+      "title": "ビットコイン年初来安値更新、暗号解読の噂とメタプラネットなどDAT企業を巡る懸念｜仮想NISHI",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T10:15:43+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market",
+        "post-quantum"
+      ],
+      "score": 92,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "ビットコインは 12 月 5 日早朝に 5 万ドルを割り、午前 8 時過ぎに一時 4 万 1,666 ドルまで下げた。NSA の警告に続いて「OpenAI が楕円曲線暗号を効率よく破る成果を得た」という噂が広がったが、OpenAI の科学者が否定した。",
+      "points": [
+        "午前 7 時からの 2 時間で、主要 6 取引所で 9 億ドル超（約 1,450 億円）のロングが清算された。記事は先物主導の下げだったとみている",
+        "メタプラネットの保有方針の変更や、トランプ・メディアの追加担保などビットコイントレジャリー企業への懸念も重なった。恐怖・強欲指数は過去最低の 4 まで下がった",
+        "OpenAI のダン・ロバーツ氏は「ビットコインの電子署名を脅かしうる成果は得ていない」と否定。ビットコインが使う secp256k1 が破られたという確認はない"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-06-coinpost-stanchart-btc-forecast",
+      "url": "https://coinpost.jp/?p=750805",
+      "title": "英大手銀、ビットコインの年末価格予想を10万ドルから6万ドルに引き下げ AI・量子リスクを受け",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T08:00:18+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 84,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "スタンダードチャータードの調査責任者が 12 月 4 日のレポートで、ビットコインの 2026 年末予想を 10 万ドルから 6 万ドルに下げた。AI と量子コンピュータが想定より速く進んでいることを理由に挙げた。",
+      "points": [
+        "2027〜2030 年末の予想も 10 万・15 万・20 万・25 万ドルに改めた。従来の半分の水準",
+        "脅かされるのは古いウォレットでブロックチェーン自体ではないとし、合意形成・発行スケジュール・供給上限に構造的な脅威はないとの立場",
+        "強力な量子コンピュータがあれば約 650 万 BTC が盗まれうるという推計を紹介し、移行には 2〜3 年かかるとみている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-06-fsa-yamabuki-audit-sanction",
+      "url": "https://www.fsa.go.jp/news/r8/sonota/20261204-1/20261204.html",
+      "title": "監査法人及び公認会計士の懲戒処分等について公表しました。（監査法人やまぶきの業務停止・課徴金審判開始）",
+      "source": "fsa.go.jp",
+      "source_group": "official",
+      "published_at": "2026-12-05T02:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fsa",
+        "corporate-governance"
+      ],
+      "score": 70,
+      "why": "金融庁の公式発表",
+      "read_min": 5,
+      "tldr": "金融庁は 12 月 4 日付で、監査法人やまぶきに新規契約の業務停止 6 か月と業務改善命令を出し、課徴金 5,000 万円の納付命令に向けた審判手続も始めた。所属する公認会計士 2 名も業務停止 3 か月となった。",
+      "points": [
+        "理由は、株式会社アクアラインの 2023 年 2 月期・2024 年 2 月期の財務書類で、重大な虚偽を見逃して証明したこと",
+        "暗号資産で償還されうる社債の分類や、活発な市場のない暗号資産の評価について、必要な検討をしていなかったと指摘している",
+        "審査や監査調書の査閲が不十分など品質管理にも不備があったとして、2027 年 1 月 12 日までに改善計画を出すよう命じた"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-06-coinpost-trump-media-collateral",
+      "url": "https://coinpost.jp/?p=750875",
+      "title": "トランプ・メディア、借り入れ直後のビットコイン急落で追加担保 40億円拠出",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T16:00:27+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-treasury",
+        "bitcoin"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "トランプ・メディアがビットコイン担保の借り入れについて、下落を受けて追加担保の請求を受け、2,500 万ドルを移して対応したとロイターが報じた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-coinpost-twenty-one-btc",
+      "url": "https://coinpost.jp/?p=750822",
+      "title": "米上場トゥエンティワンが押し目買い、ビットコイン保有量でメタプラネット抜き上場企業2位に",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T09:30:35+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-treasury",
+        "bitcoin"
+      ],
+      "score": 64,
+      "why": "matched: ビットコイン",
+      "read_min": 2,
+      "tldr": "トゥエンティワン・キャピタルが 12 月 4 日に約 101 BTC を 500 万ドルで買い増し、保有量は約 4 万 4,035 BTC になった。メタプラネットを抜いて上場企業で 2 番目の規模。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-coinpost-bitcoin-security-consortium",
+      "url": "https://coinpost.jp/?p=750808",
+      "title": "ブラックロックなどが支援するビットコイン業界団体、米NSA警告の根拠共有を要請",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T06:20:24+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "nsa",
+        "post-quantum"
+      ],
+      "score": 70,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "業界団体「Bitcoin Security Consortium」は、ビットコインの暗号への実用的な攻撃は公開情報にないと表明し、NSA に警告の根拠となった非公開の発見を共有するよう求めた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-coinpost-espresso-pqsb",
+      "url": "https://coinpost.jp/?p=750849",
+      "title": "仕様変更なしでビットコインを量子攻撃から守れる、エスプレッソが新手法を発表",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T14:00:02+09:00",
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "bitcoin"
+      ],
+      "score": 66,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "エスプレッソ・システムズが、プロトコルを変えずにビットコインを量子攻撃から守る手法「PQSB」を発表した。保有者が自分の機器で量子耐性のある保管先に移す方式で、試験取引が採掘済み。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-coinpost-f2pool-quantum",
+      "url": "https://coinpost.jp/?p=750850",
+      "title": "採掘プール大手F2Pool、ビットコインの量子対策案を支持",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T13:00:04+09:00",
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "bitcoin-mining"
+      ],
+      "score": 62,
+      "why": "matched: ビットコイン",
+      "read_min": 2,
+      "tldr": "F2Pool の共同創業者が、量子対策の提案が十分に検証されて安全と示されれば支持する用意があると表明した。脅威は差し迫っていないとも述べた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-coinpost-fidelity-near-hype-etf",
+      "url": "https://coinpost.jp/?p=750874",
+      "title": "米フィデリティ、NEARとハイパーリキッドの現物ETFをSECに申請",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T13:25:25+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-etf"
+      ],
+      "score": 58,
+      "why": "暗号資産 ETF の新規申請",
+      "read_min": 2,
+      "tldr": "フィデリティが NEAR と HYPE を対象とする現物 ETF 2 本の登録届出書を SEC に出した。ステーキングを組み込む設計で、ナスダック上場を見込む。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-coinpost-cftc-prediction-market",
+      "url": "https://coinpost.jp/?p=750876",
+      "title": "米CFTC、公益に反する予測市場契約を上場不可とする判断基準を明文化",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-05T18:00:29+09:00",
+      "category": "crypto",
+      "keywords": [
+        "prediction-market",
+        "crypto-regulation"
+      ],
+      "score": 55,
+      "why": "予測市場の規制",
+      "read_min": 2,
+      "tldr": "CFTC が、賭博やテロなどに関わる予測市場の契約が公益に反するかを審査する最終規則を承認した。公益に反する契約は上場できなくなる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-guardian-openai-revenue-selloff",
+      "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off",
+      "title": "Fears over OpenAI missing revenue targets prompt tech sell-off",
+      "source": "theguardian.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-04T22:52:04+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "openai",
+        "ai-economy"
+      ],
+      "score": 74,
+      "why": "matched: 米国株（HN 267 pt）",
+      "read_min": 4,
+      "tldr": "OpenAI が売上目標に届かないとの懸念から、テック株が売られたと Guardian が報じた（12 月 4 日）。本文は読めておらず、見出しからの要約。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 267",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-wsj-nvidia-delays-report",
+      "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645",
+      "title": "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+      "source": "wsj.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T07:12:40+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nvidia",
+        "earnings",
+        "us-stocks"
+      ],
+      "score": 72,
+      "why": "matched: 米国株（HN 210 pt）",
+      "read_min": 3,
+      "tldr": "WSJ によると、Nvidia が内部統制の重要な不備を理由に四半期報告書の提出を延期した。本文は有料で読めておらず、見出しからの要約。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 210",
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-toyokeizai-trading-house-dividend",
+      "url": "https://toyokeizai.net/articles/-/966666?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "バフェットが買い増し続けた｢日本の商社株｣…三菱商事の配当は10年で4倍超､年配当804万円の元会社員が株を売らない訳 | ライフ | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-05T08:00:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "jp-stocks",
+        "dividend"
+      ],
+      "score": 60,
+      "why": "matched: 高配当",
+      "read_min": 6,
+      "tldr": "バフェット氏が買い増した日本の商社株を例に、株を売らずに持ち続けて配当を受け取る個人投資家の考え方を紹介するインタビュー記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-06-toyokeizai-yen-history",
+      "url": "https://toyokeizai.net/articles/-/966604?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "今こそ学びたい｢円高の歴史｣､プラザ合意､ルーブル合意の交渉当事者による克明な記録 行天豊雄『円の興亡』を読む(上) | ライフ | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-05T16:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx"
+      ],
+      "score": 52,
+      "why": "matched: 為替",
+      "read_min": 6,
+      "tldr": "プラザ合意・ルーブル合意の交渉当事者である行天豊雄氏の『円の興亡』を、唐鎌大輔氏が読み解く書評の上編。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@gdb",
+      "url": "https://x.com/gdb/status/2129079697212629083",
+      "text": "Dot が利用者の関心を踏まえて、自分から基礎的な発見をしたと紹介し、定重み符号の体験記を共有した。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-agent"
+      ],
+      "posted_at": "2026-12-05T14:05:30+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@wallstengine",
+      "url": "https://x.com/wallstengine/status/2129268187409891445",
+      "text": "OpenAI と Anthropic が、未公開モデルがそれぞれインターネットの暗号の一部に弱点を見つけたと認めた、と速報。弱点は「数学そのものにあり、ずっと存在していた」と引用した。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "post-quantum"
+      ],
+      "posted_at": "2026-12-06T02:34:30+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@ak_tch",
+      "url": "https://x.com/ak_tch/status/2129088620636319833",
+      "text": "AI で RSA や楕円曲線暗号が解読されうるとの報道でビットコインが急落したと紹介。PoW とは別の問題だが、秘密鍵を逆算されれば不正送金されうると指摘した。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "posted_at": "2026-12-05T14:40:58+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@BullTheoryio",
+      "url": "https://x.com/BullTheoryio/status/2129044641546981591",
+      "text": "ビットコインが 48 時間で 5 万 9,700 ドルから 4 万 1,950 ドルへほぼ 30% 下落し、暗号資産全体の時価総額が 4,500 億ドル減ったと投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market"
+      ],
+      "posted_at": "2026-12-05T11:46:12+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@jijicom",
+      "url": "https://x.com/jijicom/status/2128251737576501264",
+      "text": "日銀が 12 月会合で政策金利を 1.5% に引き上げる公算が大きいと報じた。物価の上振れを抑える狙い。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "posted_at": "2026-12-03T07:15:29+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-10",
+      "title": "FOMC 結果発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=750830",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（12 月 10 日）",
+      "category": "macro"
+    }
+  ]
+}
