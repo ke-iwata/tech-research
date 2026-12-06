@@ -1,0 +1,761 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T05:40:00+09:00",
+  "stats": {
+    "collected": 163,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 41,
+      "tech_blog": 63,
+      "news": 59
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "中古の 5G ルーターが、届いた時点で他人の Tailscale ネットワークに exit node として登録され、自宅 LAN が外から使える状態だった体験記が HN で 249 pt。認証なしの root telnet なども見つかり、筆者はファームウェアごと入れ替えた。",
+      "keywords": [
+        "iot-security",
+        "supply-chain",
+        "firmware"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "エージェントの記憶は要約せず、不変のイベントログを SQL で検索させるほうが専用の記憶システムより強い、という記事が HN で 499 pt。Mistral は Le Chat を Vibe に改名し、大規模コードベース向けのコーディングエージェントとして打ち出した（HN 476 pt）。",
+      "keywords": [
+        "ai-agent",
+        "memory",
+        "coding-agent"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "暗号の弱点を巡る話題が続く。「P-256 はおそらく危ない」とする記事が HN 397 pt、OpenSSH には ML-DSA 87 と ECDSA P-384 の複合署名を入れるコミットが入った。",
+      "keywords": [
+        "cryptography",
+        "post-quantum",
+        "openssh"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "ビットコインは暗号解読への懸念で週後半に急落し、BTC 円は 840 万円近辺まで下げた。10 日の FOMC（25bp 利上げはほぼ織り込み済みとされる）と米 CPI が次の焦点。ECB のムーラン氏も 12 月の追加利上げは「おそらく必要」と発言した。",
+      "keywords": [
+        "bitcoin",
+        "fed",
+        "interest-rates"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "共同通信の報道として、日銀が 12 月 17〜18 日の会合で政策金利を 1.5% に上げる方針を政府に伝えたと SNS で広まっている（記事本文は未確認）。D は月曜で、前営業日（12 月 4 日）の日経平均と住宅ローン金利の話題は前日までに掲載済み。投信の資金フローは 12 月分がまだ出ていない。",
+      "keywords": [
+        "boj-rate-hike"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-07-euhe-router-tailscale",
+      "url": "https://blog.euhe.eu/posts/second-hand-router-backdoor/",
+      "title": "My second-hand 5G router came with a Tailscale backdoor named after me",
+      "source": "blog.euhe.eu",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-06T09:23:30+09:00",
+      "category": "sec",
+      "keywords": [
+        "iot-security",
+        "networking",
+        "firmware",
+        "supply-chain"
+      ],
+      "score": 85,
+      "why": "HN 249 pt・116 コメント／はてブ 16",
+      "read_min": 10,
+      "tldr": "中古で買った Telstra 5G Modem 2 が、届いた時点で見知らぬ人の Tailscale ネットワークに exit node として登録され、自宅 LAN を外から使える状態になっていた体験記。ノード名には筆者の姓が付き、作成時刻は売買の合意より前だった。",
+      "points": [
+        "ポート 23 で認証なしの telnetd が root シェルを返し、Tailscale のファイアウォール設定は tailnet からの接続を無条件に許可していた",
+        "ファームウェアには起動チェックとライセンスロック、公開リポジトリからスクリプトを取ってきて実行する仕組み、IMEI を消せるユーティリティなども入っていた",
+        "筆者は変更前に状態を SHA-256 付きで保存してから Tailscale と telnetd を止め、最終的に公式 OpenWrt 25.12 に入れ替えた。売主は関与を否定している"
+      ],
+      "code": {
+        "file": "check.sh",
+        "lang": "bash",
+        "text": "# Check for Tailscale or other tunnels\ntailscale status 2>/dev/null; ls -la /etc/tailscale /overlay/upper/etc/tailscale 2>/dev/null\nps w | grep -E '[t]ailscale|[z]erotier|[w]ireguard|[f]rp|[x]ray'\n\n# Check for passwordless root telnet on port 23\nnetstat -tlnp | grep -E ':23 '\nls -la /etc/rc.d/ | grep -i telnet\n\n# Check authorized SSH keys\ncat /etc/dropbear/authorized_keys 2>/dev/null"
+      },
+      "signal": "B! 16 · ▲ 249",
+      "pick": true
+    },
+    {
+      "id": "2026-12-07-hatchery-agent-memory",
+      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+      "title": "The bitter lesson for agent memory",
+      "source": "hatchery.build",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T09:06:28+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-agent",
+        "memory",
+        "benchmark",
+        "sqlite"
+      ],
+      "score": 85,
+      "why": "HN 499 pt・152 コメント",
+      "read_min": 15,
+      "tldr": "エージェントの記憶は要約・統合せず、変更しないイベントログを SQL や全文検索（FTS5）で引かせれば十分、と主張する記事。圧縮すると後で必要になる情報が失われるので、圧縮は検索時まで遅らせるべきだとしている。",
+      "points": [
+        "DolphinBench（600 タスク）で生ログ方式は 85.7%・4.73 ドルで、Mem0 の 70.7%・96.21 ドルを上回ったと報告している（他社の数値の一部は自己申告値）",
+        "LongMemEval では S が 94.6%、M が 92.2%。BEAM では 100K〜10M の全サイズで首位とした。モデルが強いほど伸び、履歴が長いほどその差が大きい",
+        "強いモデルではログを統合して Wiki 化する工程（dreaming）の効果がほぼ消えた。不変ログを軸に、キャッシュと索引を階層化する設計を提案している"
+      ],
+      "code": {
+        "file": "query.sql",
+        "lang": "sql",
+        "text": "SELECT\n   COUNT(*),\n   AVG(prc_v2) / 100.0 AS avg_d,\n   AVG(ABS(prc_v2 - (SELECT AVG(prc_v2) FROM items_g2 WHERE prc_v2 > 0))) / 100.0 AS mad\n FROM items_g2\n WHERE prc_v2 > 0;"
+      },
+      "signal": "▲ 499",
+      "pick": true
+    },
+    {
+      "id": "2026-12-07-mistral-vibe",
+      "url": "https://mistral.ai/products/vibe/",
+      "title": "Mistral Vibe: The coding agent for chonky codebases",
+      "source": "mistral.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T00:38:36+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "ai-agent"
+      ],
+      "score": 84,
+      "why": "HN 476 pt・161 コメント",
+      "read_min": 5,
+      "tldr": "Mistral が Le Chat を「Vibe」に改名し、チャットとコーディングエージェントを 1 つの製品にまとめた。「大きなコードベース向けのコーディングエージェント」をうたい、複数ファイルにまたがる実装や PR 作成を任せられるとしている。",
+      "points": [
+        "複数ファイルにまたがる機能の実装、テスト・ドキュメントの生成、サービス間の依存関係の把握、非同期エージェントによる PR 作成に対応する",
+        "製品ページには Mistral Large 4 が表示されている。企業向けには Mistral Forge でのファインチューニングや、オンプレミス・プライベートクラウドへの配備もある",
+        "料金は Free のほか、Pro が月 14.99 ドル、Team が 1 人あたり月 24.99 ドル。CLI、デスクトップ・モバイルアプリ、VS Code 拡張がある（Linux 版アプリは準備中）"
+      ],
+      "code": null,
+      "signal": "▲ 476",
+      "pick": true
+    },
+    {
+      "id": "2026-12-07-gist-llm-ui-smells",
+      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+      "title": "LLM UI Smells and How to Avoid Them",
+      "source": "gist.github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T22:36:11+09:00",
+      "category": "ai",
+      "keywords": [
+        "ui-design",
+        "llm",
+        "ai-coding"
+      ],
+      "score": 83,
+      "why": "HN 441 pt・193 コメント",
+      "read_min": 6,
+      "tldr": "LLM に UI を作らせたときに出がちな「臭い」と、その避け方をまとめたガイド。装飾、文言、レイアウトの 3 点で、意味のない見た目の作り込みを削るよう勧めている。",
+      "points": [
+        "グラデーション、光る点、等幅のラベル、絵文字などは、状態や操作の優先度を伝える役割がなければ消す。「なんとなく洗練して見える」は理由にならない",
+        "開発スタックやプロンプトの指示が画面の文言に漏れることがある。文言は利用者がやろうとしている作業を基準に、平易な名詞と動詞で書く",
+        "枠線付きカードの入れ子、紫系の配色、宣伝っぽい言い回しは典型的な臭い。構造は余白と文字の大きさで作り、アクセント色は 1 色に絞る"
+      ],
+      "code": null,
+      "signal": "▲ 441",
+      "pick": true
+    },
+    {
+      "id": "2026-12-07-tencent-hymath",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "title": "Making Open-Source Models Reliable Research Assistants for Mathematicians",
+      "source": "hy.tencent.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T01:04:41+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-research",
+        "llm"
+      ],
+      "score": 87,
+      "why": "HN 578 pt・218 コメント",
+      "read_min": null,
+      "tldr": "Tencent の研究チームが、オープンなモデルを数学者向けの研究アシスタントとして信頼できるものにする取り組みを公開した。ページ本文は取得できず、詳細はタイトルと HN の反応からしか分からない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 578",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-openbridge",
+      "url": "https://www.openbridge.no",
+      "title": "OpenBridge, a modern standard for industrial UIs",
+      "source": "openbridge.no",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T06:31:51+09:00",
+      "category": "be",
+      "keywords": [
+        "ui-design",
+        "oss"
+      ],
+      "score": 84,
+      "why": "HN 465 pt・109 コメント",
+      "read_min": null,
+      "tldr": "船舶など産業分野の操作画面向けのオープンソースのデザインシステム。Figma のライブラリ、Web Components、産業用 HMI 向けのアイコンセットなどを提供している。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 465",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-ovalerio-third-mobile-os",
+      "url": "https://blog.ovalerio.net/archives/3359",
+      "title": "The need for at least a third mobile OS option",
+      "source": "blog.ovalerio.net",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T04:30:07+09:00",
+      "category": "sec",
+      "keywords": [
+        "android",
+        "apple",
+        "digital-ownership"
+      ],
+      "score": 83,
+      "why": "HN 421 pt・372 コメント",
+      "read_min": null,
+      "tldr": "iOS と Android の 2 つしかない現状に対して、3 つ目のモバイル OS の選択肢が必要だと訴える記事。前日の Google Play Integrity の話題に続いて、HN で議論が伸びた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 421",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-potluria-local-models",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "title": "Local models are good enough now",
+      "source": "potluria.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T21:32:50+09:00",
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "open-weight"
+      ],
+      "score": 82,
+      "why": "HN 414 pt・347 コメント",
+      "read_min": null,
+      "tldr": "ローカルで動かすモデルが日常の用途には十分な性能になった、と主張する記事。HN では 347 件のコメントがつき、クラウドのモデルとの使い分けが議論になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 414",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-mai-transcribe-25",
+      "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+      "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
+      "source": "microsoft.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T13:03:56+09:00",
+      "category": "ai",
+      "keywords": [
+        "microsoft",
+        "benchmark"
+      ],
+      "score": 82,
+      "why": "HN 387 pt・118 コメント",
+      "read_min": null,
+      "tldr": "Microsoft AI が音声認識モデル MAI Transcribe 2.5 を発表した。音声認識の新たな最先端をうたっている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 387",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-int08h-p256-cooked",
+      "url": "https://www.int08h.com/post/how-cooked-are-your-keys/",
+      "title": "Yes, P-256 is probably cooked",
+      "source": "int08h.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T02:37:21+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "post-quantum"
+      ],
+      "score": 82,
+      "why": "HN 397 pt・213 コメント（「Cryptography rumors are getting more specific」HN 253 pt、piyolog のまとめ はてブ 113 と同じ話題としてまとめた）",
+      "read_min": null,
+      "tldr": "Anthropic と OpenAI の共同声明に続いて、「P-256 はおそらくもう危ない」として手持ちの鍵の種類を見直すよう促す記事。暗号の弱点の噂が具体的になってきたとする記事や、piyolog による経緯のまとめも話題になった。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 397",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-openssh-mldsa",
+      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
+      "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T14:37:18+09:00",
+      "category": "sec",
+      "keywords": [
+        "openssh",
+        "post-quantum",
+        "cryptography"
+      ],
+      "score": 81,
+      "why": "HN 376 pt・122 コメント",
+      "read_min": null,
+      "tldr": "OpenSSH に、耐量子署名 ML-DSA 87 と ECDSA P-384 を組み合わせた複合署名のサポートを入れるコミット。前日の既定の鍵を P-384 に変える変更に続く動き。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 376",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-lesswrong-anthropic-ideals",
+      "url": "https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals",
+      "title": "Anthropic is not living up to its ideals",
+      "source": "lesswrong.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T05:43:01+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-safety"
+      ],
+      "score": 82,
+      "why": "HN 392 pt・273 コメント",
+      "read_min": null,
+      "tldr": "Anthropic は掲げている理念に沿った行動をしていない、と批判する LessWrong の投稿。HN で 273 件のコメントがついた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 392",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-speee-skill",
+      "url": "https://tech.speee.jp/entry/solve-once-never-again",
+      "title": "業務理解をSkill化し、二度と考えなくてよい状態へ。開発投資に充てる割合を50%増やした話 - Speee DEVELOPER BLOG",
+      "source": "tech.speee.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-06T11:31:23+09:00",
+      "category": "ai",
+      "keywords": [
+        "agent-skills",
+        "ai-adoption"
+      ],
+      "score": 78,
+      "why": "はてブ 219",
+      "read_min": null,
+      "tldr": "Speee の開発基盤チームが、各事業部から繰り返し来る依頼への対応を、業務理解ごと AI エージェントの Skill にまとめた話。開発投資に回せる割合が 50% 増えたとしている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 219",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-intel-ht-flaw",
+      "url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m",
+      "title": "Intel confirms Hyper-Threading flaw in several CPUs",
+      "source": "tldrdailynews.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T16:53:47+09:00",
+      "category": "sec",
+      "keywords": [
+        "vulnerability-management",
+        "semiconductor"
+      ],
+      "score": 76,
+      "why": "HN 266 pt・126 コメント",
+      "read_min": null,
+      "tldr": "Intel が、Alder Lake・Raptor Lake・Meteor Lake などの CPU のハイパースレッディングに欠陥があることを認めたと伝える記事。見出しでは修正できない欠陥としている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 266",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-eslint-rust",
+      "url": "https://github.com/eslint/eslint/discussions/21626",
+      "title": "Why not rewrite ESLint in Rust?",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-05T22:19:55+09:00",
+      "category": "be",
+      "keywords": [
+        "javascript",
+        "rust"
+      ],
+      "score": 76,
+      "why": "HN 266 pt・255 コメント",
+      "read_min": null,
+      "tldr": "「ESLint を Rust で書き直さないのはなぜか」に ESLint チームが答えたディスカッション。JavaScript ツールの Rust 化の流れの中で、HN で 255 件のコメントがついた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 10 · ▲ 266",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-coinpost-btc-weekly",
+      "url": "https://coinpost.jp/?p=750757",
+      "title": "ビットコイン、暗号解読懸念で840万円台 来週のFOMC・CPIが焦点｜bitbankアナリスト寄稿",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-06T11:30:52+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "fed"
+      ],
+      "score": 90,
+      "why": "matched: ビットコイン, 金利",
+      "read_min": 5,
+      "tldr": "bitbank のアナリストによる週間のビットコイン相場解説。暗号解読への懸念から週後半に急落し、BTC 円は 840 万円近辺まで下げた。来週は FOMC と米 CPI が焦点としている。",
+      "points": [
+        "週前半は約 6 万ドル付近で推移したが、週後半に急落し、一時 815 万円台まで下げてから 880 万円近辺に戻した",
+        "AI による RSA 暗号解読の憶測と楕円曲線暗号の安全性への懸念に、米 IT 大手 8 社の耐量子暗号移行の支持声明が重なった。レンジ下限の 5 万 5,000 ドルと実現価格の 5 万 2,500 ドルを割り込んだ",
+        "FOMC の結果は日本時間 10 日未明に出る（25bp 利上げはほぼ織り込み済みとしている）。11 月の米 CPI も同じ日に発表される。5 万 5,000 ドルを回復できるかが焦点としている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-07-investing-ecb-moulin",
+      "url": "https://jp.investing.com/news/economy-news/article-1780659",
+      "title": "ECBのムーラン氏、12月の利上げは「おそらく必要」と発言",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-07T04:46:12+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "inflation"
+      ],
+      "score": 78,
+      "why": "matched: 金利",
+      "read_min": 3,
+      "tldr": "ECB 政策理事会メンバーのムーラン仏中銀総裁が、12 月の理事会で追加利上げがおそらく必要になると述べた。判断はデータを見て慎重に行うとしている。",
+      "points": [
+        "ムーラン氏は「追加利上げはおそらく必要となるだろう」と発言した",
+        "ECB の政策会合は 12 月 17 日に終わる予定",
+        "ユーロ圏のインフレ率は 3.7% で目標の 2% を大きく上回っている。預金金利は 2.5% で、今年は 0.25 ポイントの利上げが 2 回あった"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-07-toyokeizai-marvell",
+      "url": "https://toyokeizai.net/articles/-/966547?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "データセンター向け半導体のマーベル･テクノロジーが来期の売り上げ見通しを再引き上げ AIバブル懸念を一蹴 | 政治・経済・投資 | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-06T11:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "earnings",
+        "semiconductor",
+        "data-center"
+      ],
+      "score": 76,
+      "why": "matched: 米国株",
+      "read_min": 6,
+      "tldr": "データセンター向け半導体のマーベル・テクノロジーが 8〜10 月期の決算を発表し、売上高は過去最高を更新した。2028 年 1 月期の売上高見通しを 2 か月で 2 度目の引き上げとした。",
+      "points": [
+        "売上高は 31.55 億ドルで前年比 52% 増。データセンター部門が 75% 増と伸びを引っ張り、通信・その他は 9% 減",
+        "非 GAAP の 1 株利益は 1.11 ドル（前年比 46% 増）で、会社予想の中央値を上回った",
+        "2028 年 1 月期の売上高見通しを 220 億ドル超に引き上げた（10 月時点は 200 億ドル）。CEO は AI 需要の持続性への懸念に対し「反対のことが起きている」と説明した"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-07-diamond-nomura-nikkei",
+      "url": "https://diamond.jp/articles/-/404676",
+      "title": "野村HD奥田CEOが占う27年日経平均高値「7万6000円」の重要条件と、警戒すべきAI相場の「逆回転リスク」 - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T04:55:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks"
+      ],
+      "score": 72,
+      "why": "matched: 日本株の見通し",
+      "read_min": null,
+      "tldr": "野村 HD の奥田 CEO が、2027 年の日経平均の高値を 7 万 6,000 円と予想した。海外投資家の日本株買いは「本物」とみる一方、AI・半導体相場の逆回転リスクにも触れている（条件とリスクの詳細は有料部分）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-diamond-ai-semis-dec",
+      "url": "https://diamond.jp/articles/-/405097",
+      "title": "【日本株12月相場の注意点と注目銘柄】AI半導体銘柄に底打ち感が出ても個人の損切りラッシュが株価の重荷に!?「“節税売り”に無縁、かつ出遅れている株」の条件とは - 先読み！企業業績 株式相場の歩き方",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T04:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 66,
+      "why": "matched: 日本株の需給",
+      "read_min": null,
+      "tldr": "11 月も AI 半導体株が急落した。12 月は個人投資家の節税売りの季節で需給が重いとして、安易な逆張りに注意を促す記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-diamond-kuroda-2027",
+      "url": "https://diamond.jp/articles/-/404850",
+      "title": "黒田東彦が予測する2027年の世界経済…成長率は3％台前半、追い詰められた「指導者」と「AI暴走」が2大リスク - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T04:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "gdp",
+        "interest-rates"
+      ],
+      "score": 64,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "黒田東彦氏が 2027 年の世界経済を展望し、成長率は 3% 台前半と予想した。政治指導者と AI の暴走を 2 大リスクに挙げている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-diamond-debt-talk",
+      "url": "https://diamond.jp/articles/-/404849",
+      "title": "国の借金はどこまでセーフ？仏・米の財政不安の日本への影響は？元日銀審議委員・野口旭氏と元諮問会議民間議員・中空麻奈氏が徹底討論！【債務問題対談・前編】 - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T04:45:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal",
+        "jgb"
+      ],
+      "score": 62,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "元日銀審議委員の野口旭氏と中空麻奈氏の対談の前編。長期金利 4% が示す財政リスクや、仏・米の財政不安が日本の国債・株式に与える影響を議論している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-diamond-wsj-crypto-ai",
+      "url": "https://diamond.jp/articles/-/405117",
+      "title": "暗号資産はAIに飲み込まれるのか - WSJ PickUp",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T04:00:00+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 62,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "暗号技術への脅威の警告が、すでに勢いを失っていたビットコインに新たな打撃になったとする WSJ の記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-everstrike-mtgox",
+      "url": "https://blog.everstrike.io/mt-gox-repayment-timeline/",
+      "title": "Mt. Gox still hasn't finished paying creditors, 12 years on",
+      "source": "blog.everstrike.io",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T23:28:54+09:00",
+      "category": "crypto",
+      "keywords": [
+        "exchange-hack",
+        "bitcoin"
+      ],
+      "score": 60,
+      "why": "matched: ビットコイン（HN 155 pt）",
+      "read_min": null,
+      "tldr": "マウントゴックスの破綻から 12 年たっても債権者への弁済が終わっていないとして、これまでの弁済の経緯をまとめた記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 155",
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-diamond-watami-mbo",
+      "url": "https://diamond.jp/articles/-/405114",
+      "title": "ワタミがMBOを発表！株式非公開化の背景となった「2つの事情」と、重くのしかかるファイナンスリスクとは - 外食バトルロイヤル",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T04:35:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "jp-stocks",
+        "m-and-a"
+      ],
+      "score": 55,
+      "why": "MBO による上場廃止",
+      "read_min": null,
+      "tldr": "ワタミが MBO（経営陣による買収）で株式を非公開化する。増収と営業黒字が続く中での上場廃止の背景と、資金調達面のリスクを解説する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-07-investing-citi-fund-managers",
+      "url": "https://jp.investing.com/news/stock-market-news/article-1780654",
+      "title": "シティグループが解説：ファンドマネージャーが2026年末に向けて買っているもの",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-07T04:30:10+09:00",
+      "category": "funds",
+      "keywords": [
+        "asset-allocation",
+        "us-stocks"
+      ],
+      "score": 52,
+      "why": "matched: 米国株・投資信託の運用動向",
+      "read_min": null,
+      "tldr": "シティグループが、ファンドマネージャーが 2026 年末に向けて買い増している資産を解説した記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@nuits_jp",
+      "url": "https://x.com/nuits_jp/status/2129377021814022374",
+      "text": "中古ルーターの Tailscale バックドアの件を受けて、中古のネットワーク機器はもう買うべきではないと投稿。潜伏期間を置いて動く仕組みなら気づけないと指摘した。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "iot-security",
+        "supply-chain"
+      ],
+      "posted_at": "2026-12-06T09:46:58+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50779419",
+      "text": "『The bitter lesson for agent memory』のスレッド。152 件のコメント",
+      "metrics": "▲ 499  ✉ 152",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "ai-agent",
+        "memory"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50774578",
+      "text": "『Mistral Vibe: The coding agent for chonky codebases』のスレッド。161 件のコメント",
+      "metrics": "▲ 476  ✉ 161",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "coding-agent"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@Ric_RTP",
+      "url": "https://x.com/Ric_RTP/status/2129526469009215508",
+      "text": "共同通信の報道として、日銀が 12 月 17〜18 日の会合で政策金利を 1.25% から 1.5% に上げる方針を政府に伝えたと紹介。来年 6 月までに 1.75〜2% を見込むトレーダーも多いとした。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": "2026-12-06T19:40:49+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@goto_finance",
+      "url": "https://x.com/goto_finance/status/2128971702873063734",
+      "text": "ビットコインが 2 日続けて急落し、一時 4 万 7,000 ドル台と約 3 年ぶりの安値をつけたと解説。AI の進化で暗号が破られかねないとの懸念が背景とした。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "posted_at": "2026-12-05T06:56:23+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@KobeissiLetter",
+      "url": "https://x.com/KobeissiLetter/status/2129201704352583912",
+      "text": "ビットコインが 2024 年 1 月以来初めて 4 万 1,000 ドルを割り、過去 30 日で価値が半分になったと速報。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market"
+      ],
+      "posted_at": "2026-12-05T22:10:19+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-10",
+      "title": "FOMC 結果発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=750757",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（日本時間 12 月 10 日未明）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "米 11 月 CPI 発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=750757",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（FOMC と同じ 10 日の夜）",
+      "category": "macro"
+    }
+  ]
+}
