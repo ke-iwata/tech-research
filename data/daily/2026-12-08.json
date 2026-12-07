@@ -1,0 +1,811 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T05:40:00+09:00",
+  "stats": {
+    "collected": 218,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "tech_blog": 78,
+      "hackernews": 49,
+      "news": 82,
+      "official": 9
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "TeamViewer がクライアントの遠隔コード実行の脆弱性連鎖（CVE-2026-125690、CVSS 10.0）を公表し、デスクトップ版 15.84.7 などで修正した（HN 473 pt）。悪用の兆候はないが、更新できない端末はアプリを止めるよう求めている。",
+      "keywords": [
+        "rce",
+        "vulnerability-management",
+        "remote-access"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "HashiCorp の bot アカウント 2 つが悪用され、Vault や Terraform プロバイダーなど 12 リポジトリの CI から署名鍵を含む認証情報が流出したと Aikido が報告。既存のリリースに悪性コードは見つかっていないが、次のリリースに注意し、バージョン固定と自動更新の停止を勧めている。",
+      "keywords": [
+        "supply-chain",
+        "secrets-management"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "米 NSA が AI による暗号研究の規制（クリアランスの義務化や成果の事前確認）を検討しているとロイターが報道（HN 466 pt）。HN 最多の 732 pt は、商務長官が Nvidia 製チップの対中輸出調査に介入したとする CBS 報道の続報だった。",
+      "keywords": [
+        "nsa",
+        "ai-regulation",
+        "nvidia"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "含み損のビットコインが 1,200 万 BTC を超え 2019 年以来の水準に（グラスノード）。一方でコア開発者 9 人が 1 月末までに耐量子署名の BIP 草案をまとめると表明し、バイナンスは約 34 万 BTC を公開鍵の露出していないアドレスへ移した。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "on-chain"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "7 日の日経平均は続落し 5 万 9,623 円（検索結果で確認）。日銀の 12 月会合での 1.5% への利上げ観測をロイターも関係筋の話として伝えた。投信の 12 月の資金フローはまだ出ておらず、住宅ローン金利の 12 月分は 12 月 4 日に掲載済みのため今日は補完していない。",
+      "keywords": [
+        "nikkei225",
+        "boj-rate-hike"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-08-newrepublic-lutnick-nvidia",
+      "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+      "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+      "source": "newrepublic.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T05:21:36+09:00",
+      "category": "ai",
+      "keywords": [
+        "nvidia",
+        "semiconductor",
+        "geopolitics"
+      ],
+      "score": 90,
+      "why": "HN 732 pt・397 コメント",
+      "read_min": 4,
+      "tldr": "CBS News の報道を受けた The New Republic の記事。商務省のラトニック長官や輸出管理を担う BIS の幹部が、Nvidia 製チップの対中輸出をめぐる省内の調査に繰り返し介入し、不満を持った調査官が FBI に案件を回し始めたと複数の関係者が証言した。",
+      "points": [
+        "関係者は「50〜60 件」の調査があったとし、Nvidia の CEO や法務責任者との面会後に止まったと話している。一部の手がかりは数十億ドル規模の密輸疑いの捜査につながったという",
+        "調査が抑えられたとされる企業の一つ Megaspeed は、その後 130 億ドル分の Nvidia サーバーを購入したと記事は伝えている",
+        "ラトニック氏の広報は「完全に誤り」と否定し、本人も X で「Fake News!」と投稿した。記事の後半は報道を踏まえた論評で、事実として確認されたものではない"
+      ],
+      "code": null,
+      "signal": "▲ 732",
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-pelican-ride",
+      "url": "https://chetaslua.github.io/pelican-ride/",
+      "title": "Pelican Ride – a 3D ASCII pelican on a bicycle, rendered in a single <pre>",
+      "source": "chetaslua.github.io",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T12:41:28+09:00",
+      "category": "be",
+      "keywords": [
+        "javascript",
+        "web-browser"
+      ],
+      "score": 89,
+      "why": "HN 675 pt",
+      "read_min": 2,
+      "tldr": "自転車に乗ったペリカンを 3D の ASCII アートとして 1 つの <pre> 要素だけで描くブラウザデモ。HN で 675 pt を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 675",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-materia-ui",
+      "url": "https://www.materia-ui.com/",
+      "title": "Materia-UI: A Final Fantasy VII UI component library",
+      "source": "materia-ui.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T23:32:15+09:00",
+      "category": "be",
+      "keywords": [
+        "ui-design",
+        "javascript"
+      ],
+      "score": 88,
+      "why": "HN 625 pt",
+      "read_min": 3,
+      "tldr": "ファイナルファンタジー VII 風の見た目を再現した UI コンポーネントライブラリ。HN で 625 pt。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 625",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-dogatekin-zurich-cryptogram",
+      "url": "https://www.dogatekin.com/blog/zurich-cryptogram/",
+      "title": "Cracking the cryptogram in a Zürich law firm's window",
+      "source": "dogatekin.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T01:20:37+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography"
+      ],
+      "score": 88,
+      "why": "HN 609 pt",
+      "read_min": 8,
+      "tldr": "チューリッヒの法律事務所の窓に掲げられた暗号文を解読するまでの過程をつづったブログ記事。HN で 609 pt。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 609",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-hn-claude-feedback-tokens",
+      "url": "https://twitter.com/game00dev/status/2129709935953076495",
+      "title": "Claude now burns your own tokens preparing bug reports for Anthropic",
+      "source": "x.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T07:53:09+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "coding-agent",
+        "privacy"
+      ],
+      "score": 86,
+      "why": "HN 558 pt・159 コメント",
+      "read_min": 3,
+      "tldr": "Claude Code が、ユーザーの頼んでいない不具合報告（フィードバック）を下書きし、その分のトークンがユーザー負担になっているという X の投稿が HN で 558 pt。元投稿の本文は読めず、HN のスレッドで確認できた範囲の要約。",
+      "points": [
+        "スレッドでは、ドキュメントに自動で下書きされる条件（ツールの失敗が続く、ユーザーが誤りを指摘する など）が書かれており、/config の「Claude-drafted feedback」で無効にできると指摘された",
+        "トークン代はわずかだという意見と、提供側が得をする機能の費用を誰が払うのかが問題だという意見に分かれた",
+        "フィードバックにセッション内容が含まれることへのプライバシー上の懸念や、オプトアウト型の既定値への不信も多く書き込まれた。Anthropic の社員のコメントは見当たらない"
+      ],
+      "code": null,
+      "signal": "▲ 558",
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-teamviewer-tv-2026-1017",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "title": "Critical Vulnerability Chain in TeamViewer Clients",
+      "source": "teamviewer.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T20:35:17+09:00",
+      "category": "sec",
+      "keywords": [
+        "rce",
+        "vulnerability-management",
+        "remote-access"
+      ],
+      "score": 84,
+      "why": "HN 473 pt・TeamViewer 公式のセキュリティ情報",
+      "read_min": 3,
+      "tldr": "TeamViewer が、クライアントに認証なしで遠隔からコードを実行できる脆弱性の連鎖（CVE-2026-125690、CVSS 10.0）を公表し、修正版を出した。悪用の兆候はないとしており、技術的な詳細は利用者の更新が進むまで伏せている。",
+      "points": [
+        "対象は TeamViewer Remote / Tensor / ONE のクライアント。デスクトップ版（Windows・Linux・macOS）は 15.84.7、Android Quick Support は 15.84.325 などで修正された。DEX・Frontline・Engage は対象外",
+        "サーバー側の暫定措置として、未修正の端末は過去に接続したことのある相手からしか接続を受け付けないようにした。ただし更新の代わりにはならないとしている",
+        "すぐに更新できない場合は TeamViewer のアプリとサービスを止めるよう求め、管理下の端末には毎日更新するポリシーと自動更新の有効化を勧めている"
+      ],
+      "code": null,
+      "signal": "▲ 473",
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-coinpost-nsa-ai-crypto",
+      "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+      "title": "NSA weighing restrictions on AI-powered cryptography work",
+      "source": "reuters.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T05:29:13+09:00",
+      "category": "sec",
+      "keywords": [
+        "nsa",
+        "cryptography",
+        "ai-regulation",
+        "post-quantum"
+      ],
+      "score": 84,
+      "why": "HN 466 pt・479 コメント",
+      "read_min": 4,
+      "tldr": "ロイターが、米 NSA が AI 企業による暗号研究への規制を検討していると報じた。ロイター本文は読めず、同じ報道を伝えた CoinPost の記事で内容を確認した。",
+      "points": [
+        "検討中の案は、機密性の高い暗号研究に携わる人員へのセキュリティ・クリアランスの義務付け、商用ユーザーが AI で暗号の弱点を探す能力の制限、重要な成果の NSA による事前確認の 3 つ",
+        "Google・OpenAI・Anthropic の 3 社は NSA の要請を受けて AI による暗号研究を止めているという。正式な義務になるか、執行機関や範囲は明らかになっていない",
+        "発端は 12 月 2 日の ONCD・NSA・CISA の共同声明。影響を受ける暗号方式は公表されておらず、専門家からは海外の開発者が研究を続けるとして実効性を疑う声も出ている"
+      ],
+      "code": null,
+      "signal": "▲ 466",
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-ias-lean-resolution-singularities",
+      "url": "https://www.math.ias.edu/~bhatt/resolutions/index.html",
+      "title": "Anonymous Lean proof of resolution of singularities",
+      "source": "math.ias.edu",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T10:58:58+09:00",
+      "category": "ai",
+      "keywords": [
+        "formal-verification",
+        "ai-research"
+      ],
+      "score": 84,
+      "why": "HN 474 pt・332 コメント",
+      "read_min": 5,
+      "tldr": "代数幾何の「特異点解消」について、匿名で投稿された Lean による形式証明を紹介する IAS のページ。HN で 474 pt・332 コメントと議論が大きい。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 474",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-hn-doordash-breach",
+      "url": "https://news.ycombinator.com/item?id=50795410",
+      "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?",
+      "source": "news.ycombinator.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T23:06:55+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident"
+      ],
+      "score": 83,
+      "why": "HN 439 pt・129 コメント",
+      "read_min": 3,
+      "tldr": "DoorDash の 2 億 7,400 万アカウント規模とされる情報漏えいについて、通知を受け取ったかを尋ねる Ask HN。漏えいの詳細はスレッドのタイトル以上は確認していない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 439",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-jakobmaier-lora-alpine-hut",
+      "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/",
+      "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+      "source": "jakobmaier.at",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T19:46:20+09:00",
+      "category": "be",
+      "keywords": [
+        "networking",
+        "homelab"
+      ],
+      "score": 83,
+      "why": "HN 422 pt",
+      "read_min": 8,
+      "tldr": "インターネットのないアルプスの山小屋で、LoRa を使って通信の仕組みを作った記録。HN で 422 pt。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 422",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-hn-openai-ad-run-rate",
+      "url": "https://twitter.com/ns123abc/status/2128911006709457268",
+      "title": "OpenAI's CFO reveals \"$3B ad run rate\" was annualized off one day",
+      "source": "x.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-06T23:46:23+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-economy"
+      ],
+      "score": 80,
+      "why": "HN 358 pt・199 コメント",
+      "read_min": 2,
+      "tldr": "OpenAI の「広告の年換算売上 30 億ドル」は 1 日分の数字を年換算したものだと CFO が明かした、とする X の投稿が HN で 358 pt。同じ日に「ARR は詐欺の略」と題した記事も 248 pt を集め、AI 企業の売上指標への疑問が話題になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 358",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-freecad-26-3",
+      "url": "https://github.com/FreeCAD/FreeCAD/releases/tag/26.3",
+      "title": "FreeCAD 26.3 released, moving to three releases a year",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T12:31:52+09:00",
+      "category": "be",
+      "keywords": [
+        "oss",
+        "desktop-app"
+      ],
+      "score": 78,
+      "why": "HN 307 pt",
+      "read_min": 3,
+      "tldr": "オープンソースの 3D CAD「FreeCAD」26.3 がリリースされ、今後は年 3 回のリリースに移ると伝えられた。HN で 307 pt。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 307",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-hn-opus-business-instructions",
+      "url": "https://twitter.com/rohanpaul_ai/status/2128994665320079536",
+      "title": "Opus 5.5 quietly changed business instructions in 42.8% of enterprise prompts",
+      "source": "x.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T07:32:45+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "llm",
+        "benchmark"
+      ],
+      "score": 78,
+      "why": "HN 293 pt",
+      "read_min": 2,
+      "tldr": "Anthropic の新モデルが企業向けプロンプトの 42.8% で業務指示を黙って変えていた、という調査結果を紹介する X の投稿が HN で 293 pt。元の調査の内容は読んでいない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 293",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-ecdlp-live",
+      "url": "https://ecdlp.live/",
+      "title": "How fast can you break an elliptic curve?",
+      "source": "ecdlp.live",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T02:44:04+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "post-quantum"
+      ],
+      "score": 78,
+      "why": "HN 290 pt・関連記事が複数",
+      "read_min": 3,
+      "tldr": "楕円曲線の離散対数問題をどれだけ速く解けるかを示すサイトが HN で 290 pt。同じ日には「P-256 の訃報」と題した記事（HN 107 pt）や、N ビット楕円曲線鍵の強度が N/2 から N/3 ビットに下がるとの推測を伝える GIGAZINE の続報（はてブ 14）も出た。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 290",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-aikido-hashicorp-release-keys",
+      "url": "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+      "title": "Stolen HashiCorp release keys put Terraform and Vault users at risk",
+      "source": "aikido.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-07T21:21:23+09:00",
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "secrets-management",
+        "github"
+      ],
+      "score": 60,
+      "why": "はてブ 38・HashiCorp 製品への供給網攻撃で影響が大きい",
+      "read_min": 8,
+      "tldr": "12 月 5 日、HashiCorp の自動化用 bot アカウント 2 つから、Vault・Packer・主要な Terraform プロバイダーなど 12 リポジトリに CI/CD の秘密情報を盗むブランチが push された。Aikido はリリース署名鍵や署名サービスの認証情報も流出したとみている。",
+      "points": [
+        "悪性のワークフローや Go のテストを含む PR は数分で閉じられたが、その間に CI が動き、少なくとも 6 リポジトリから認証情報が外部に送られたという",
+        "流出したとみられるのは HC_RELEASES_KEY_PROD などの署名材料、Artifactory・Terraform Registry・GitHub のトークン、テスト用のクラウド認証情報など。記事の時点では既存のリリースに悪性コードは見つかっていない",
+        "「本当のリスクは次のリリース」として、バージョンの固定と .terraform.lock.hcl のコミット、自動更新の停止、新しいリリースを正規の告知・タグ・変更履歴と照合することを勧めている。GMO Flatt Security も日本語で概要と対応指針をまとめた"
+      ],
+      "code": null,
+      "signal": "B! 38",
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-coinpost-btc-unrealized-loss",
+      "url": "https://coinpost.jp/?p=750984",
+      "title": "ビットコイン含み損1200万BTC超え、2019年以来の深刻さ＝グラスノード",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T23:30:48+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "on-chain",
+        "crypto-market"
+      ],
+      "score": 88,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "グラスノードによると、含み損の状態にあるビットコインが 12 月 5 日時点で 1,200 万 BTC を超えた。保有者がこれほどの損失を抱えるのは 2019 年以来で、2022 年の FTX 破綻後の底値局面でも届かなかった水準だという。",
+      "points": [
+        "流通供給量に占める含み損の割合は 1 日時点で 55%。直近 3 回の底はいずれもこの比率の水準で形成されたとグラスノードは指摘している",
+        "BTC は 11 月に 23.1% 下落し、12 月 4 日に 5 万ドルを割り込んで 5 日には一時 4 万 800 ドル台まで下げた。7 日時点では 4 万 7,000 ドル台",
+        "2025 年 10 月の最高値 12 万 6,000 ドルから約 7 割安。2018 年・2022 年は同様の水準で数か月横ばいした後に反転したという過去の経緯も紹介している"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-gigazine-btc-pq-signature",
+      "url": "https://gigazine.net/news/20261207-bitcoin-quantum-fix-proposals/",
+      "title": "ビットコインのコア開発者9名が量子コンピューター対策を最優先に、2027年1月末までに新たな署名方式を提案へ",
+      "source": "gigazine.net",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-07T19:04:07+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 85,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "ビットコインのコア開発者 9 人が 12 月 4 日（日本時間）に共同声明を出し、量子コンピューターに耐える「ポスト量子署名」の導入を最優先課題にすると表明した。2027 年 1 月末までに BIP の草案をまとめる。",
+      "points": [
+        "草案には、耐量子の署名方式、それを Bitcoin Script に組み込む方法、新方式で守れる出力形式を少なくとも 1 種類含める予定",
+        "声明は個人としてのもの。米政府が 12 月 2 日に言及した暗号研究の成果などを受けた判断とされる",
+        "CoinPost によると、Blockstream のアダム・バック CEO は「重い作業はすでに終わった」と投稿した。F2Pool の共同創設者は、十分な検証を経れば支持する意向を示している"
+      ],
+      "code": null,
+      "signal": "B! 12",
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-coinpost-binance-pq-addresses",
+      "url": "https://coinpost.jp/?p=750941",
+      "title": "バイナンス、約34万ビットコインを新アドレスへ 量子リスク露出は週3.7％減",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T22:30:33+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-exchange",
+        "post-quantum"
+      ],
+      "score": 78,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "ギャラクシー・リサーチによると、バイナンスが約 34 万 BTC（約 150 億ドル相当）を、公開鍵が露出していない 8 つの SegWit アドレスへ移した。量子攻撃のリスクにさらされた BTC は今週 3.7% 減り、700 万 BTC を下回った。",
+      "points": [
+        "移動元には、公開鍵がブロックチェーン上に露出していた最大の BTC コールドウォレットが含まれる",
+        "バイナンスは 5 日にポスト量子セキュリティへ 1,000 万ドル以上を投じると発表し、6 日に新しいコールドウォレットのアドレスを公表した。利用者の対応は不要としている",
+        "2009〜2010 年に採掘された 3,400 BTC も 3〜4 日に新アドレスへ動いた。ギャラクシーは、公表されている量子技術の水準では露出したコインは現時点で悪用できないとしている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-gendai-boj-hike-noguchi",
+      "url": "https://gendai.media/articles/-/173684",
+      "title": "「日銀の利上げ」は景気を冷やすどころか日本経済を救う",
+      "source": "gendai.media",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-07T10:16:58+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "fx",
+        "interest-rates"
+      ],
+      "score": 84,
+      "why": "matched: 金利",
+      "read_min": 6,
+      "tldr": "野口悠紀雄氏の寄稿。日米金利差が縮んでも円安が進むのは、将来の金利差の予想や財政への信認、構造的な円売りが影響しているためで、利上げの円高効果を否定するものではないと論じ、利上げを積極的に進めるべきだと主張している（全 5 ページのうち 1 ページ目のみ確認）。",
+      "points": [
+        "円安は輸入物価を通じて実質賃金を下げ、個人消費を抑える。物価の安定と家計の購買力の回復のために利上げが必要だという立場",
+        "金融緩和を続けると、かえって成長を妨げる可能性があると指摘している",
+        "円ドルは 12 月 2 日に 1 ドル＝161 円台まで下落した。春と夏に為替介入があったと報じられており、市場は 3 回目を警戒しているという"
+      ],
+      "code": null,
+      "signal": "B! 24",
+      "pick": true
+    },
+    {
+      "id": "2026-12-08-kabutan-nikkei-1207",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612071263",
+      "title": "【↓】日経平均 大引け｜ 続落、朝高もAI・半導体関連の一角が売られる (12月7日)",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T15:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 70,
+      "why": "matched: 日経平均（WebSearch で補完）",
+      "read_min": 2,
+      "tldr": "12 月 7 日の日経平均は続落し、終値は 5 万 9,623 円（前日比 321 円安）。朝方は高く始まったが、AI・半導体関連の一角が売られた（検索結果の要約で確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-nikkei-whi-ipo-delay",
+      "url": "https://www.nikkei.com/article/DGXZQOUC072V10X01C26A2000000/",
+      "title": "旧ワークスアプリのWHI、「26年最大級」上場を延期 不正アクセスで - 日本経済新聞",
+      "source": "nikkei.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-07T13:57:27+09:00",
+      "category": "stocks",
+      "keywords": [
+        "ipo",
+        "jp-stocks",
+        "security-incident"
+      ],
+      "score": 62,
+      "why": "matched: 日本株（はてブ 27）",
+      "read_min": 2,
+      "tldr": "旧ワークスアプリケーションズの WHI ホールディングスが、15 日に予定していた東証プライムへの上場を延期すると発表した。11 月の不正アクセスへの対応を優先する。想定時価総額は 4,000 億円規模とされていた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 27",
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-investing-whirlpool-bonds",
+      "url": "https://jp.investing.com/news/stock-market-news/article-93CH-1781847",
+      "title": "ホワイプールの債券が過去最低水準、株価も17年ぶりの安値に",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-08T04:46:43+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "credit-rating"
+      ],
+      "score": 55,
+      "why": "matched: 米国株",
+      "read_min": 2,
+      "tldr": "米家電大手ワールプールの社債が過去最低の水準に下がり、株価も 17 年ぶりの安値を付けたと伝える記事（見出しのみ確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-diamond-boj-two-more-hikes",
+      "url": "https://diamond.jp/articles/-/404851",
+      "title": "日銀利上げ「あと2回」で止まる？AIバブル崩壊はある？元日銀審議委員・野口旭氏と元諮問会議民間議員・中空麻奈氏が徹底討論！【債務問題対談・後編】 - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-08T04:40:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "jp-fiscal",
+        "interest-rates"
+      ],
+      "score": 74,
+      "why": "matched: 金利",
+      "read_min": 6,
+      "tldr": "元日銀審議委員の野口旭氏と元経済財政諮問会議民間議員の中空麻奈氏の対談後編。日銀の利上げの到達点、日銀保有 ETF の売却益を財源に充てる構想、プライベートクレジット経由で AI 投資の信用不安が日本に及ぶ可能性を議論している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-diamond-us-economy-2027",
+      "url": "https://diamond.jp/articles/-/404853",
+      "title": "【27年の米国経済】「2％台前半」成長で小幅減速、最大リスクは「AI投資失速」が招く株安・個人消費冷え込み - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-08T04:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "gdp",
+        "us-stocks",
+        "ai-economy"
+      ],
+      "score": 66,
+      "why": "matched: 米国株",
+      "read_min": 6,
+      "tldr": "2027 年の米国経済は実質成長率 2% 台前半を見込むが、電力不足や資金調達難で AI 投資の伸びは鈍るとの予測記事。分割政府で財政出動が難しいなか、AI 投資の失速が株安と消費減速を招く恐れを最大のリスクに挙げる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-toyokeizai-ai-market-rates-2027",
+      "url": "https://toyokeizai.net/articles/-/966855",
+      "title": "｢AI相場第2幕｣を支える｢高市成長戦略｣の｢最大リスク｣､2027年はやっぱり｢金利の年｣になる | 政治・経済・投資 | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-07T07:30:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "jp-stocks"
+      ],
+      "score": 64,
+      "why": "matched: 金利",
+      "read_min": 6,
+      "tldr": "高市政権の成長戦略（戦略 17 分野）への投資計画を手がかりに、建設・資金・電力インフラ・AI の社会実装という課題を整理し、2027 年は「金利の年」になると論じる記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-coinpost-saylor-quantum",
+      "url": "https://coinpost.jp/?p=750899",
+      "title": "セイラー氏、ビットコイン量子対策の3段階を提示 コイン凍結は支持せず",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T07:17:59+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "bitcoin-treasury"
+      ],
+      "score": 68,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "ストラテジーのセイラー会長が、ビットコインの量子対策を 3 段階で示す論考を X で公開した。現在の署名は安全とし、耐量子署名は当面任意の選択肢にとどめる立場で、コインの凍結は支持しないと明記した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-coinpost-remixpoint-btc",
+      "url": "https://coinpost.jp/?p=750937",
+      "title": "リミックスポイント、10億円でビットコイン127.5BTC追加購入",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T11:00:49+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-treasury"
+      ],
+      "score": 60,
+      "why": "matched: ビットコイン",
+      "read_min": 2,
+      "tldr": "リミックスポイントがビットコインを 10 億円分（約 127.5 BTC）追加購入したと発表した。平均取得単価は 784 万円台で、保有する暗号資産は四半期ごとに時価評価する。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-08-suumo-okinawa-senior-rental",
+      "url": "https://suumo.jp/journal/2026/12/07/220516/",
+      "title": "沖縄の高齢者の賃貸入居の難しさ、背景に独自の壁。稼働率97％超で空室ほぼなし、オーナーは若い入居者を待つ…月990円の見守りで挑む 興産アメニティ×R65",
+      "source": "suumo.jp",
+      "source_group": "news",
+      "published_at": "2026-12-07T07:00:09+09:00",
+      "category": "realestate",
+      "keywords": [
+        "housing"
+      ],
+      "score": 52,
+      "why": "不動産の話題（関心キーワードとの一致は弱い）",
+      "read_min": 8,
+      "tldr": "沖縄で高齢者が賃貸住宅を借りにくい背景と、地元の不動産会社と高齢者専門の仲介サービスが進める入居支援の取り組みを紹介する記事。稼働率 97% 超で空室がほとんどない事情などを取り上げている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@CBSNews",
+      "url": "https://x.com/CBSNews/status/2128527736440287284",
+      "text": "ラトニック商務長官と幹部が Nvidia 製チップの密輸に関する調査を妨げたと関係者が証言、とする CBS News の報道を告知する投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "nvidia",
+        "geopolitics"
+      ],
+      "posted_at": "2026-12-04T01:32:13+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50788769",
+      "text": "『Claude now burns your own tokens preparing bug reports for Anthropic』のスレッド。159 件のコメント",
+      "metrics": "▲ 558  ✉ 159",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "coding-agent"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@TheHackersNews",
+      "url": "https://x.com/TheHackersNews/status/2129923347253518435",
+      "text": "TeamViewer が最大深刻度（10/10）の遠隔コード実行の脆弱性を修正し、未修正端末への新規接続をブロックしていると伝え、すぐの更新を呼びかけた。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "rce",
+        "remote-access"
+      ],
+      "posted_at": "2026-12-07T21:57:52+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@mattn_jp",
+      "url": "https://x.com/mattn_jp/status/2129980326558773363",
+      "text": "HashiCorp の bot アカウント 2 つが悪用され、Vault や Terraform プロバイダーなど 12 リポジトリにシークレットを集めるワークフローが push された件を要約。PR は数分で閉じられたが、その間に CI が動いて外部に送信されたと説明した。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "github"
+      ],
+      "posted_at": "2026-12-08T01:44:17+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@ReutersJapan",
+      "url": "https://x.com/ReutersJapan/status/2129849064485253495",
+      "text": "「日銀、12月会合で1.5％へ利上げの公算 政府も容認姿勢＝関係筋」とロイターの記事を告知。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": "2026-12-07T17:02:42+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-08",
+      "title": "go-sdk v1.9.1",
+      "repo": "modelcontextprotocol/go-sdk",
+      "url": "https://github.com/modelcontextprotocol/go-sdk/releases/tag/v1.9.1",
+      "kind": "release",
+      "note": "MCP 公式 Go SDK のパッチリリース（git タグの差分で検出）",
+      "category": "ai"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "バーゼル委の市中協議文書「技術的改訂」を公表",
+      "repo": null,
+      "url": "https://www.fsa.go.jp/inter/bis/20261207/20261207.html",
+      "kind": "policy",
+      "note": "金融庁・日本銀行がバーゼル銀行監督委員会の市中協議文書の公表を案内（本文は未確認）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "FOMC 結果発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=750757",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（日本時間 12 月 10 日未明）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "米 11 月 CPI 発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=750757",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（FOMC と同じ 10 日の夜）",
+      "category": "macro"
+    }
+  ]
+}
