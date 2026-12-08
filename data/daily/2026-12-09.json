@@ -1,0 +1,824 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T05:40:00+09:00",
+  "stats": {
+    "collected": 226,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 50,
+      "tech_blog": 85,
+      "news": 85,
+      "official": 6
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "Linux カーネルに 2017 年の v4.11 から、非特権ユーザーが他サービスの TCP ポートを乗っ取れる脆弱性（CVE-2026-143532、CVSS 7.8）があったと公表された（HN 746 pt）。修正は安定版 6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8 で、汎用的な回避策はない。",
+      "keywords": [
+        "linux",
+        "vulnerability-management"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Google が画像モデル Nano Banana 3 を発表。物体単位の編集やレイヤー分解、SVG 出力に対応し、料金は前モデルと同じ。HN では AI で作られる代替ソフトや現場の「バイブコーディング」をめぐる論考も上位に並んだ。",
+      "keywords": [
+        "image-generation",
+        "ai-coding"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "Anthropic と OpenAI が楕円曲線暗号の一部方式の弱点を見つけたとする NYT 報道を受け、ビットコイン開発者 10 人が SHRINCS と P-521 を使う耐量子の出力タイプ案を公表した。対象の曲線は未公表で、secp256k1 への影響は分かっていない。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "cryptography"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "8 日の日経平均は 3 日ぶりに反発し 6 万 12 円で 6 万円台を回復（検索結果で確認）。今週は日本時間 10 日に FOMC の結果と米 11 月 CPI、17〜18 日に日銀会合があり、日銀は 1.5％への利上げ観測が出ている。",
+      "keywords": [
+        "nikkei225",
+        "fed",
+        "boj-rate-hike"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-09-openwall-linux-tcp-hijack",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+      "source": "openwall.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T06:06:26+09:00",
+      "category": "sec",
+      "keywords": [
+        "linux",
+        "vulnerability-management",
+        "networking"
+      ],
+      "score": 90,
+      "why": "HN 746 pt",
+      "read_min": 5,
+      "tldr": "Linux カーネルの TCP に、非特権ユーザーが他サービスの待ち受けポートを乗っ取れる脆弱性（CVE-2026-143532、CVSS 7.8）が oss-security で公表された。v4.11（2017 年）で入った最適化が原因で、0.0.0.0 で待ち受けるサービスの新規接続を、サービスを止めずに横取りできる。",
+      "points": [
+        "SO_REUSEPORT のソケットについて、競合チェック済みのソケットに似ていれば検査を省く最適化が、SO_BINDTODEVICE と IPV6_V6ONLY の違いを無視していた",
+        "修正は v7.4-rc4 と安定版 6.1.194 / 6.6.164 / 6.12.121 / 6.18.67 / 7.3.8。PoC が公開されている",
+        "副作用のない汎用的な回避策はないとされ、ディストリビューションの修正済みカーネルへの更新が推奨されている"
+      ],
+      "code": null,
+      "signal": "▲ 746",
+      "pick": true
+    },
+    {
+      "id": "2026-12-09-figblue-vibecoding-field",
+      "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+      "title": "They are vibecoding in the field",
+      "source": "fig.blue",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T02:00:54+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "api-design",
+        "ai-adoption"
+      ],
+      "score": 89,
+      "why": "HN 673 pt・362 コメント",
+      "read_min": 6,
+      "tldr": "サンゴ礁保全の現場で働く研究者やボランティアが、開発経験のないまま AI エージェントで自分たち用のツールを作り始めている、という観察をもとにしたエッセイ。開発者の役割は、利用者のニーズを直接確かめることと、信頼できるデータ源と API を整えることに移ると論じている。",
+      "points": [
+        "プログラミング経験のない現場の人が、自分の課題に合わせたツールを AI で作っている",
+        "利用者が AI から「十分よい」ものを直接得られるため、開発者は利用者と話して本当に必要なものを作る必要がある",
+        "UI を作る人が増えるほど、データを提供する基盤と API の価値が高まり、エージェントがそれを使うようになると予想している"
+      ],
+      "code": null,
+      "signal": "▲ 673",
+      "pick": true
+    },
+    {
+      "id": "2026-12-09-matduggan-software-free",
+      "url": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+      "title": "So all software is free as in money now?",
+      "source": "matduggan.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T17:43:46+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "saas",
+        "ai-economy"
+      ],
+      "score": 88,
+      "why": "HN 640 pt・488 コメント",
+      "read_min": 8,
+      "tldr": "LLM で Adobe 製品の代替ソフトが短期間で作られるようになった状況を受け、既存ソフトの「堀」は何だったのかを考える論考。筆者は、本当の堀は技術や価格ではなく顧客の信頼で、Adobe はサブスク化や解約しにくい仕組みでそれを損なったと論じている。",
+      "points": [
+        "Lightroom の代替とされる「LightCraft」は起動や動作が軽い一方、更新時のエラーなど不具合もあった。InDesign 代替はまだ本家に及ばないという",
+        "価格・流通・ファイル形式・操作慣れといった従来の参入障壁より、顧客の信頼のほうが AI で複製しにくいと主張する",
+        "永続ライセンスの廃止やダークパターンで信頼を失った分、AI 製のクローンが入り込む余地が生まれたとしている"
+      ],
+      "code": null,
+      "signal": "▲ 640",
+      "pick": true
+    },
+    {
+      "id": "2026-12-09-google-nano-banana-3",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "title": "Nano Banana 3",
+      "source": "blog.google",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T02:03:55+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "image-generation"
+      ],
+      "score": 86,
+      "why": "HN 521 pt",
+      "read_min": 5,
+      "tldr": "Google DeepMind が画像モデル「Nano Banana 3」を発表した。画像内の物体を個別に選んで編集したり、背景・物体・テキストのレイヤーに分解したりでき、Gemini アプリや Gemini API、AI Studio などで順次提供される。",
+      "points": [
+        "物体の分離、レイヤー分解、HEX コードでの色指定、フォント名での文字スタイル変更、透過背景に対応。API と Google Flow では編集可能な SVG も出力できる",
+        "ネイティブ出力は 1K / 2K で、4K / 8K へのアップスケールに対応。複数回の編集でも構図が保たれやすくなった",
+        "Google AI Studio の告知では、料金は Nano Banana 2.1 と同じ（1K あたり 0.034 ドルから）。生成画像には SynthID と C2PA の情報が付く"
+      ],
+      "code": null,
+      "signal": "▲ 521",
+      "pick": true
+    },
+    {
+      "id": "2026-12-09-alpoge-abc-conjecture",
+      "url": "https://twitter.com/__alpoge__/status/2130080183470411888",
+      "title": "Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures",
+      "source": "twitter.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T08:34:06+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-research",
+        "formal-verification",
+        "anthropic"
+      ],
+      "score": 89,
+      "why": "HN 668 pt・637 コメント（朝日新聞の記事も はてブ 160）",
+      "read_min": 3,
+      "tldr": "リーマン予想を AI で証明したと 11 月に発表したアルポゲ氏が、ABC 予想や Vojta 予想などの証明を X で主張した。朝日新聞も「ABC 予想も AI で証明か」と報じている（本文は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 160 · ▲ 668",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-ibtimes-anthropic-donations",
+      "url": "https://www.ibtimes.co.uk/anthropic-linked-contributions-senate-banking-committee-1837380",
+      "title": "Senators at Jensen Huang's Hearing Got $1.2M in Anthropic-Related Donations",
+      "source": "ibtimes.co.uk",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T03:09:27+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "nvidia",
+        "ai-regulation"
+      ],
+      "score": 85,
+      "why": "HN 490 pt",
+      "read_min": 4,
+      "tldr": "Nvidia の Jensen Huang 氏が出席した上院銀行委員会の公聴会について、委員の上院議員が Anthropic 関連の献金を計 120 万ドル受け取っていたと IBTimes が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 490",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-int08h-p256-obituary",
+      "url": "https://www.int08h.com/post/p-256-obituary/",
+      "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+      "source": "int08h.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-07T22:02:00+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "post-quantum"
+      ],
+      "score": 84,
+      "why": "HN 479 pt",
+      "read_min": 4,
+      "tldr": "楕円曲線 P-256 を擬人化した「訃報」形式の風刺記事。AI 企業による楕円曲線暗号の弱点発見をめぐる報道を受けたもので、P-256 が実際に廃止されたわけではない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 479",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-lesswrong-knuth-claude",
+      "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+      "title": "On Donald Knuth’s lecture “Claude and The Art of Computer Programming”",
+      "source": "lesswrong.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T23:48:53+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "ai-research"
+      ],
+      "score": 83,
+      "why": "HN 430 pt・311 コメント",
+      "read_min": 10,
+      "tldr": "Donald Knuth の講演「Claude and The Art of Computer Programming」について書いた LessWrong の投稿。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 430",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-cohere-transcribe-2",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+      "source": "cohere.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T04:49:54+09:00",
+      "category": "ai",
+      "keywords": [
+        "speech-to-text",
+        "open-weight"
+      ],
+      "score": 83,
+      "why": "HN 427 pt",
+      "read_min": 4,
+      "tldr": "Cohere がオープンウェイトの音声認識モデル「Transcribe 2」を公開した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 3 · ▲ 427",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-techcrunch-allstate-outage",
+      "url": "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally/",
+      "title": "Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'",
+      "source": "techcrunch.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T10:43:08+09:00",
+      "category": "cloud",
+      "keywords": [
+        "system-outage",
+        "incident-response"
+      ],
+      "score": 80,
+      "why": "HN 347 pt",
+      "read_min": 4,
+      "tldr": "保険大手 Allstate の CEO が、広範囲に及んだシステム障害について「必要」で「意図的」に行ったものだと説明したと TechCrunch が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 347",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-orca-linux-ipv6-firewall",
+      "url": "https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/",
+      "title": "21-year-old Linux kernel flaw enables firewall bypass via crafted IPv6 packets",
+      "source": "orca.security",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T06:20:41+09:00",
+      "category": "sec",
+      "keywords": [
+        "linux",
+        "vulnerability-management",
+        "networking"
+      ],
+      "score": 80,
+      "why": "HN 353 pt",
+      "read_min": 5,
+      "tldr": "Linux カーネルの Netfilter に 21 年前からあった欠陥で、細工した IPv6 パケットによりファイアウォールのルールを回避できると Orca Security が報告した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 353",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-mrbruh-zoom-rce",
+      "url": "https://mrbruh.com/zoom/",
+      "title": "Finding a zero-day RCE in Zoom's custom video codec",
+      "source": "mrbruh.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T10:32:55+09:00",
+      "category": "sec",
+      "keywords": [
+        "rce",
+        "security-research"
+      ],
+      "score": 78,
+      "why": "HN 309 pt",
+      "read_min": 8,
+      "tldr": "Zoom 独自の映像コーデックからゼロデイの遠隔コード実行の脆弱性を見つけた経緯を、発見者が解説した記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 309",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-cloudflare-r2-pricing-2027",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-r2-pricing-update/",
+      "title": "Updates to R2 Pricing in 2027",
+      "source": "developers.cloudflare.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T00:11:58+09:00",
+      "category": "cloud",
+      "keywords": [
+        "cloudflare",
+        "object-storage"
+      ],
+      "score": 70,
+      "why": "HN 168 pt",
+      "read_min": 3,
+      "tldr": "Cloudflare が 2027 年の R2（オブジェクトストレージ）の料金改定を changelog で告知した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 168",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-openrouter-state-of-ai-2026",
+      "url": "https://openrouter.ai/state-of-ai/2026",
+      "title": "State of AI 2026 by OpenRouter",
+      "source": "openrouter.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T02:00:16+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "ai-adoption",
+        "benchmark"
+      ],
+      "score": 68,
+      "why": "HN 140 pt",
+      "read_min": 10,
+      "tldr": "OpenRouter が自社経由の利用データをもとにした年次レポート「State of AI 2026」を公開した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 140",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-nine-australia-post-hack",
+      "url": "https://www.nine.com.au/australia-news/australia-post-hack-cyber-security-incident-5-million-customers-20261208-p61kve.html",
+      "title": "Australia Post hacked, data of 5M customers accessed",
+      "source": "nine.com.au",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T00:15:31+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident"
+      ],
+      "score": 67,
+      "why": "HN 132 pt",
+      "read_min": 3,
+      "tldr": "オーストラリアの郵便事業体 Australia Post が不正アクセスを受け、顧客約 500 万人分のデータにアクセスされたと報じられた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 132",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-coinpost-ecc-weakness-btc",
+      "url": "https://coinpost.jp/?p=751066",
+      "title": "楕円曲線暗号の一部に弱点、10月に判明済み ビットコイン下落は事前に知る者の売りか",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-08T12:35:03+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "cryptography",
+        "post-quantum"
+      ],
+      "score": 92,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "NYT によると、Anthropic が 10 月に楕円曲線暗号の一部方式の弱点を見つけ、OpenAI が 11 月にほぼ再現した。対象の曲線は公表されておらず、ビットコインの secp256k1 に影響するかは分かっていない。",
+      "points": [
+        "研究者は P-256 が有力候補とみている。関係者の一部は量子コンピュータの要らない数学的な攻撃だとしている",
+        "ビットコインは 9 月末の 8 万 3,556 ドルから 11 月末に 6 万ドル前後へ下げた。記事は事前に知る立場の人の売りの可能性に触れるが、推測で確認されていない。11 月の現物 ETF からの過去最大の流出など別の要因もある",
+        "NSA は差し迫った広範な脅威ではないとしつつ、AI 企業の暗号研究を制限するルールを検討していると報じられている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-09-coinpost-btc-pq-roadmap",
+      "url": "https://coinpost.jp/?p=751042",
+      "title": "ビットコイン開発者10人、米政府の暗号警告を受け新署名方式への移行ロードマップを提示",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-08T11:30:48+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 90,
+      "why": "matched: ビットコイン, 設計",
+      "read_min": 5,
+      "tldr": "ビットコインの開発者 10 人が、ハッシュ型の耐量子署名 SHRINCS と楕円曲線 P-521 を組み合わせた新しい出力タイプ「P2MR」の設計案を Delving Bitcoin で公表した。対象は新しい出力タイプだけで、既存コインの扱いには触れていない。",
+      "points": [
+        "スクリプトを木構造にまとめ、リーフに SHRINCS（または SHRINCS と P-521 の併用）か P-521 の署名を置く。SHRINCS の署名は最大 5,777 バイト",
+        "P-521 は署名が小さく xpub などの鍵派生を保てる補完役。P-521 だけで守られた資金に危険が迫れば、将来のソフトフォークでそのリーフを無効化する想定",
+        "ブロックストリームのアダム・バック CEO によると、開発者 9 人が 2027 年 1 月末までに耐量子署名の提案群を起草する予定"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-09-coinpost-strategy-funding",
+      "url": "https://coinpost.jp/?p=751126",
+      "title": "ストラテジー、配当負担重く ビットコイン低迷なら28年資金不足も＝分析",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-08T22:00:46+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-treasury",
+        "bitcoin"
+      ],
+      "score": 86,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "韓国のフォーピラーズがストラテジー社の財務を分析し、ビットコインが約 4 万 3,000 ドルで横ばいのまま新規調達をせず、転換社債の償還請求がすべて行使されれば 2028 年 3 月ごろに手元資金が尽きると試算した。レポート自体は同社が存続する可能性は高いとみている。",
+      "points": [
+        "利払いと優先株配当は年約 14 億ドルで 2022 年の約 32 倍。うち永久優先株 STRC の配当が約 8 億 7,800 万ドル",
+        "償還請求は 2027 年 9 月に約 10 億ドル、2028 年に約 49 億ドル分が行使可能になる。半分を借り換えられれば追加で要る資金は約 12 億 4,000 万ドルに縮む",
+        "同社は 12 月 1〜6 日に MSTR 株を売って STRC を買い戻し、500 BTC を買い増して保有は 85 万 3,000 BTC になった"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-09-coinpost-btc-weekly-drop",
+      "url": "https://coinpost.jp/?p=751022",
+      "title": "ビットコイン週間22％安、米中間選挙後の値動きは2018年と酷似＝DWF Labsレポート",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-08T09:05:53+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market",
+        "us-midterms"
+      ],
+      "score": 80,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "DWF Labs のレポートによると、ビットコインは週間で 22％下げて 4 万 6,751 ドルになった。米中間選挙後の値動きが 2018 年と似ていると指摘している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-coinpost-vitalik-bls",
+      "url": "https://coinpost.jp/?p=751044",
+      "title": "ヴィタリック、イーサリアムの合意層の安全性低下を指摘 耐量子対策を加速",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-08T09:30:02+09:00",
+      "category": "crypto",
+      "keywords": [
+        "ethereum",
+        "post-quantum",
+        "cryptography"
+      ],
+      "score": 70,
+      "why": "matched: 暗号資産の耐量子対策",
+      "read_min": 3,
+      "tldr": "ヴィタリック・ブテリン氏が、イーサリアムの合意層で使う BLS 署名の安全性が下がっているとの認識を示し、耐量子対策を急ぐ考えを示した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-diamond-2027-rates-forecast",
+      "url": "https://diamond.jp/articles/-/404854",
+      "title": "2027年「日米の金利」を専門家8人が大予測！日銀とFRBの利上げ回数、長期金利の水準は？ - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T04:35:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "boj-rate-hike",
+        "fed"
+      ],
+      "score": 85,
+      "why": "matched: 金利",
+      "read_min": 6,
+      "tldr": "専門家 8 人に 2027 年の日米の金利を聞いたダイヤモンドの特集。公開部分では、日米とも年前半は利上げが続き、その後は到達点を探る局面に入るとの見方が多い（回数や水準の数字は有料部分で未確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-investing-fx-option-fomc",
+      "url": "https://jp.investing.com/news/forex-news/article-1783423",
+      "title": "[通貨オプション]OP売り継続、FOMC控え",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-09T04:45:04+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "fed"
+      ],
+      "score": 72,
+      "why": "matched: 為替",
+      "read_min": 2,
+      "tldr": "通貨オプション市場では、今週の FOMC を控えてオプションの売りが続いていると investing.com が伝えた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-diamond-wsj-warsh-fed",
+      "url": "https://diamond.jp/articles/-/405330",
+      "title": "【社説】ウォーシュFRB議長に政治的圧力 - WSJ PickUp",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T04:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "interest-rates"
+      ],
+      "score": 68,
+      "why": "matched: 金利",
+      "read_min": 4,
+      "tldr": "今週の FOMC を前に、ウォーシュ FRB 議長が各方面から政治的な圧力を受けているとする WSJ の社説（ダイヤモンド転載）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-diamond-jpx-yamaji-2027",
+      "url": "https://diamond.jp/articles/-/404674",
+      "title": "JPX山道CEO「改革は計画から実行の段階へ」、TOPIX銘柄の定期入れ替えと「金利ある世界」での差別化が2027年の主戦場に - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T04:55:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "jpx",
+        "topix",
+        "interest-rates"
+      ],
+      "score": 66,
+      "why": "matched: 金利",
+      "read_min": 6,
+      "tldr": "JPX の山道 CEO が 2027 年の市場改革について「計画から実行の段階へ」と語ったインタビュー。TOPIX 銘柄の定期入れ替えと「金利のある世界」での差別化を課題に挙げている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-chosun-won-yen",
+      "url": "https://www.chosunonline.com/site/data/html_dir/2026/12/07/2026120780064.html",
+      "title": "100円＝820ウォン台、19年ぶりのウォン高円安 「お金を使う甲斐がある」",
+      "source": "chosunonline.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-08T05:23:19+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx"
+      ],
+      "score": 62,
+      "why": "matched: 為替",
+      "read_min": 3,
+      "tldr": "100 円が 820 ウォン台となり、19 年ぶりのウォン高・円安になったと朝鮮日報が伝えた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 23",
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-diamond-gold-2027",
+      "url": "https://diamond.jp/articles/-/404922",
+      "title": "【27年の金相場】歴史的高値5594ドルから3000ドル台へと下落基調、米利上げ終了なら4500ドル台へ巻き戻し - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T04:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "gold"
+      ],
+      "score": 55,
+      "why": "関連: 金相場",
+      "read_min": 5,
+      "tldr": "2026 年の金相場は 1 月に 1 トロイオンス 5,594 ドルの最高値をつけた後に下落基調となったとして、2027 年の見通しを専門家が解説した特集記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-diamond-consumption-tax-bill",
+      "url": "https://diamond.jp/articles/-/405314",
+      "title": "消費税減税法案は公明・国民民主との“合意”ないまま成立の可能性!?財源や家計支援の本質論は置き去り - 高市政権1年 サナエノミクスの功罪",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T04:13:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "consumption-tax",
+        "jp-fiscal"
+      ],
+      "score": 55,
+      "why": "関連: 家計・財政",
+      "read_min": 5,
+      "tldr": "食料品の消費税減税と就業者負担軽減支援金の法案が、12 月 12 日の会期末を前に参院で審議中。財源や家計支援の本質的な議論が置き去りになっているとダイヤモンドは指摘している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-kabutan-nikkei-1208",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612081184",
+      "title": "【↑】日経平均 大引け｜ 3日ぶり反発、半導体株中心に切り返し6万円回復 (12月8日)",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 84,
+      "why": "matched: 米国株（市況）",
+      "read_min": 2,
+      "tldr": "8 日の日経平均は 3 日ぶりに反発し、終値は 6 万 12 円で 3 営業日ぶりに 6 万円台を回復した（検索結果で確認）。朝方は前日の米株安で下げたが、ナスダック先物の上昇などで午後に切り返した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-09-morningstar-fund-flows-oct",
+      "url": "https://global.morningstar.com/ja/funds/japan-asset-flows-updateoctober-2026",
+      "title": "【投信資金フロー動向】: 2026年10月",
+      "source": "global.morningstar.com",
+      "source_group": "news",
+      "published_at": null,
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "index-fund",
+        "new-nisa"
+      ],
+      "score": 70,
+      "why": "matched: インデックス, nisa",
+      "read_min": 4,
+      "tldr": "モーニングスターの集計で、10 月の国内公募追加型株式投信への純流入は約 1 兆 7,764 億円（検索結果で確認）。インデックス・ファンドへの純流入は 6 カ月連続で 1 兆円を超えた。11 月分はまだ出ていない。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@TheHackersNews",
+      "url": "https://x.com/TheHackersNews/status/2130266320273088570",
+      "text": "CVE-2026-143532 は root 権限なしで悪用でき、正規のサービスを動かしたまま新規接続を攻撃者側に流せる点が深刻だと指摘。バグは 2017 年の Linux 4.11 からあったとする。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "linux",
+        "vulnerability-management"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@GoogleAIStudio",
+      "url": "https://x.com/GoogleAIStudio/status/2130348356534739312",
+      "text": "Nano Banana 3 を AI Studio と Gemini API で提供開始。レイヤー・マスク・透過、HEX 色とフォント指定、SVG 出力に対応し、料金は Nano Banana 2.1 と同じ 1K あたり 0.034 ドルからと告知。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "google",
+        "image-generation"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50802204",
+      "text": "『Alpöge claims proofs for ABC, Vojta, and other major number theory conjectures』のスレッド。637 件のコメント",
+      "metrics": "▲ 668  ✉ 637",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "ai-research",
+        "formal-verification"
+      ],
+      "posted_at": "2026-12-08T08:34:06+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@ReutersJapan",
+      "url": "https://x.com/ReutersJapan/status/2129849064485253495",
+      "text": "日銀は 12 月会合で政策金利を 1.5％へ引き上げる公算が大きく、政府も容認姿勢だと関係筋の話として伝える投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@dmweisberger",
+      "url": "https://x.com/dmweisberger/status/2130318041149780386",
+      "text": "NYT の楕円曲線暗号の記事は匿名の 1 件の証言に基づき慎重に書かれているが、どの曲線か、secp256k1 が含まれるかを示しておらず、ビットコインについての記述は弱いと指摘。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "cryptography"
+      ],
+      "posted_at": null
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-09",
+      "title": "Go go1.27.5",
+      "repo": "golang/go",
+      "url": "https://github.com/golang/go/releases/tag/go1.27.5",
+      "kind": "release",
+      "note": "Go のマイナーリリース（git タグの差分で検出。変更内容は未確認）",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "pgvector v1.0.0",
+      "repo": "pgvector/pgvector",
+      "url": "https://github.com/pgvector/pgvector/releases/tag/v1.0.0",
+      "kind": "release",
+      "note": "pgvector の 1.0 リリース（git タグの差分で検出。変更内容は未確認）",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-08",
+      "title": "バーゼル銀行監督委員会のプレス・リリース公表",
+      "repo": null,
+      "url": "http://www.boj.or.jp/finsys/intlact_fs/kisei/kis261208a.htm",
+      "kind": "policy",
+      "note": "日本銀行がバーゼル委のプレス・リリースの公表を案内（本文は未確認）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "FOMC 結果発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=750757",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（日本時間 12 月 10 日未明）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "米 11 月 CPI 発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=750757",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（日本時間 10 日夜）",
+      "category": "macro"
+    }
+  ]
+}
