@@ -1,0 +1,805 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T06:30:00+09:00",
+  "stats": {
+    "collected": 212,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 46,
+      "tech_blog": 77,
+      "news": 88,
+      "official": 1
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "HashiCorp が 12 月 5 日に CI システムへの不正な活動を検知し、9 日には HCP Terraform への不正アクセスも確認してサービスを停止した（HN 796 pt）。公開済みリリースの改ざんは見つかっていないとしつつ、検証が終わるまで自動アップグレードを控え、lock ファイルで依存を固定するよう求めている。",
+      "keywords": [
+        "supply-chain",
+        "security-incident",
+        "terraform"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "HN 首位級は EU の「Chat Control」批判（HN 1,028 pt）。裁判所の命令なしで全ユーザー対象の検出命令を出せる妥協案が問題視され、8 日の三者協議は合意なしで終わったと SNS で報告された。",
+      "keywords": [
+        "privacy",
+        "cryptography"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Anthropic が暗号解読への Claude の利用を禁じた利用ポリシー改定に、暗号研究者から「公開の学術研究を損なう」との反論が出た。Google の Rust 形式検証ツール Anneal（Lean 4）や、ローカル LLM とフロンティアモデルの実装比較も上位に並んだ。",
+      "keywords": [
+        "anthropic",
+        "formal-verification",
+        "local-llm"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "FOMC は政策金利を 0.25 ポイント引き上げ 4.00〜4.25％に（全会一致）。ドットプロットの 2027 年末中央値は 4.6％に上がった。日経平均は 9 日に 657 円安の 5 万 9,354 円で 6 万円を割り込んだ（検索結果で確認）。",
+      "keywords": [
+        "fed",
+        "interest-rates",
+        "nikkei225"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "Google の研究者が量子コンピュータ 13 台でビットコインの秘密鍵を約 21 秒で割り出せるとの試算を公表。業界団体は理論上の話で現存する実機はないとし、開発者は耐量子署名の草案を 1 月末までに示す予定。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-10-fazi-chat-control",
+      "url": "https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance",
+      "title": "The EU is sneaking Chat Control through the backdoor",
+      "source": "thomasfazi.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T01:59:41+09:00",
+      "category": "sec",
+      "keywords": [
+        "privacy",
+        "cryptography"
+      ],
+      "score": 95,
+      "why": "HN 1,028 pt",
+      "read_min": 8,
+      "tldr": "EU の児童性的虐待コンテンツ対策規則「Chat Control」をめぐり、リークされた妥協案では裁判所の命令なしに独立行政機関が全ユーザー対象の検出命令を出せるようになると批判する論考。エンドツーエンド暗号化の内容は除外される一方、クライアント側スキャンは除外されていないと指摘する。",
+      "points": [
+        "2021 年に暫定導入された「事業者による任意スキャン」の枠組みを恒久化する交渉で、欧州議会の 2023 年の立場（司法命令が前提）から後退した案だとする",
+        "スイス警察の推計として、機械でフラグが立った内容の約 8 割は違法ではないと紹介し、誤検知と対象拡大（テロ・薬物・著作権）への懸念を挙げる",
+        "12 月 8 日の三者協議（トリローグ）が山場とされた。SNS では Patrick Breyer 氏が合意に至らず終わったと投稿している"
+      ],
+      "code": null,
+      "signal": "▲ 1,028",
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-hashicorp-ci-hcp-terraform",
+      "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+      "title": "Security Update Regarding HashiCorp CI Systems（HCSEC-2026-64）",
+      "source": "discuss.hashicorp.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T21:57:15+09:00",
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "security-incident",
+        "secrets-management",
+        "terraform"
+      ],
+      "score": 91,
+      "why": "HN 796 pt・HCP Terraform の続報（HN 168 pt）も上位",
+      "read_min": 7,
+      "tldr": "HashiCorp は 12 月 5 日に CI システムで不審な活動を検知し、ビルド・署名・配布に使う認証情報への不正アクセスの有無を調べている。9 日の更新では HCP Terraform 環境への不正アクセスも確認し、HCP Terraform のサービスを停止したと公表した。",
+      "points": [
+        "公開済みの Vault / Terraform / Packer / Boundary / Consul / Nomad のリリースと、HashiCorp が管理する AWS・Azure・GCP などのプロバイダーは真正性を確認済みで、改ざんの証拠はないとしている",
+        "セルフホストの Vault・Terraform は影響を受けないとする。サードパーティ・コミュニティのプロバイダーは調査対象外",
+        "利用者には、IOC に照らしたログ確認、lock ファイルによる依存の固定、公式チャネルからの取得、検証完了までの自動アップグレードの一時停止を求めている"
+      ],
+      "code": null,
+      "signal": "B! 23 · ▲ 796",
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-google-anneal",
+      "url": "https://github.com/google/anneal",
+      "title": "Anneal – Formal verification for Rust programs in Lean 4",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T12:30:24+09:00",
+      "category": "be",
+      "keywords": [
+        "formal-verification",
+        "rust",
+        "memory-safety"
+      ],
+      "score": 90,
+      "why": "HN 699 pt",
+      "read_min": 6,
+      "tldr": "Google が公開した Anneal は、unsafe を含む Rust のコードが未定義動作を起こさず、開発者が書いた仕様を満たすことを Lean 4 で検証するツール。rustc の MIR を取り込んで Lean 上に意味論を与え、`cargo anneal verify` で証明済み・前提・失敗を分けた「レシート」を出す。",
+      "points": [
+        "証明の探索（信頼しないタクティクやスクリプト）と検査（Lean の小さなカーネル）を分け、信頼する部分を trusted/ に限定している",
+        "MIR の意味論を lean-miri や MiniRust の参照モデルと突き合わせ、rustc・Miri との差分テストも行う",
+        "本人たちはアルファ品質で「まだ正しさの信頼できる判定器ではない」としつつ、バグ発見には役立つと説明。仕様記述などのエージェント向けスキルも同梱する"
+      ],
+      "code": {
+        "file": "README.md",
+        "lang": "rust",
+        "text": "impl usize {\n    /// # Safety\n    ///\n    /// This results in undefined behavior when `rhs == 0` or `self % rhs != 0`.\n    pub unsafe fn unchecked_div_exact(self, rhs: usize) -> usize;\n}\n\nlet res: usize = unsafe { 1usize.unchecked_div_exact(0) };"
+      },
+      "signal": "B! 8 · ▲ 699",
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-hn-ai-executives",
+      "url": "https://news.ycombinator.com/item?id=50822944",
+      "title": "Why are we taking AI executives seriously?",
+      "source": "news.ycombinator.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T23:23:33+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-safety",
+        "ai-regulation"
+      ],
+      "score": 89,
+      "why": "HN 671 pt・624 コメント",
+      "read_min": 10,
+      "tldr": "AI 企業の経営者が「AI は危険だ」「規制が必要だ」と語るのを、なぜ真に受けるのかを問う HN の投稿。投稿者は規制による参入障壁づくり（規制のとりこ）の方が動機として自然ではないかと述べ、600 件超のコメントが付いた。",
+      "points": [
+        "本気で危険だと信じているのか、マーケティングや規制の囲い込みなのか、両者を見分ける証拠は何かという論点が上位コメントで議論された",
+        "「本当に危険なら開発を止めるはず」という意見に対し、競争下では単独で止められない囚人のジレンマだとする反論が並んだ",
+        "破局的シナリオより、AI を使ったサイバー攻撃や自己増殖するワームの方が現実的な脅威だという指摘や、暗号研究への利用制限に触れるコメントもあった"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 671",
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-klabbet-local-llm",
+      "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+      "title": "Local LLM development is here?",
+      "source": "blog.klabbet.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-08T20:43:29+09:00",
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "ai-coding",
+        "llm-cost"
+      ],
+      "score": 85,
+      "why": "HN 485 pt",
+      "read_min": 6,
+      "tldr": "ノート PC 上のローカルモデル Qwen4 35B A3B と、Copilot の auto モードで選ばれたフロンティアモデルに、同じフロントエンド＋バックエンドの実装タスクをさせて比べた記事。ローカルは実装に 89 分・修正 10 回、フロンティアは 58 分・修正 4 回だった。",
+      "points": [
+        "計画の質は近かったが、ローカルモデルはセキュリティ上の考慮を一部落とし、Copilot Review で 2 件の指摘を受けた",
+        "筆者は差の原因を「コードが下手」ではなく「明示されていない要求を推し量るのが苦手」と見ており、要件を事前に詳しく書けば置き換えられるとする",
+        "フロンティア側の費用は約 2 ドル。計画はフロンティア、実装はローカルという組み合わせでトークン費用を約 8 割減らせると見積もっている"
+      ],
+      "code": null,
+      "signal": "▲ 485",
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-umich-llm-crypto-research",
+      "url": "https://web.eecs.umich.edu/~paulgrub/essay.html",
+      "title": "Un cri de Cœur chiffré: restricting LLM usage for cryptography research is bad",
+      "source": "web.eecs.umich.edu",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T04:57:30+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "cryptography",
+        "ai-security"
+      ],
+      "score": 84,
+      "why": "HN 475 pt・関連の Anthropic 発表（HN 225 pt）、BBC 報道（HN 153 pt）も上位",
+      "read_min": 6,
+      "tldr": "Anthropic が 12 月 8 日付で利用ポリシーを改め、広く使われる暗号を破る新手法の開発などへの Claude の利用を禁じ、暗号解読研究向けの安全策を広げた。これに対しミシガン大の研究者は、暗号解読と設計は切り離せず、幅広い制限は公開の学術暗号研究を損なうとして、研究者と協議した狭い安全策と独立したアクセス制度を求める論考を出した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 475",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-carmack-anti-ai",
+      "url": "https://twitter.com/ID_AA_Carmack/status/2130364067005251907",
+      "title": "I am curious about the anti-AI motivations",
+      "source": "twitter.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T03:25:27+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-adoption"
+      ],
+      "score": 84,
+      "why": "HN 460 pt・1,156 コメント",
+      "read_min": 2,
+      "tldr": "John Carmack 氏が「反 AI の動機に興味がある」と投げかけた X の投稿。HN では 1,100 件を超えるコメントが付いた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 460",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-weightspace-theta",
+      "url": "https://weightspacelabs.ai/theta/",
+      "title": "Theta – A foundation model trained on neural network weights directly",
+      "source": "weightspacelabs.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T23:59:58+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-research"
+      ],
+      "score": 81,
+      "why": "HN 375 pt",
+      "read_min": 5,
+      "tldr": "ニューラルネットの重みそのものを学習データにした基盤モデル「Theta」の紹介ページ（タイトルと HN での反応から収録、本文は未読）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 3 · ▲ 375",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-cloudflare-cf-cli-ga",
+      "url": "https://developers.cloudflare.com/changelog/post/2026-12-08-general-availability/",
+      "title": "Cloudflare CLI (cf) 1.0 is now generally available",
+      "source": "developers.cloudflare.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T05:39:37+09:00",
+      "category": "cloud",
+      "keywords": [
+        "cloudflare",
+        "cli"
+      ],
+      "score": 76,
+      "why": "HN 260 pt・はてブ 58",
+      "read_min": 3,
+      "tldr": "Cloudflare のコマンドラインツール cf が 1.0 として一般提供になったという changelog。",
+      "points": [],
+      "code": null,
+      "signal": "B! 58 · ▲ 260",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-github-copilot-fusion",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "title": "Copilot Fusion",
+      "source": "blog.github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T02:50:55+09:00",
+      "category": "ai",
+      "keywords": [
+        "github",
+        "coding-agent",
+        "llm-cost"
+      ],
+      "score": 74,
+      "why": "HN 219 pt",
+      "read_min": 5,
+      "tldr": "GitHub が Copilot Fusion を発表。記事の URL では、コーディングエージェントの中で 1 位の成績を 3 分の 1 のコストで出したとうたっている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 3 · ▲ 219",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-freee-ai-manual-writing",
+      "url": "https://developers.freee.co.jp/entry/freee-qa-advent-calendar2026-day9",
+      "title": "製品マニュアルの書き方をAIに教えたら、読みやすい文章を書くようになった話",
+      "source": "developers.freee.co.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-09T10:41:37+09:00",
+      "category": "ai",
+      "keywords": [
+        "prompt-engineering",
+        "technical-writing"
+      ],
+      "score": 73,
+      "why": "はてブ 153",
+      "read_min": 8,
+      "tldr": "freee の QA エンジニアが、自分が製品マニュアルを書くときに気をつけている点を全部 AI に教えたところ、AI の文章が読みやすくなったという体験記（QA Advent Calendar 9 日目）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 153",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-betterstack-hetzner",
+      "url": "https://betterstack.com/blog/hetzner-locks-our-servers/",
+      "title": "Hetzner threatened to lock out BetterStack",
+      "source": "betterstack.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T00:41:11+09:00",
+      "category": "cloud",
+      "keywords": [
+        "hetzner",
+        "cloud-hosting"
+      ],
+      "score": 71,
+      "why": "HN 176 pt",
+      "read_min": 5,
+      "tldr": "監視 SaaS の Better Stack が、ホスティング事業者 Hetzner からサーバーのロックアウトを通告されたと公表したブログ（本文は未読）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 176",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-github-gh-secure",
+      "url": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
+      "title": "Secure your repository in two minutes with gh secure",
+      "source": "blog.github.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-09T10:59:00+09:00",
+      "category": "sec",
+      "keywords": [
+        "github",
+        "supply-chain"
+      ],
+      "score": 71,
+      "why": "はてブ 69",
+      "read_min": 4,
+      "tldr": "GitHub Security Lab が、リポジトリで有効になっているセキュリティ設定を調べて基本的な保護を有効にする手助けをする無料の GitHub CLI 拡張「gh secure」を紹介した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 69",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-forest-sqlite-human-written",
+      "url": "https://forest.watch.impress.co.jp/docs/serial/yajiuma/2163101.html",
+      "title": "人間が100％書いた「SQLite」はv3.54.1が最後に ～AIによるバグ報告の“猛攻”を受け",
+      "source": "forest.watch.impress.co.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-09T18:48:00+09:00",
+      "category": "be",
+      "keywords": [
+        "sqlite",
+        "oss",
+        "ai-coding"
+      ],
+      "score": 68,
+      "why": "はてブ 107",
+      "read_min": 3,
+      "tldr": "SQLite の開発者が海外メディアのインタビューで、人間だけで書いた SQLite は v3.54.1 が最後になると明かしたと伝える記事。AI によるバグ報告が大量に寄せられたことが背景とされる。",
+      "points": [],
+      "code": null,
+      "signal": "B! 107",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-publickey-datadog-pg-proxy",
+      "url": "https://www.publickey1.jp/blog/26/postgresqlpg_proxydatadog.html",
+      "title": "PostgreSQLのコネクションプーリングやロードバランシングを統合した「PG Proxy」、Datadogがオープンソースで公開",
+      "source": "publickey1.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-09T00:04:14+09:00",
+      "category": "be",
+      "keywords": [
+        "postgres",
+        "go",
+        "oss"
+      ],
+      "score": 54,
+      "why": "はてブ 40",
+      "read_min": 4,
+      "tldr": "Datadog が、コネクションプーリング・ロードバランシング・ヘルスチェックなどを統合した Go 製の PostgreSQL プロキシ「PG Proxy」をオープンソースで公開した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 40",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-investing-fomc-hike",
+      "url": "https://jp.investing.com/news/economy-news/article-1784954",
+      "title": "連邦準備制度、今年2回目の利上げ実施－2027年にさらに2回の追加利上げを示唆",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-10T04:00:55+09:00",
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "interest-rates",
+        "us-inflation"
+      ],
+      "score": 92,
+      "why": "matched: 金利, 米国株",
+      "read_min": 4,
+      "tldr": "FOMC は 12 月 9 日（日本時間 10 日未明）、政策金利の誘導目標を 0.25 ポイント引き上げて 4.00〜4.25％とした。今年 2 回目の利上げで、全会一致（12 対 0）。ドットプロットでは 2027 年末の中央値が 4.6％と、9 月時点の 4.1％から上がった。",
+      "points": [
+        "声明は今回の利上げがインフレ率を 2％目標へ「適時に回帰」させることを支える、と位置づけた",
+        "2027 年中の追加利上げを見込むメンバーが大半で、記事は追加 2 回を示唆と伝えている（内訳の記述にはあいまいな点がある）",
+        "ウォーシュ議長のもとで 9 月以来の利上げ。日本時間 10 日夜には米 11 月 CPI、17〜18 日には日銀会合が控える"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-coinpost-boj-tokenization",
+      "url": "https://coinpost.jp/?p=751294",
+      "title": "日銀が当座預金トークン化を検証 自民党は国債・株式で第2弾提言へ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T14:19:20+09:00",
+      "category": "macro",
+      "keywords": [
+        "tokenization",
+        "boj-policy",
+        "stablecoin"
+      ],
+      "score": 80,
+      "why": "日銀の検証と制度の動き",
+      "read_min": 4,
+      "tldr": "日銀が銀行の当座預金をブロックチェーン上で移す「トークン化」を技術的に検証しており、41 行が参加するトークン化預金の実証も 2027 年 1 月に本番を迎えると日経が報じた。自民党のプロジェクトチームは、国債・株式のトークン化に向けた法制度の見直しと行程表を政府に求める第 2 弾提言案をまとめた。",
+      "points": [
+        "日銀は注目する用途として、クロスボーダー決済、国内の銀行間決済、トークン化国債の資金決済を挙げている",
+        "民間実証は GMO あおぞらネット銀行が幹事。他行送金で銀行間の資金移転までトークンで完結させる仕組みを試す",
+        "提言案の行程表では、トークン化した国債と MMF を 2026 年度内、上場株式と社債を 2027 年夏までに実現する時期としている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-coinpost-google-quantum-btc",
+      "url": "https://coinpost.jp/?p=751384",
+      "title": "グーグル、ビットコインの鍵解読に量子コンピュータ13台と試算 「現時点で実機なし」",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T21:50:20+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "cryptography"
+      ],
+      "score": 82,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "Google Quantum AI の研究者が、計算を複数の量子コンピュータに分割すればビットコインの秘密鍵を約 21 秒で割り出せるとする論文を 8 日に公表した。必要なのは量子ネットワークで結ぶ場合 13 台、通常の通信でつなぐ場合 37 台で、業界団体は理論上の試算で現時点の影響はないとしている。",
+      "points": [
+        "論文のモデルでは、承認待ち送金を傍受する攻撃の成功率が約 61％から約 96％に上がるとされる",
+        "Bitcoin Security Consortium は、該当する量子コンピュータは 1 台も存在が確認されておらず、13 台構成の前提となる量子ネットワークも未解決の技術課題だと説明",
+        "開発者側はハッシュ関数ベースの耐量子署名を最優先で進め、1 月末の草案提示を目標にしている。8 日の設計案更新で secp256k1 との組み合わせも選べるようになった"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-suumo-mortgage-asset-building",
+      "url": "https://suumo.jp/journal/2026/12/09/222891/",
+      "title": "住宅ローン返済と資産形成を両立させたい人が急増！金利上昇うけ購入者の価値観に変化",
+      "source": "suumo.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T07:00:58+09:00",
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "housing"
+      ],
+      "score": 80,
+      "why": "matched: 住宅ローン, 金利",
+      "read_min": 5,
+      "tldr": "カーディフ生命が 2026 年 9 月に全国 2,083 人に行った調査で、2023 年以降に住宅を買った人は、ローン返済と資産形成の両立を望む割合（31.5％）が以前の購入者より大きく増えた。金利上昇と価格高騰を受け、頭金を増やす・借入額を抑えるといった対応も増えている。",
+      "points": [
+        "2023 年以降の購入者のうち、頭金を増やした 25.2％、金利タイプを変更・検討 18.0％、借入額を予定より抑えた 17.1％",
+        "売却や住み替えを視野に入れて買った人が 21.6％に増え、長く住み続けたい人は 23.4％に減った",
+        "購入時に返済の不安を感じた人は 42.5％（前年 32.6％）。理由では「金利上昇による将来の負担増」が 41.9％と前年から 9 ポイント上がった"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-10-kabutan-nikkei-1209",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612091115",
+      "title": "【↓】日経平均 大引け｜ 反落、米半導体株安で終始マイナス圏 (12月9日)",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 75,
+      "why": "matched: 米国株（市況）",
+      "read_min": 2,
+      "tldr": "9 日の日経平均は前日比 657 円安の 5 万 9,354 円と反落し、6 万円を再び割り込んだ（検索結果の要約で確認）。前日の米国市場での半導体株安を受け、半導体製造装置株が下げを主導した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-diamond-ai-capex-stocks",
+      "url": "https://diamond.jp/articles/-/405408",
+      "title": "AI投資減速懸念で下落する日米株「底打ち」の見極め方、注目すべき“悪材料への反応”と本格反転の条件",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-10T04:20:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 70,
+      "why": "matched: 米国株",
+      "read_min": 6,
+      "tldr": "AI 関連の設備投資が減速するとの懸念で、日米株の下落が銀行や機械などの景気敏感株にも広がっていると解説する記事。底打ちを見極める手がかりとして、悪材料が出たときの株価の反応に注目するとしている（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-toyokeizai-kodomo-nisa",
+      "url": "https://toyokeizai.net/articles/-/966544",
+      "title": "【2027年1月から開始】｢こどもNISA｣って大人のNISAと何が違うの？→親が誤解しがちな3つの落とし穴",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-09T08:00:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "new-nisa"
+      ],
+      "score": 78,
+      "why": "matched: nisa",
+      "read_min": 5,
+      "tldr": "2027 年から始まる「こどもNISA」は 0〜17 歳の子ども名義で運用できる非課税制度。教育資金準備などに役立つ一方、引き出し制限やリスクへの懸念もあるとして、大人の NISA との違いを解説する記事（本文の大半は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-coinpost-glassnode-btc-loss",
+      "url": "https://coinpost.jp/?p=751264",
+      "title": "長引く弱気相場、今年ビットコインを買った投資家は軒並み含み損に＝グラスノード",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T20:00:55+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "on-chain",
+        "crypto-market"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "Glassnode は、ビットコインの急落で 7 日間の実現損失が過去最大の 164 億ドルに達したと報告した（RSS 要約より）。今年買った投資家の多くが含み損の状態にあるとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-coinpost-altcoin-lows",
+      "url": "https://coinpost.jp/?p=751360",
+      "title": "4割超のアルトコインが最安値圏、6月に次ぐ水準＝クリプトクアント",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T22:00:09+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-market",
+        "on-chain"
+      ],
+      "score": 62,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "CryptoQuant のアナリストによると、ビットコインが 5 万ドルを割り込んだ局面で、史上最安値圏にあるアルトコインの割合が 12 月 4 日に 43.5％まで上がった（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-coinpost-dol-401k-crypto",
+      "url": "https://coinpost.jp/?p=751216",
+      "title": "米労働省、仮想通貨含む確定拠出年金の運用商品選定規則を最終決定",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-09T12:30:13+09:00",
+      "category": "crypto",
+      "keywords": [
+        "retirement-plan",
+        "crypto-regulation"
+      ],
+      "score": 66,
+      "why": "確定拠出年金と暗号資産の制度",
+      "read_min": 3,
+      "tldr": "米労働省が 401k（確定拠出年金）の運用商品を選ぶ受託者向けに、選定時の考慮要素とセーフハーバーを定めた最終規則を発表した。訴訟リスクが暗号資産を含む代替資産の提供を妨げてきたと説明している（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-coindesk-gamestop-btc-exit",
+      "url": "https://www.coindesk.com/business/2026/12/08/gamestop-exits-all-of-its-bitcoin-position-at-nearly-20-below-purchase-price",
+      "title": "GameStop exits its entire Bitcoin position at below purchase price",
+      "source": "coindesk.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-09T09:32:14+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-treasury",
+        "bitcoin"
+      ],
+      "score": 64,
+      "why": "matched: ビットコイン・HN 297 pt",
+      "read_min": 3,
+      "tldr": "GameStop が保有していたビットコインをすべて売却したと CoinDesk が報じた。URL によれば売却価格は取得価格を 2 割近く下回った。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 297",
+      "pick": false
+    },
+    {
+      "id": "2026-12-10-boj-money-stock-nov",
+      "url": "http://www.boj.or.jp/statistics/money/ms/ms2611.pdf",
+      "title": "マネーストック（11月）",
+      "source": "boj.or.jp",
+      "source_group": "official",
+      "published_at": "2026-12-09T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-statistics"
+      ],
+      "score": 60,
+      "why": "日銀の公式発表",
+      "read_min": 2,
+      "tldr": "日本銀行が 11 月のマネーストック統計を公表した（数値は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@TheHackersNews",
+      "url": "https://x.com/TheHackersNews/status/2130223237871370306",
+      "text": "HashiCorp が、12 のリポジトリで信頼済みの GitHub ボットが悪用され CI のシークレットと署名用の認証情報が露出したサプライチェーン攻撃を受け、Terraform と Vault の自動アップグレードを止めるよう呼びかけていると伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "terraform"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@mattn_jp",
+      "url": "https://x.com/mattn_jp/status/2129980326558773363",
+      "text": "12 月 5 日に HashiCorp の bot アカウント 2 つが悪用され、Vault や Terraform プロバイダーなど 12 リポジトリにシークレットを集めるワークフローが push されたと日本語で整理。PR は数分で閉じられたが、その間に CI が走ったと指摘した。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "secrets-management"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@echo_pbreyer",
+      "url": "https://x.com/echo_pbreyer/status/2130578065306575101",
+      "text": "元欧州議会議員の Patrick Breyer 氏が、EU 各国政府（ドイツを含む）が無差別なチャットスキャンの恒久化にこだわったため、Chat Control 2.0 の三者協議は合意なしで終わったと投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "privacy"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50818064",
+      "text": "『Anneal – Formal verification for Rust programs in Lean 4』のスレッド。204 件のコメント。",
+      "metrics": "▲ 699  ✉ 204",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "formal-verification",
+        "rust"
+      ],
+      "posted_at": "2026-12-09T12:30:24+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@WuBlockchain",
+      "url": "https://x.com/WuBlockchain/status/2130740466371199042",
+      "text": "FRB が 12 対 0 で政策金利を 25bp 引き上げ 4.00〜4.25％にしたと速報。大半のメンバーが 2027 年に 2〜3 回の追加利上げを見込んでいると伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "interest-rates"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@jasonfurman",
+      "url": "https://x.com/jasonfurman/status/2130308189820268645",
+      "text": "会合前に、FRB は利上げすべきで 25bp でよいと投稿。2025 年 12 月時点のコア PCE 見通し 2.5％に対し実際は約 3.3％になりそうだと、見通しの外れの大きさを指摘した。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "us-inflation"
+      ],
+      "posted_at": null
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-10",
+      "title": "kubernetes v1.37.4",
+      "repo": "kubernetes/kubernetes",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.37.4",
+      "kind": "release",
+      "note": "Kubernetes のパッチリリース（git タグの差分で検出。変更内容は未確認）",
+      "category": "cloud"
+    },
+    {
+      "date": "2026-12-09",
+      "title": "マネーストック（11月）",
+      "repo": null,
+      "url": "http://www.boj.or.jp/statistics/money/ms/ms2611.pdf",
+      "kind": "policy",
+      "note": "日本銀行が 11 月のマネーストック統計を公表（本文は未確認）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "米 11 月 CPI 発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=750757",
+      "kind": "event",
+      "note": "CoinPost の記事に記載された予定（日本時間 10 日夜）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "日銀 金融政策決定会合（12 月 17〜18 日）",
+      "repo": null,
+      "url": "https://www.iima.or.jp/docs/column/2026/ei2026.40.pdf",
+      "kind": "event",
+      "note": "国際通貨研究所のレポート（12 月 3 日付）に記載された日程。同レポートは 1.50％への利上げを予想",
+      "category": "macro"
+    }
+  ]
+}
