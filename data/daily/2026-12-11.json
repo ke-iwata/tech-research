@@ -1,0 +1,790 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T05:40:00+09:00",
+  "stats": {
+    "collected": 234,
+    "sources_ok": 24,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 49,
+      "tech_blog": 90,
+      "news": 88,
+      "official": 7
+    },
+    "failed_sources": [
+      "boj",
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "be",
+      "text": "GitHub Sponsors で、単発寄付の本体が「手数料」として計上され、OSS 開発者に 6% しか渡っていなかったと OpenFreeMap の開発者が報告した（HN 2,646 pt）。GitHub からの回答はまだない。",
+      "keywords": [
+        "github",
+        "oss"
+      ]
+    },
+    {
+      "category": "cloud",
+      "text": "Cloudflare が、ベルギーの裁判所による DNS ブロック命令に従わず、2027 年 1 月 2 日からベルギーで 1.1.1.1 の提供をやめると発表した。WARP と Zero Trust は対象外。",
+      "keywords": [
+        "cloudflare",
+        "dns"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "256 ビット楕円曲線の弱点が疑われるなか、NSA の推奨ではなく公開で検証された方式（FrodoKEM・SLH-DSA）を選ぶべきだという論考が話題になった。英 AISI はオープンウェイトの Kimi K3.1 Pro が攻撃演習で Claude Mythos 5 と同程度だったと報告している。",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "open-weight"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "日経によると、日銀は 12 月 17〜18 日の会合で政策金利を 1.5% に上げ、2027 年も利上げを続ける構え。10 日の日経平均は FOMC 通過後に反発した。",
+      "keywords": [
+        "boj-rate-hike",
+        "nikkei225"
+      ]
+    },
+    {
+      "category": "realestate",
+      "text": "金融庁が、スルガ銀行のアパマン融資問題を金融 ADR で裁判外解決する枠組みを公表した（2027 年 4 月の業務開始をめど）。米国株の終値（10 日）はルーチン実行時点で未確定のため載せていない。",
+      "keywords": [
+        "fsa",
+        "real-estate-investment"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-11-hyperknot-gh-sponsors",
+      "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
+      "title": "GitHub Sponsors took a $1k fee on a $1k donation",
+      "source": "hyperknot.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T21:11:35+09:00",
+      "category": "be",
+      "keywords": [
+        "github",
+        "oss"
+      ],
+      "score": 100,
+      "why": "HN 2,646 pt",
+      "read_min": 6,
+      "tldr": "OpenFreeMap の開発者が、GitHub Sponsors の単発スポンサーで寄付額と手数料が入れ替わったような処理になっていると報告した。1,000 ドルの単発寄付に対し受け取りは 60 ドルで、個人からの単発寄付は 0 ドルだったという。",
+      "points": [
+        "組織からの単発寄付では 6% の手数料分だけが支払われ、寄付本体が「Sponsorship Fees」として計上されていた",
+        "個人の単発寄付は受取額 0 ドル。2024 年 9 月の最初の単発寄付から続いており、未払いは約 5,400 ドルと見積もる",
+        "原因は未確認で、GitHub から実質的な回答はまだない。他の OSS 開発者に記録の確認を、支援者には当面月額スポンサーを呼びかけている"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 2646",
+      "pick": true
+    },
+    {
+      "id": "2026-12-11-cloudflare-1111-belgium",
+      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "source": "blog.cloudflare.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-10T19:00:00+09:00",
+      "category": "cloud",
+      "keywords": [
+        "cloudflare",
+        "dns",
+        "surveillance"
+      ],
+      "score": 100,
+      "why": "HN 934 pt・X でも拡散",
+      "read_min": 7,
+      "tldr": "ブリュッセル商事裁判所が DAZN などの申し立てを受け、Cloudflare・Google・Cisco に公開 DNS リゾルバでの海賊版サイトのブロックを命じた。Cloudflare はこれに応じず、2027 年 1 月 2 日からベルギーの IP に対して 1.1.1.1 の提供をやめると発表した。",
+      "points": [
+        "命令に従わない場合は 1 日 10 万ユーロの制裁金。控訴中だが、審理前の 1 月から制裁金が発生する",
+        "ベルギーの IP からの問い合わせには DNS エラーを返す。1.1.1.1 を固定設定した機器は名前解決できなくなるおそれがある",
+        "WARP と Zero Trust は対象外。Cloudflare は、DNS ブロックは海賊版対策として効果が薄く、プライバシーを損なうと主張している"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 934",
+      "pick": true
+    },
+    {
+      "id": "2026-12-11-soghoian-new-locks",
+      "url": "https://soghoian.net/blog/internet-needs-new-locks/",
+      "title": "The internet needs new locks. Don't let NSA pick them",
+      "source": "soghoian.net",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T03:16:47+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "nsa"
+      ],
+      "score": 98,
+      "why": "HN 1,259 pt",
+      "read_min": 10,
+      "tldr": "AI を使った暗号解析で 256 ビット楕円曲線の弱点が疑われ、暗号の置き換えが急務になっているという論考。著者は、NSA の推奨リストに従うのではなく、公開の場で検証された保守的な方式を選ぶよう求めている。",
+      "points": [
+        "12 月 2 日に NSA が耐量子暗号への即時移行を勧告した。Chrome は 2027 年 3 月 15 日に、最も一般的な 256 ビット曲線の証明書を信頼しなくなる",
+        "Dual_EC_DRBG の前例を挙げ、NSA は案内役として信頼できないと主張。AI 企業に暗号研究の一時停止を求めた件にも触れている",
+        "鍵交換は ML-KEM ではなく FrodoKEM、署名は SLH-DSA を推す。暗号研究は公開のままにすべきだとしている"
+      ],
+      "code": null,
+      "signal": "▲ 1259",
+      "pick": true
+    },
+    {
+      "id": "2026-12-11-x-amodei-libgen",
+      "url": "https://twitter.com/i/trending/2130681329087906197",
+      "title": "Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say",
+      "source": "x.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T03:43:50+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "licensing"
+      ],
+      "score": 96,
+      "why": "HN 1,113 pt",
+      "read_min": 3,
+      "tldr": "音楽出版社による対 Anthropic 訴訟の提出書類で、Amodei 氏が LibGen をトレントで入手することを承認していたと報じられた。リンク先は X のトレンドで、書類の本文は読んでいない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1113",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-aisi-kimi-k31",
+      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+      "source": "aisi.gov.uk",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T03:24:12+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-security",
+        "benchmark"
+      ],
+      "score": 83,
+      "why": "HN 445 pt",
+      "read_min": 8,
+      "tldr": "英 AISI が、新しく作った攻撃用サイバーレンジでオープンウェイトの Kimi K3.1 Pro と Claude Mythos 5 を比べ、同程度の成績だったと報告した。オープンモデルと最先端モデルの差は 4〜5 か月に縮まっている。",
+      "points": [
+        "23 ステップの社内ネットワーク「DL」で、Kimi は 10 回中 3 回、Mythos 5 は 2 回、最後まで攻略した",
+        "Kimi はどのタスクも拒否せず、ジェイルブレイクも不要だった。成功した試行の API 費用は平均約 42 ドル",
+        "攻撃経路が用意されていない最難関の「ZE」は、どちらも 12 回の試行で攻略できなかった。防御側がいないなどの制約がある"
+      ],
+      "code": null,
+      "signal": "▲ 445",
+      "pick": true
+    },
+    {
+      "id": "2026-12-11-house-safe-ai-act",
+      "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+      "title": "A bill to provide for federal oversight of frontier AI [pdf]",
+      "source": "sarajacobs.house.gov",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T13:24:35+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-regulation"
+      ],
+      "score": 82,
+      "why": "HN 413 pt",
+      "read_min": 15,
+      "tldr": "米下院議員が、フロンティア AI を連邦政府が監督するための法案（PDF）を公開した。本文は読んでいない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 413",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-qwen-svg",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "title": "Qwen-SVG",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T21:50:21+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "image-generation"
+      ],
+      "score": 85,
+      "why": "HN 516 pt",
+      "read_min": 4,
+      "tldr": "Qwen チームが SVG 生成向けのモデル「Qwen-SVG」のリポジトリを公開した。詳細は未確認。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 516",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-ars-backblaze-pixel",
+      "url": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/",
+      "title": "Backblaze customer found a tracking pixel that sent user file names to LinkedIn",
+      "source": "arstechnica.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T06:12:15+09:00",
+      "category": "sec",
+      "keywords": [
+        "privacy"
+      ],
+      "score": 79,
+      "why": "HN 316 pt",
+      "read_min": 5,
+      "tldr": "Backblaze の利用者が、ユーザーのファイル名を LinkedIn に送っていたトラッキングピクセルを見つけたと Ars Technica が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 316",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-cf-radar-dotnet-rce",
+      "url": "https://radar.cloudflare.com/zero-wire/dotnet-framework-aspnet-iis-rce",
+      "title": ".NET Framework flaw lets unauthenticated attackers run code",
+      "source": "radar.cloudflare.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T06:03:04+09:00",
+      "category": "sec",
+      "keywords": [
+        "microsoft",
+        "rce",
+        "vulnerability-management"
+      ],
+      "score": 79,
+      "why": "HN 331 pt・IPA の緊急対策（B! 117）、日経（B! 34）も",
+      "read_min": 4,
+      "tldr": ".NET Framework / ASP.NET / IIS に、認証なしでコードを実行できる脆弱性がある。日経によると日米の政府機関がすでに悪用を確認しており、IPA は Microsoft の 12 月の更新プログラムを早急に適用するよう呼びかけている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 331",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-cygames-incident",
+      "url": "https://www.cygames.co.jp/news/id-25214/",
+      "title": "一部ゲームタイトルにおける緊急メンテナンスおよびゲームの利用に関するデータの漏えいについて",
+      "source": "cygames.co.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-10T15:26:25+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "data-breach",
+        "aws"
+      ],
+      "score": 77,
+      "why": "はてブ 206",
+      "read_min": 5,
+      "tldr": "Cygames は、NHN テコラスが管理するサーバーへの不正アクセスにより、一部タイトルで 12 月 7 日から緊急メンテナンスをしていると公表した。ゲームの利用に関するデータの一部漏えいも確認しており、INTERNET Watch によれば早期復旧のため 5 タイトルを AWS に移行するという。",
+      "points": [],
+      "code": null,
+      "signal": "B! 206",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-fortinet-fortimanager",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-290",
+      "title": "Fortinet confirms FortiManager auth bypass exploited in the wild (CVSS 9.6)",
+      "source": "fortiguard.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T10:10:32+09:00",
+      "category": "sec",
+      "keywords": [
+        "vulnerability-management",
+        "authentication"
+      ],
+      "score": 74,
+      "why": "HN 227 pt",
+      "read_min": 4,
+      "tldr": "Fortinet が FortiManager の認証回避の脆弱性（CVSS 9.6）を公表し、悪用を確認したとしている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 227",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-cisco-esa-rce",
+      "url": "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW",
+      "title": "Cisco Secure Email Gateway: unauthenticated root RCE under active exploitation",
+      "source": "cisco.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T09:10:33+09:00",
+      "category": "sec",
+      "keywords": [
+        "rce",
+        "vulnerability-management"
+      ],
+      "score": 73,
+      "why": "HN 214 pt",
+      "read_min": 4,
+      "tldr": "Cisco Secure Email Gateway に、認証なしで root 権限のコードを実行できる脆弱性がある。悪用が確認されている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 214",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-claude-explore",
+      "url": "https://claude.com/resources/articles/explore-artifacts",
+      "title": "Anthropic announces Explore, a Claude artifacts app store",
+      "source": "claude.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T06:50:25+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude"
+      ],
+      "score": 69,
+      "why": "HN 156 pt・GIGAZINE（B! 24）も",
+      "read_min": 3,
+      "tldr": "Anthropic が、他の人が作った Claude のアーティファクトを探したり、チームで共有したりできる「探索（Explore）」をベータ版で公開した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 156",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-register-libreoffice",
+      "url": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394",
+      "title": "LibreOffice downloads and donations surge as Europe grows wary of US tech",
+      "source": "theregister.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-10T04:55:07+09:00",
+      "category": "be",
+      "keywords": [
+        "oss",
+        "sovereign-ai"
+      ],
+      "score": 88,
+      "why": "HN 634 pt",
+      "read_min": 4,
+      "tldr": "欧州で米国のテック企業への警戒が強まるなか、LibreOffice のダウンロード数と寄付が急増していると The Register が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 634",
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-pg-cloudnativepg-131",
+      "url": "https://www.postgresql.org/about/news/cloudnativepg-1310-and-1303-released-3480/",
+      "title": "CloudNativePG 1.31.0 and 1.30.3 Released!",
+      "source": "postgresql.org",
+      "source_group": "news",
+      "published_at": "2026-12-10T09:00:00+09:00",
+      "category": "be",
+      "keywords": [
+        "postgres",
+        "kubernetes",
+        "opentelemetry"
+      ],
+      "score": 45,
+      "why": "主要 OSS（Kubernetes 上の PostgreSQL オペレーター）の公式リリース",
+      "read_min": 3,
+      "tldr": "CloudNativePG 1.31.0 と保守版の 1.30.3 が公開された。告知によれば、1.31.0 ではフェイルオーバーとスイッチオーバーがより安全になり、OpenTelemetry 形式のログ出力にネイティブ対応した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-nikkei-boj-hike",
+      "url": "https://www.nikkei.com/article/DGXZQOUB076VX0X01C26A2000000/",
+      "title": "日銀12月利上げ1.5%へ、27年も引き上げ継続 物価上振れ防ぐ",
+      "source": "nikkei.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-10T16:49:53+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates",
+        "boj-policy"
+      ],
+      "score": 95,
+      "why": "matched: 金利",
+      "read_min": 4,
+      "tldr": "日経によると、日銀は 12 月 17〜18 日の会合で政策金利を 1.25% から 1.5% に引き上げる方針。6 月・9 月に続く 3 か月ごとの利上げで、2027 年も引き上げを続ける構えだという。",
+      "points": [
+        "日銀が重視する基調的な物価上昇率が 2% 目標に届いたとして、物価の上振れを防ぐ",
+        "円安がインフレに波及することを警戒している",
+        "執行部が提案し、政策委員の賛成多数で決まる見通し。2027 年の利上げ回数などは有料部分のため確認できていない"
+      ],
+      "code": null,
+      "signal": "B! 9",
+      "pick": true
+    },
+    {
+      "id": "2026-12-11-kabutan-nikkei-1210",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612101061",
+      "title": "日経平均 大引け｜反発、米半導体株高受け買い優勢 (12月10日)",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": "2026-12-10T15:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "fed"
+      ],
+      "score": 80,
+      "why": "matched: 金利（FOMC 通過後の日本株）",
+      "read_min": 2,
+      "tldr": "12 月 10 日の日経平均は反発した。フィスコの記事によれば終値は 59,814.04 円（前日比 459.05 円高）で、FOMC の利上げ通過後に米半導体株が上がったことが支えになった。前場に一時 1,100 円近く上げたあと、マイナス圏に沈む場面もあった。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-coinpost-us-stock-ban",
+      "url": "https://coinpost.jp/?p=751491",
+      "title": "米下院、議員・大統領の株購入禁止案を可決 仮想通貨含む案は否決",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-10T12:00:20+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "crypto-regulation"
+      ],
+      "score": 78,
+      "why": "matched: 米国株",
+      "read_min": 4,
+      "tldr": "米下院が、連邦議員・大統領・最高裁判事などによる上場株式の新規購入を禁じる法案を賛成 296、反対 126 で可決した。仮想通貨も明記した対抗案は過半数の賛成を得たが、3 分の 2 に届かず否決された。",
+      "points": [
+        "対象は議員・大統領・副大統領・最高裁判事と配偶者・扶養する子。保有中の株は持ち続けられ、売却時は 7〜14 日前に公表する",
+        "違反時は 2,000 ドルか取引額の 10% の大きい方に、保有中の純利益を加えて支払う",
+        "成立から 180 日後に施行。上院での可決が必要で、年内に審議されるかは未定"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-11-fsa-suruga-adr",
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/20261210.html",
+      "title": "「スルガ銀行アパマン問題の全面解決に向けて」について公表しました。",
+      "source": "fsa.go.jp",
+      "source_group": "official",
+      "published_at": "2026-12-11T01:30:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "fsa",
+        "real-estate-investment",
+        "regional-banks"
+      ],
+      "score": 80,
+      "why": "金融庁の公式発表",
+      "read_min": 4,
+      "tldr": "金融庁は、スルガ銀行のアパート・マンション融資問題について、金融 ADR 制度を使った裁判外での解決の枠組みを公表した。スルガ銀行などが新しい一般社団法人をつくり、紛争解決機関として指定を受ける。",
+      "points": [
+        "この ADR 機関は、スルガ銀行に不正融資の責任があることを前提に運営される",
+        "対象は、民事調停（2022 年 2 月申立て、2026 年 3 月終結）の物件のうち示談が成立していないもの。示談後も債務が残る人の返済計画も扱う",
+        "2027 年 4 月 1 日の業務開始をめどとし、弁護団と銀行の実務者協議も並行して続ける"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-11-coinpost-binance-quantum",
+      "url": "https://coinpost.jp/?p=751540",
+      "title": "バイナンスリサーチ、量子脅威は切迫せず ビットコイン公開鍵露出は35.4％",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-10T15:00:17+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 85,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "バイナンスリサーチは、量子コンピューターが RSA-2048 や secp256k1 を破った証拠はないとするレポートを出した。一方で、公開鍵が露出した BTC は供給の 35.4% に増えているとしている。",
+      "points": [
+        "解読に必要な物理量子ビットは 50 万未満とされ、現在の最大機（約 1,180）とは約 420 倍の開きがある",
+        "公開鍵が露出した BTC は 11 月 10 日時点で約 712 万 BTC（5 月は 30.2%）。増加の多くは取引所でのアドレス再利用による",
+        "耐量子化の計画を公表したチェーンは時価総額の約 91%。ビットコインでは有志が 2027 年 1 月末までに BIP 草案を出すことを目指している"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-11-coinpost-fed-hawkish-peak",
+      "url": "https://coinpost.jp/?p=751561",
+      "title": "米FRBのタカ派姿勢は今回のFOMCがピークか、アナリスト見解",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-10T22:00:45+09:00",
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "interest-rates",
+        "bitcoin"
+      ],
+      "score": 76,
+      "why": "matched: 金利, ビットコイン",
+      "read_min": 3,
+      "tldr": "FRB の今年 2 回目の利上げを受け、実際の利上げ回数はドットプロットより少なくなるというアナリストの見方を紹介している。ビットコインは実質金利の動きに左右されるとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-voix-rakuten-allcountry-fee",
+      "url": "https://voix.jp/money/stock-trading/34548/",
+      "title": "楽天証券が信託報酬ゼロの「楽天・ゼロ」シリーズをこどもNISA向けに提供開始",
+      "source": "voix.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "funds",
+      "keywords": [
+        "index-fund",
+        "new-nisa"
+      ],
+      "score": 78,
+      "why": "matched: nisa, インデックス",
+      "read_min": 3,
+      "tldr": "楽天証券が、2027 年 1 月に始まるこどもNISA向けに、信託報酬ゼロの「楽天・ゼロ」4 本を採用する。同記事によると、楽天・プラス・オールカントリーの運用管理費用は 12 月 23 日から年 0.0561% から 0.055% に下がる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-toyokeizai-nisa-downturn",
+      "url": "https://toyokeizai.net/articles/-/966489?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "NISAで株を始めた投資初心者が下落相場で｢警戒すべきこと｣",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-10T10:00:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "new-nisa"
+      ],
+      "score": 60,
+      "why": "matched: nisa",
+      "read_min": 5,
+      "tldr": "株価の大きな調整局面で、長期投資を続けるために自分のリスク許容度を把握する大切さを解説する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-coinpost-btc-inflow",
+      "url": "https://coinpost.jp/?p=751604",
+      "title": "ビットコイン取引所純流入が約2年ぶり規模、売り圧力に警戒感＝アナリスト",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-10T22:30:45+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "クリプトクアントのアナリストによると、先週のビットコイン取引所への純流入は 3 万 7,500 BTC と約 2 年ぶりの規模だった。AI や量子コンピューターへの懸念と価格調整が重なったとみている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-coinpost-fatf",
+      "url": "https://coinpost.jp/?p=751565",
+      "title": "FATF、バイナンス事件受け仮想通貨規制の重点調査へ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-10T14:00:15+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-regulation",
+        "aml"
+      ],
+      "score": 60,
+      "why": "matched: ビットコイン（仮想通貨規制）",
+      "read_min": 3,
+      "tldr": "FATF は、バイナンスの 63 億ドル規模のハッキングを受け、仮想通貨規制の導入が遅れている国を重点的に調べる。各国審査で詐欺対策が十分かどうかも検討する。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-coinpost-vitalik-100y",
+      "url": "https://coinpost.jp/?p=751544",
+      "title": "「100年不変へ」、ヴィタリックがイーサリアムのブロック構造を2027年から改修へ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-10T12:30:01+09:00",
+      "category": "crypto",
+      "keywords": [
+        "ethereum",
+        "post-quantum"
+      ],
+      "score": 55,
+      "why": "暗号資産の耐量子化",
+      "read_min": 3,
+      "tldr": "Vitalik 氏が、2027〜2028 年の改修でブロック構造と状態ツリーの暗号強度を高め、100 年変えない設計にしたいと述べた。ハッシュ関数は SHA3-384 に移る可能性が高いという。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-diamond-condo-kickback",
+      "url": "https://diamond.jp/articles/-/405562",
+      "title": "マンション管理会社の「バックマージン問題」を考える",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-11T04:20:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "condo-management"
+      ],
+      "score": 55,
+      "why": "matched: 不動産（マンション管理）",
+      "read_min": 5,
+      "tldr": "大規模修繕工事の談合事件が注目されるなか、管理会社が管理組合の許可なく施工会社から紹介料を受け取る問題を取り上げ、管理組合がどう向き合うべきかを論じている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-11-diamond-bain-realestate",
+      "url": "https://diamond.jp/articles/-/405556",
+      "title": "「金利上昇は逆風ではない」ベインキャピタル不動産投資部門トップが語る“次の狙い”",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-11T04:30:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-investment",
+        "interest-rates"
+      ],
+      "score": 58,
+      "why": "matched: 金利",
+      "read_min": 5,
+      "tldr": "金利上昇やインフレのもとでも海外マネーが日本の不動産に向かっているとして、ベインキャピタル・ジャパンの不動産投資責任者に投資手法を聞いたインタビュー。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@GergelyOrosz",
+      "url": "https://x.com/GergelyOrosz/status/2131014670475792540",
+      "text": "OpenFreeMap の開発者が GitHub Sponsors の寄付の 6% 以下しか受け取れていないとして、一時的なミスであってほしいと GitHub に問いかけた。",
+      "metrics": null,
+      "heat": null,
+      "category": "be",
+      "keywords": [
+        "github",
+        "oss"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@IntCyberDigest",
+      "url": "https://x.com/IntCyberDigest/status/2131044012933165401",
+      "text": "Cloudflare は海賊版サイトのブロックに応じず、ベルギーから 1.1.1.1 を撤退させると紹介。1 月 2 日から利用者のサイトやアプリが読み込めなくなるとしている。",
+      "metrics": null,
+      "heat": null,
+      "category": "cloud",
+      "keywords": [
+        "cloudflare",
+        "dns"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@IntCyberDigest",
+      "url": "https://x.com/IntCyberDigest/status/2130627778429010240",
+      "text": "音楽出版社の訴訟で、Amodei 氏と共同創業者が書面回答の中で LibGen のトレント入手を Amodei 氏が承認したと認めた、と伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "licensing"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@nikkei",
+      "url": "https://x.com/nikkei/status/2130901177164255548",
+      "text": "日経特報として「日銀12月利上げ1.5％へ、27年も引き上げ継続」の記事を告知した。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@_prashantnair",
+      "url": "https://x.com/_prashantnair/status/2130834046108492198",
+      "text": "FOMC は全会一致で 25bp 利上げし 4.0〜4.25% に。本当のニュースは 2027 年のドットで、中央値は追加 50bp の利上げを見込んでいると整理した。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "interest-rates"
+      ],
+      "posted_at": null
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-11",
+      "title": "uv 0.13.14",
+      "repo": "astral-sh/uv",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.13.14",
+      "kind": "release",
+      "note": "uv のパッチリリース（git タグの差分で検出。変更内容は未確認）",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-10",
+      "title": "スルガ銀行アパマン問題の全面解決に向けて",
+      "repo": null,
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/20261210.html",
+      "kind": "policy",
+      "note": "金融庁が金融 ADR を使った解決の枠組みを公表。ADR 機関の業務開始は 2027 年 4 月 1 日をめど",
+      "category": "realestate"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "日銀 金融政策決定会合（12 月 17〜18 日）",
+      "repo": null,
+      "url": "https://www.nikkei.com/article/DGXZQOUB076VX0X01C26A2000000/",
+      "kind": "event",
+      "note": "日経の報道で確認した日程。政策金利を 1.25% から 1.5% に上げる方針と報じられている",
+      "category": "macro"
+    }
+  ]
+}
