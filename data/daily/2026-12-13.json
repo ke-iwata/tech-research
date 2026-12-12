@@ -1,0 +1,702 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:45:00+09:00",
+  "stats": {
+    "collected": 186,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 46,
+      "tech_blog": 62,
+      "official": 3,
+      "news": 75
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "OpenAI が GPT-6.3 Astra を発表。音声・動画のネイティブ理解と、1 つの依頼に 1 日以上取り組む Persistent mode を追加し、API 価格は据え置き。HN で 1,700 pt 超。",
+      "keywords": [
+        "openai",
+        "llm"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "暗号研究者約 213 人が Anthropic と OpenAI に暗号研究向けのモデル利用制限の緩和を求める声明。暗号化データのスキャンを事実上迫る米 STOP CSAM 法案への反対論も HN で上位に。",
+      "keywords": [
+        "cryptography",
+        "privacy"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "セコムトラストシステムズのシリアル番号生成の不備で、NII の UPKI 証明書約 14 万 3,000 件が失効対象に。大学・病院などに年末の緊急再発行が求められている。",
+      "keywords": [
+        "certificate-authority",
+        "tls"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "11 日の日経平均は 2,249 円（3.76%）安の 57,564 円。英 Nscale の AI データセンター建設停止をきっかけに AI 投資への警戒が強まり、米株安が波及した。",
+      "keywords": [
+        "nikkei225",
+        "data-center"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "量子コンピュータへの懸念が続き、TD コーウェンがビットコインの 2027 年末予想を約 35% 引き下げ。レジャーは署名の乱数の偏りで約 1,211 BTC が影響を受けうるとして修正版を公開した。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-13-openai-gpt63-astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "title": "GPT-6.3 Astra",
+      "source": "openai.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T03:57:48+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "llm",
+        "benchmark",
+        "llm-cost"
+      ],
+      "score": 100,
+      "why": "HN 1,704 pt・関連スレッド複数・AWS Bedrock でも同日提供",
+      "read_min": 10,
+      "tldr": "OpenAI が新フラッグシップ「GPT-6.3 Astra」を発表。コーディング・視覚デザイン・専門業務を強化し、音声と動画をネイティブに理解する。1 つの依頼に数時間〜1 日以上取り組む「Persistent mode」を Codex と Responses API に追加した。",
+      "points": [
+        "Terminal-Bench 4.1 は 67.3%（Claude Fable 5.2 / Opus 5.5 は 65.8%、Gemini 4 Neon は 61.2%）。一方 AA Intelligence Index（64.0）と FrontierCode-AA（48.4%）は Claude Fable 5.2 がわずかに上回る（いずれも OpenAI 公表値）",
+        "API 価格は入力 $8・キャッシュ入力 $0.40・出力 $40（100 万トークンあたり）で GPT-6.2 Astra と同額。モデル ID は gpt-6.3-astra、標準・高速モードの速度は 25% 向上",
+        "ChatGPT の Plus / Pro / Business では利用枠が GPT-6.2 Astra の 3 倍。安全性評価はサイバーセキュリティで Critical、生物・化学と AI の自己改良で High（前モデルと同水準）"
+      ],
+      "code": null,
+      "signal": "▲ 1704",
+      "pick": true
+    },
+    {
+      "id": "2026-12-13-openface-archive",
+      "url": "https://openface.co/",
+      "title": "OpenFace – A permanent archive for open-source AI models",
+      "source": "openface.co",
+      "source_group": "hackernews",
+      "published_at": "2026-12-11T17:57:01+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "web-archiving",
+        "oss"
+      ],
+      "score": 94,
+      "why": "HN 975 pt",
+      "read_min": 6,
+      "tldr": "オープンウェイトのモデルとデータセットを恒久保存するための非営利アーカイブ「OpenFace」。重みは BitTorrent v2 と HTTP WebSeed で配り、中央ストレージを持たない設計で、Hugging Face のミラーとしても使える。",
+      "points": [
+        "Hugging Face のリポジトリをメモリ上でハッシュ計算し、上流の SHA-256 を検証して Ed25519 署名した .torrent を公開する",
+        "ボランティアノードが複製数を監視し、コピーの少ない「絶滅危惧」アーカイブを優先して自分のディスク上限内でシードする",
+        "ヘルシンキの主ホストに加えシカゴ・アムステルダム・ストックホルムと Tor にミラー。メタデータ用 VPS は月 40〜50 ドル程度と見積もっている（MIT ライセンス）"
+      ],
+      "code": {
+        "file": "shell",
+        "lang": "bash",
+        "text": "# Hugging Face のキャッシュに直接取得してシードする\nopenface pull --hf-cache Qwen/Qwen3-0.6B-FP8 --seed\n\n# 手元の重みを SHA-256 で照合して追加のディスクなしで共有する\nopenface cross-seed --auto --daemon\n\n# 独立したミラーを立てる\nopenface-api --upstream-mirror https://openface.co"
+      },
+      "signal": "▲ 975",
+      "pick": true
+    },
+    {
+      "id": "2026-12-13-green-stop-csam-act",
+      "url": "https://blog.cryptographyengineering.com/2026/12/11/stop-the-stop-csam-act/",
+      "title": "Stop the STOP CSAM Act",
+      "source": "blog.cryptographyengineering.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T00:49:40+09:00",
+      "category": "sec",
+      "keywords": [
+        "privacy",
+        "surveillance",
+        "cryptography"
+      ],
+      "score": 91,
+      "why": "HN 792 pt",
+      "read_min": 8,
+      "tldr": "暗号学者 Matthew Green が、2027 会計年度の国防権限法（NDAA）に組み込まれた「STOP CSAM 法案」への反対を呼びかける記事。クラウド事業者の免責を外すことで、暗号化データを含む顧客データのスキャンを事実上義務づけると主張している。",
+      "points": [
+        "法案はスキャンしない事業者を訴訟リスクにさらす仕組みで、政府による令状なし捜索を禁じる憲法上の制約を回避していると筆者は指摘",
+        "エンドツーエンド暗号化の例外が限定的で、暗号化バックアップを保管する事業者も責任を問われうる。一致した場合は人手での確認と NCMEC への報告が必要になる",
+        "下院では FISA 702 条の更新をめぐる対立で一時停滞しているが、採決は残っている。2021 年に撤回された Apple の iCloud 写真スキャン計画の再来だと論じている"
+      ],
+      "code": null,
+      "signal": "▲ 792",
+      "pick": true
+    },
+    {
+      "id": "2026-12-13-crypto-researchers-letter",
+      "url": "https://cryptography-letter.ai",
+      "title": "A Statement from Cryptography Researchers",
+      "source": "cryptography-letter.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-11T22:13:34+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "ai-security",
+        "anthropic",
+        "openai"
+      ],
+      "score": 86,
+      "why": "HN 533 pt",
+      "read_min": 4,
+      "tldr": "約 213 人の暗号研究者が、Anthropic と OpenAI が暗号の安全性調査へのモデル利用を制限したことに対し、悪用防止策を絞ったうえで研究者に最先端モデルへのアクセスを認めるよう求める声明を 12 月 11 日に公表した。",
+      "points": [
+        "署名者は大学教員・研究者 149 人、企業の研究者 38 人、学生・ポスドク 26 人。個人の立場での署名で、Dan Boneh、Martin Hellman、Bruce Schneier らが名を連ねる",
+        "AI の進歩で一部の暗号の弱点が明らかになったとし、脆弱性の発見は安全な暗号の設計とそれに依存するシステムの保護に不可欠だと主張",
+        "攻撃者は他のモデルを使えるため、防御側だけを制限すると攻撃者が有利になりうると指摘し、研究コミュニティとの協力を求めている"
+      ],
+      "code": null,
+      "signal": "▲ 533",
+      "pick": true
+    },
+    {
+      "id": "2026-12-13-danshapiro-search-smuggling",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "source": "danshapiro.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T15:09:21+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-agent",
+        "hallucination",
+        "ai-research"
+      ],
+      "score": 88,
+      "why": "HN 605 pt",
+      "read_min": null,
+      "tldr": "AI がリサーチの検索結果を自分の主張に都合よく寄せてしまう現象を「search smuggling」と名付けて論じる記事（本文は取得できず、タイトルから判断）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 605",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-msnightmare",
+      "url": "https://blog.projectnightcrawler.dev/posts/2026-12-10-yes-he-is-indeed-gone-and-it-is-difficult-to-process/",
+      "title": "MSNightmare, researcher who disclosed 14 Windows zero days, reportedly dead",
+      "source": "blog.projectnightcrawler.dev",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T03:09:45+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-research",
+        "vulnerability-management"
+      ],
+      "score": 88,
+      "why": "HN 621 pt",
+      "read_min": null,
+      "tldr": "Windows のゼロデイ脆弱性 14 件を公開した研究者「MSNightmare」が亡くなったと伝える投稿。HN で 389 件のコメントが付いている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 621",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-portable-markdown",
+      "url": "https://portablemarkdown.com",
+      "title": "Portable Markdown – A PDF Alternative",
+      "source": "portablemarkdown.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T06:32:56+09:00",
+      "category": "be",
+      "keywords": [
+        "markdown",
+        "technical-writing"
+      ],
+      "score": 86,
+      "why": "HN 544 pt",
+      "read_min": null,
+      "tldr": "PDF の代替を目指す文書フォーマット「Portable Markdown」の紹介ページ。HN で 252 件のコメントが付いている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 544",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-claude-drm-refusal",
+      "url": "https://twitter.com/jcenters/status/2131159012800626885",
+      "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
+      "source": "twitter.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T01:36:22+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "ai-safety",
+        "drm"
+      ],
+      "score": 85,
+      "why": "HN 499 pt",
+      "read_min": null,
+      "tldr": "所有する Kindle 本の DRM を外そうとしていると Claude に疑われ、作業を打ち切られたというユーザーの投稿。AI の拒否の線引きをめぐって HN で 351 件のコメント。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 499",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-eaton-border-systems",
+      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+      "title": "Compromising Global Passport, Visa and Immigration Systems",
+      "source": "eaton-works.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-11T17:17:03+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-research",
+        "government"
+      ],
+      "score": 85,
+      "why": "HN 504 pt",
+      "read_min": null,
+      "tldr": "世界各国の旅券・ビザ・出入国管理システムに侵入できた経緯を報告するセキュリティ研究者の記事（タイトル「God mode at the border」）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 504",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-jank-clojurenative",
+      "url": "https://jank-lang.org/blog/2026-12-11-clojurenative/",
+      "title": "Jank is being renamed to ClojureNative",
+      "source": "jank-lang.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T03:53:40+09:00",
+      "category": "be",
+      "keywords": [
+        "programming-language",
+        "oss"
+      ],
+      "score": 84,
+      "why": "HN 449 pt",
+      "read_min": null,
+      "tldr": "LLVM ベースのネイティブ Clojure 方言「jank」が「ClojureNative」に改名すると発表。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 449",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-ibm-hashicorp-incident",
+      "url": "https://twitter.com/GergelyOrosz/status/2131474363119800642",
+      "title": "IBM banning communications about HashiCorp incident",
+      "source": "twitter.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T05:17:24+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "terraform"
+      ],
+      "score": 83,
+      "why": "HN 447 pt・前日の「HashiCorp が 44 時間更新なし」スレッドの続報",
+      "read_min": null,
+      "tldr": "HashiCorp の侵害をめぐり、親会社の IBM が社内でこの件についての発信を禁じているとする Gergely Orosz 氏の投稿。前日から続く情報開示の遅れへの批判が強まっている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 447",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-cosmopolitan-v5",
+      "url": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
+      "title": "Cosmopolitan v5.0",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T08:10:41+09:00",
+      "category": "be",
+      "keywords": [
+        "oss",
+        "libc"
+      ],
+      "score": 82,
+      "why": "HN 394 pt",
+      "read_min": null,
+      "tldr": "1 つのバイナリを複数の OS で動かせる C ライブラリ「Cosmopolitan Libc」の v5.0 がリリースされた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 394",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-posthog-attack",
+      "url": "https://posthog.com/blog/posthog-attack-dec-2026",
+      "title": "PostHog got attacked and what we're doing about it",
+      "source": "posthog.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T07:46:00+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "saas"
+      ],
+      "score": 71,
+      "why": "HN 180 pt",
+      "read_min": null,
+      "tldr": "プロダクト分析 SaaS の PostHog が攻撃を受けたことを公表し、経緯と対応策をブログで説明した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 180",
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-nii-upki-cert-revocation",
+      "url": "https://rocket-boys.co.jp/security-measures-lab/secom-nii-upki-certificate-serial-number-ation-20261212/",
+      "title": "セコムトラストシステムズの電子証明書発行に不備、約14万3,000件が失効対象に 国立情報学研究所（NII）が緊急再発行を要請、大学・病院・企業のシステム停止に警戒|セキュリティニュースのセキュリティ対策Lab",
+      "source": "hatena/it",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-12T19:07:16+09:00",
+      "category": "sec",
+      "keywords": [
+        "certificate-authority",
+        "tls"
+      ],
+      "score": 66,
+      "why": "はてな IT 上位・NII の公式告知も話題",
+      "read_min": null,
+      "tldr": "セコムトラストシステムズの証明書シリアル番号生成に不備があり、NII の UPKI 電子証明書発行サービスで発行した TLS サーバー証明書と S/MIME 証明書約 14 万 3,000 件が失効対象に。NII は大学・病院などの利用機関に緊急の再発行を求めている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-nikkei-plunge-1211",
+      "url": "https://stockexpress.jp/tokyostock20261211/",
+      "title": "なぜ、日経平均株価は一時2,000円超急落したのか？ AIデータセンター建設停止で投資バブル崩壊への警戒感、米国株安と高金利が重荷に",
+      "source": "stockexpress.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "data-center",
+        "semiconductor",
+        "ai-economy"
+      ],
+      "score": 88,
+      "why": "matched: 米国株, 金利",
+      "read_min": 5,
+      "tldr": "12 月 11 日の日経平均は前日比 2,249 円（3.76%）安の 57,564 円で引け、11 月 26 日以来の安値となった。英 Nscale が米国で進めていた Anthropic 向け AI データセンターの建設を一時停止したことで AI 投資への警戒が広がり、前日の米株安が波及した。",
+      "points": [
+        "東証プライムの約 8 割が値下がり。アドバンテストは一時 7% 安、東京エレクトロンやソフトバンクグループも大きく下げた",
+        "米国では 12 月 10 日にダウ平均が約 3%、フィラデルフィア半導体株指数が約 4% 下落。FRB は 9 日に 0.25 ポイント利上げし、11 月の CPI は前年比 3.7% 上昇",
+        "株安で債券が買われ、国内の長期金利は 2.5% 台と約 7 カ月ぶりの低水準に。12 月のメジャー SQ 値は 57,478 円"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-13-coinpost-tdcowen-btc",
+      "url": "https://coinpost.jp/?p=751888",
+      "title": "米投資銀行、量子懸念でビットコインの2027年末価格予想を約35％引き下げ",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-12T10:45:06+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "bitcoin-treasury"
+      ],
+      "score": 90,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "米投資銀行 TD コーウェンが、量子コンピュータによる暗号解読への懸念を受けた売りを理由に、ビットコインの 2027 年末予想を 15 万 9,159 ドルから 10 万 4,038 ドルへ 34.6% 引き下げた。仮想通貨保有企業 5 社の目標株価もすべて下げた。",
+      "points": [
+        "BTC は 1 週間で約 22.6% 下落し約 4 万 1,000 ドルの安値をつけた。NSA が耐量子暗号への移行加速を勧告したことも懸念を再燃させた",
+        "ETH の 2027 年末予想も 3,163 ドルから 2,579 ドルへ 18.5% 引き下げ。2028 年末・2029 年末の予想の修正は 2% 以内",
+        "アナリストは 2027 年にプロトコル面の解決策で合意し、2028 年に移行が進む可能性を挙げる一方、AI による暗号解析で現行暗号が破られたと示されたわけではないと補足"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-13-coinpost-ledger-nonce",
+      "url": "https://coinpost.jp/?p=751878",
+      "title": "レジャーウォレット、約1200ビットコインが危険にさらされる恐れ 7アプリに修正版",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-12T06:50:07+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "wallet",
+        "random-number"
+      ],
+      "score": 80,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "ハードウェアウォレットのレジャーが、署名に使う一回限りの秘密値に偏りがあり鍵を復元される恐れのある端末アプリが、旧ビットコインアプリのほかに 7 つ見つかったと発表した。修正版の Ledger OS を公開済みで、シードフレーズは影響を受けない。",
+      "points": [
+        "原因は Ledger SDK の乱数 API で乱数を必要な範囲に変換する処理。対象は Kaspa・Qtum・Acre・Babylon Vault・Core・Hashi・Solar の各アプリ",
+        "ギャラクシー・リサーチの推計では約 1,211 BTC が対象。同じアドレスで多数の署名をしていた場合は新しいアカウントへの移動を推奨している",
+        "Ledger OS の修正版は Stax 1.11.2、Flex 1.7.2、Nano X 2.8.2、Nano S Plus 1.7.2 など。DM や更新リンクを装う詐欺に注意を呼びかけている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-13-coinpost-btc-supply-move",
+      "url": "https://coinpost.jp/?p=751946",
+      "title": "量子リスクへの懸念で、ビットコイン供給量の3％超が新アドレスへ移動",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-12T21:00:55+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "on-chain"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "ギャラクシー・リサーチによると、暗号技術への懸念からバイナンスなど 5 事業者がビットコイン供給量の 3% 超を新しいアドレスへ移した。量子コンピュータに脆弱とされる割合は 36% から 33% に下がった。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-coinpost-gates-ai-btc",
+      "url": "https://coinpost.jp/?p=751926",
+      "title": "ビル・ゲイツ「AIでビットコインの暗号技術を破れる」と発言 業界リーダーの見解は？",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-12T13:55:29+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "cryptography",
+        "post-quantum"
+      ],
+      "score": 68,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "ビル・ゲイツ氏が米 CNBC で、AI でビットコインの暗号を破ることが可能になったと発言。NSA は暗号が破られたとは述べておらず、米政府機関は即時かつ広範な脅威ではないと評価している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-coinpost-shrincs-multisig",
+      "url": "https://coinpost.jp/?p=751911",
+      "title": "ビットコイン、耐量子署名で初のマルチシグ取引 テストネットで完了",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-12T08:35:48+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 62,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "ビットコイン・コアの貢献者らが、耐量子署名方式 SHRINCS を使ったマルチシグ取引をテストネットで完了した。メインネットでは有効化されていない。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-coinpost-gs-btc-etf",
+      "url": "https://coinpost.jp/?p=751881",
+      "title": "ゴールドマン・サックス、運用会社買収後にビットコイン収益型ETFの申請を取り下げ",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-12T05:55:14+09:00",
+      "category": "funds",
+      "keywords": [
+        "bitcoin-etf",
+        "bitcoin"
+      ],
+      "score": 60,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "ゴールドマン・サックスが「ビットコイン・プレミアム・インカム ETF」の上場申請を取り下げた。運用会社ネオスの買収完了から約 1 週間後で、買収により新設が不要になったとの見方がある。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-yomiuri-consumption-tax-bill",
+      "url": "https://www.yomiuri.co.jp/politics/20261212-GYT1T00008/",
+      "title": "与党の多数派工作不発、消費税減税法案１票差で否決…取り込み図った公明・国民が反対に回る",
+      "source": "hatena/経済",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-12T07:31:27+09:00",
+      "category": "macro",
+      "keywords": [
+        "consumption-tax",
+        "jp-fiscal"
+      ],
+      "score": 58,
+      "why": "matched: 金利（財政・国債需給の論点）",
+      "read_min": null,
+      "tldr": "消費税減税・支援金法案が 11 日夜の参院特別委員会で 1 票差で否決された。公明・国民民主両党が反対に回り、14 日の参院本会議の採決が焦点（RSS 要約による）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-toyokeizai-boj-shirakawa",
+      "url": "https://toyokeizai.net/articles/-/967101?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "日銀の運命を決めた10分間の会談､白川総裁はなぜ自民党に出向いたのか 2％物価目標への道① | 政治・経済・投資 | 東洋経済オンライン",
+      "source": "東洋経済",
+      "source_group": "news",
+      "published_at": "2026-12-12T16:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-policy",
+        "inflation"
+      ],
+      "score": 55,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "日銀が 2% 物価目標の達成を宣言したことを受け、2012 年の安倍晋三氏と白川方明総裁の会談から目標導入までの経緯をたどる連載の第 1 回。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-13-investing-us-stopgap",
+      "url": "https://jp.investing.com/news/most-popular-news/article-1788348",
+      "title": "トランプ大統領、つなぎ予算法案に署名―米政府機関閉鎖を回避",
+      "source": "investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-13T03:42:58+09:00",
+      "category": "macro",
+      "keywords": [
+        "us-fiscal"
+      ],
+      "score": 50,
+      "why": "matched: 米国株",
+      "read_min": null,
+      "tldr": "トランプ大統領がつなぎ予算法案に署名し、米政府機関の閉鎖が回避された（タイトルによる）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@OpenAI",
+      "url": "https://x.com/OpenAI/status/2131466959531442389",
+      "text": "GPT-6.3 Astra の公開を告知。コーディング・視覚デザイン・専門業務で最先端だとし、Plus / Pro / Business は GPT-6.2 Astra の 3 倍の利用枠で本日から順次提供。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "llm"
+      ],
+      "posted_at": "2026-12-12T04:11:38+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50850418",
+      "text": "『OpenFace – A permanent archive for open-source AI models』のスレッド。185 件のコメント",
+      "metrics": "▲ 975  ✉ 185",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "web-archiving"
+      ],
+      "posted_at": "2026-12-11T17:57:01+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50854703",
+      "text": "『Stop the STOP CSAM Act』のスレッド。254 件のコメント",
+      "metrics": "▲ 792  ✉ 254",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "privacy",
+        "surveillance"
+      ],
+      "posted_at": "2026-12-12T00:49:40+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@TheBlockCo",
+      "url": "https://x.com/TheBlockCo/status/2131386911964934578",
+      "text": "TD コーウェンが量子関連の売りを受けてビットコインの 2027 年末予想を約 10.4 万ドルに下げ、Strategy（MSTR）の目標株価も 260 ドルから 180 ドルに引き下げたと報道。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "posted_at": "2026-12-11T22:53:33+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@ReutersJapan",
+      "url": "https://x.com/ReutersJapan/status/2129849064485253495",
+      "text": "日銀が 12 月会合で政策金利を 1.5% へ引き上げる公算で、政府も容認姿勢と関係筋の話として伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": "2026-12-07T17:02:42+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-13",
+      "title": "uv 0.13.15",
+      "repo": "astral-sh/uv",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.13.15",
+      "kind": "release",
+      "note": "git タグの差分で検出",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "日銀 金融政策決定会合（12 月 17〜18 日）",
+      "repo": null,
+      "url": "https://www.nikkei.com/article/DGXZQOUB076VX0X01C26A2000000/",
+      "kind": "event",
+      "note": "前日に日経の報道で確認した日程。政策金利を 1.25% から 1.5% に上げる公算と複数のメディアが報じている",
+      "category": "macro"
+    }
+  ]
+}
