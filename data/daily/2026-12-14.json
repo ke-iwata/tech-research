@@ -1,0 +1,727 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T05:40:00+09:00",
+  "stats": {
+    "collected": 177,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 38,
+      "tech_blog": 76,
+      "news": 63
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "OpenAI が内部モデルによる数学論文 12 本を公開し abc 予想などの証明を主張。Lean 4 の形式証明は MIT の研究者による独立検証でほぼ全定理が通過した一方、補助命題 2 件の照合不一致と「主張が予想を正しく表しているか」の確認が残る。",
+      "keywords": [
+        "openai",
+        "formal-verification"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "セキュリティの公開が相次いだ。MediaTek の Wi-Fi ドライバ mt_wifi にパスワードなしで WPA2/WPA3 に参加できる認証回避（未調整の公開・純正ファームは未修正）、Home Assistant は orjson の任意コード実行で 2026.12.2 へ緊急更新、国内ではウォンテッドリーが不正アクセスで全サービス停止、JPRS も証明書の失効対応を公表。",
+      "keywords": [
+        "firmware",
+        "iot-security",
+        "security-incident"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "米 CPI 後に米株が全業種で下落し、FRB の来年の利上げ見通し（中央値 2 回）が強気相場を終わらせるとの懸念が拡大。ビットコインも 5 万ドルを割り込み、11 日に一時 4 万 5,600 ドル台まで下げた。",
+      "keywords": [
+        "us-stocks",
+        "fed",
+        "bitcoin"
+      ]
+    },
+    {
+      "category": "realestate",
+      "text": "12 月の住宅ローン金利はフラット 35 が 3.850% に上昇、主要銀行の 10 年固定は引き下げが多数と動きが分かれた。日銀の金融政策決定会合（17〜18 日）が今週控えている。",
+      "keywords": [
+        "mortgage-rates",
+        "boj-rate-hike"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-14-openai-abc-conjecture",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "title": "The abc conjecture [pdf]",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T03:11:14+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "formal-verification",
+        "ai-research"
+      ],
+      "score": 88,
+      "why": "HN 608 pt・567 コメント（関連：Schanuel 予想 HN 121 pt）",
+      "read_min": 10,
+      "tldr": "OpenAI が内部モデルによる数学論文 12 本を GitHub で公開し、abc 予想・拡張リーマン予想・Schanuel 予想などの証明を主張した。abc 予想は Lean 4 の形式証明付きで、MIT の Andrew Sutherland 氏による第三者検証が進んでいる（加藤文元氏の note による経過整理）。",
+      "points": [
+        "Sutherland 氏の公開検証記録では 4 課題・1,189 モジュール・24 万 8,201 行を Lean 4.34.1 でビルドし、leanchecker・lean4lean・nanoda など複数の独立カーネルが受理。古典版 3 定理・有効版 6 定理は Comparator の照合も通過",
+        "依存する公理は Lean 標準の 3 つ（propext・Classical.choice・Quot.sound）のみで sorryAx は無い。ただし四項の例外集合を扱う補助命題で 2 件の照合不一致が残る",
+        "形式的に正しいことと、主張が予想そのものを正しく表しているか・人間が証明を理解できるかは別問題との指摘。Anthropic 側も 12 月 7 日に abc 予想の証明取得を投稿しており、AI による数学の主張が相次いでいる"
+      ],
+      "code": null,
+      "signal": "B! 2 · ▲ 608",
+      "pick": true
+    },
+    {
+      "id": "2026-12-14-note-claude-guide",
+      "url": "https://note.com/renovia/n/nee1cfee53f07",
+      "title": "Claudeの本当の使い方、24,000字で全部書いてみた｜リノビアパートナーズ｜建設業特化型ファンド",
+      "source": "note.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-12T21:56:41+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "ai-adoption",
+        "agent-skills"
+      ],
+      "score": 85,
+      "why": "はてブ 350",
+      "read_min": 40,
+      "tldr": "建設業特化の投資会社が、社内で Claude を使い込んだ経験から機能を 24,000 字で網羅した解説。チャットから始めてプロジェクト・スキル・プラグイン・Claude Code へと段階的に広げる構成で、非エンジニア向けの導入ガイドとして読まれている。",
+      "points": [
+        "チャット → プロジェクト／メモリ → コネクタ → スキル・プラグイン → Chrome・Office アドイン・スケジュール済みタスク → Claude Code と、使う範囲を段階的に広げる順で紹介",
+        "まず小さく使い、繰り返す手順をスキルやプラグインに切り出して自動化へ進めるのが推奨パターン",
+        "数字・制度・取引先向けの文面は人が確認する、社内情報の扱いを先に決める、送信や支払いなど取り消せない操作は人が確認する、と注意点を繰り返している"
+      ],
+      "code": null,
+      "signal": "B! 350",
+      "pick": true
+    },
+    {
+      "id": "2026-12-14-mediatek-mtwifi-bypass",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+      "source": "openwall.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T02:42:47+09:00",
+      "category": "sec",
+      "keywords": [
+        "firmware",
+        "vulnerability-management",
+        "networking"
+      ],
+      "score": 82,
+      "why": "HN 390 pt",
+      "read_min": 12,
+      "tldr": "MediaTek のクローズドソース Wi-Fi AP ドライバ mt_wifi に、パスワードなしで WPA2/WPA3 ネットワークに参加できる認証回避などが多数あると研究者が oss-security で公開した。GL.iNet・ASUS・Xiaomi・TP-Link・Cudy などの純正ファームに載っているとされ、事前のベンダー調整なしの公開。",
+      "points": [
+        "WPS ベンダー要素付きの接続要求で RSN 検証が飛ばされ、ゼロ PMK でハンドシェイクを完了できる（32〜40 回程度の試行）など、複数の認証回避を主張",
+        "LFSR ベースの弱い乱数により、捕捉した WPA3 ログイン 1 回から約 10 秒で PMK を復元できるとし、ほかに未認証フレーム注入（CVE-2025-20674 関連）や事前認証 DoS など計 47 件超を列挙",
+        "修正はソースの 7.6.7.3 にあるとされるが、調べた 7.6.x ファームには未反映。検証は GL-MT6000 1 機種のみで、緩和策として OpenWrt＋mt76 ドライバへの移行を挙げている（いずれも投稿者の主張）"
+      ],
+      "code": null,
+      "signal": "▲ 390",
+      "pick": true
+    },
+    {
+      "id": "2026-12-14-safe-c-cpp",
+      "url": "https://safe-c-project.github.io/",
+      "title": "Memory safe C and C++, checked at compile time",
+      "source": "safe-c-project.github.io",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T14:21:47+09:00",
+      "category": "be",
+      "keywords": [
+        "memory-safety",
+        "programming-language",
+        "formal-verification"
+      ],
+      "score": 79,
+      "why": "HN 314 pt・214 コメント",
+      "read_min": 8,
+      "tldr": "Clang ベースで ISO C / C++ の「検証可能な安全サブセット」を定め、借用チェックとライフタイム解析でメモリ安全性をコンパイル時に確かめる Safe C / Safe C++ プロジェクト（アルファ版）。既存ビルドを変えずに静的チェッカーとしても使える。",
+      "points": [
+        "new/delete・ポインタ演算・ダングリング参照など検証しにくい機能を拒否し、std::span などの安全な置き換えを提示する。静的に証明できない添字アクセスには実行時の境界チェックを入れ、大半の移植でオーバーヘッドは 0〜9% と説明",
+        "safec++ / safecc -fsyntax-only で gcc・clang・MSVC のビルドと並行して検査でき、ファイル単位で段階的に導入、未移行部分は __unsafe ブロックで囲む",
+        "実在 CVE 21 件をすべて阻止、NIST Juliet 8,330 件で見逃しゼロ、46 規則を Lean で証明、23 ライブラリを移植済みとする（いずれもプロジェクト側の主張）"
+      ],
+      "code": {
+        "file": "legacy.cpp",
+        "lang": "cpp",
+        "text": "// 未移行のコードは __unsafe ブロックで囲み、段階的に移行する\n__unsafe {\n  // legacy code, still yours to review\n}"
+      },
+      "signal": "B! 1 · ▲ 314",
+      "pick": true
+    },
+    {
+      "id": "2026-12-14-home-assistant-orjson",
+      "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+      "title": "Critical security update in Home Assistant 2026.12.2",
+      "source": "home-assistant.io",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T02:04:55+09:00",
+      "category": "sec",
+      "keywords": [
+        "iot-security",
+        "supply-chain",
+        "python",
+        "rce"
+      ],
+      "score": 77,
+      "why": "HN 270 pt・Home Assistant 公式のセキュリティ修正",
+      "read_min": 4,
+      "tldr": "Home Assistant が依存する Python の JSON ライブラリ orjson に、Trail of Bits が任意コード実行につながる重大な脆弱性を公開した。2026.12.1 以前は 2026.12.2 への更新が必要で、Music Assistant と ESPHome も更新対象。",
+      "points": [
+        "信頼できないデータのシリアライズで任意コード実行、パース時に読み取り内容の改ざんが起こり得るとされる。Home Assistant での悪用は確認されていない",
+        "orjson を Trail of Bits のフォーク meteorjson に置き換えて修正。OS 版は「設定 > 更新の確認」で Core と Supervisor 2026.12.2 を入れる",
+        "Nabu Casa は予防措置として 2026.12.1 以前のリモートアクセスを停止しており、更新すると復旧する。外出先から更新する場合はアカウントページで一時的に再有効化できる"
+      ],
+      "code": null,
+      "signal": "▲ 270",
+      "pick": true
+    },
+    {
+      "id": "2026-12-14-apple-iforgot-503",
+      "url": "https://iforgot.apple.com/",
+      "title": "Apple's password reset is offline with error 503",
+      "source": "apple.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T21:37:27+09:00",
+      "category": "cloud",
+      "keywords": [
+        "apple",
+        "system-outage"
+      ],
+      "score": 80,
+      "why": "HN 335 pt・185 コメント",
+      "read_min": 2,
+      "tldr": "Apple のパスワードリセットサイト iforgot.apple.com が 503 エラーで使えない状態になっていると HN で話題になった。原因や復旧時刻の公式説明は確認できていない。",
+      "points": [],
+      "code": null,
+      "signal": "B! 4 · ▲ 335",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-edge-pwa-install",
+      "url": "https://blogs.windows.com/msedgedev/2026/12/10/making-the-web-a-better-place-to-discover-and-install-apps/",
+      "title": "Installing PWA just became way easier",
+      "source": "blogs.windows.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T09:21:40+09:00",
+      "category": "be",
+      "keywords": [
+        "web-browser",
+        "microsoft"
+      ],
+      "score": 78,
+      "why": "HN 298 pt",
+      "read_min": 6,
+      "tldr": "Microsoft Edge チームが、Web アプリ（PWA）をより見つけやすく・インストールしやすくする取り組みを発表した。HN では PWA の普及やストア依存との関係が議論されている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 298",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-seagate-hdd-sold-out",
+      "url": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+      "title": "Seagate has sold out all of next years HDD supply, raising prices to test demand",
+      "source": "tomshardware.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T10:05:38+09:00",
+      "category": "cloud",
+      "keywords": [
+        "data-center",
+        "object-storage",
+        "ai-economy"
+      ],
+      "score": 76,
+      "why": "HN 259 pt・201 コメント",
+      "read_min": 5,
+      "tldr": "Seagate が来年分の HDD 供給を売り切り、需要を探りながら値上げを続けていると Tom's Hardware が報じた。見出しによれば 14 四半期続く品薄の中で利益率は 20% から 60% に上昇している。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 259",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-wsj-openai-revenue",
+      "url": "https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98",
+      "title": "OpenAI reportedly sees major revenue slowdown",
+      "source": "wsj.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T06:00:02+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-economy"
+      ],
+      "score": 73,
+      "why": "HN 202 pt",
+      "read_min": 6,
+      "tldr": "WSJ が OpenAI の財務資料をもとに、売上の伸びが大きく鈍化しており新モデルの投入に多くが懸かっていると報じた（本文は有料のため未確認）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 202",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-qemu-wasting-time",
+      "url": "https://fzakaria.com/2026/12/11/qemu-is-wasting-your-time",
+      "title": "QEMU is wasting your time",
+      "source": "fzakaria.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T02:52:08+09:00",
+      "category": "cloud",
+      "keywords": [
+        "linux",
+        "testing"
+      ],
+      "score": 71,
+      "why": "HN 180 pt",
+      "read_min": 8,
+      "tldr": "QEMU を使った開発・テストのやり方で時間を無駄にしている、と問題提起する技術ブログ。HN で仮想化・エミュレーションの使い分けが議論された。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 180",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-pirateface-infohash",
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T23:26:20+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "local-llm"
+      ],
+      "score": 70,
+      "why": "HN 165 pt",
+      "read_min": 6,
+      "tldr": "オープンウェイトモデルを BitTorrent で配布するため、同じモデルからは誰が作っても同じ infohash になる決定的なパッキング仕様を提案するドキュメント。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 165",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-jprs-cert-revoke",
+      "url": "https://jprs.jp/pubcert/info/notice/20261213-certificate-reissue.html",
+      "title": "【重要】JPRSサーバー証明書発行サービスをご利用中のみなさまへ - サーバー証明書のシリアル番号に関するインシデントの発生に伴うサーバー証明書の失効対応に関するお詫びとご対応のお願い - / JPRS",
+      "source": "jprs.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-13T14:51:26+09:00",
+      "category": "sec",
+      "keywords": [
+        "certificate-authority",
+        "tls"
+      ],
+      "score": 68,
+      "why": "はてブ 105・JPRS の公式発表",
+      "read_min": 4,
+      "tldr": "JPRS がサーバー証明書のシリアル番号に関するインシデントを公表し、対象証明書の失効と再発行への対応を利用者に依頼した。前日のセコムトラストシステムズに続く国内 CA の失効対応。",
+      "points": [],
+      "code": null,
+      "signal": "B! 105",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-ft-texas-datacentres",
+      "url": "https://www.ft.com/content/e6e26762-735b-4501-adae-aa2a164eb914",
+      "title": "Majority of proposed data centres in Texas do not have customers",
+      "source": "ft.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-12T20:27:47+09:00",
+      "category": "ai",
+      "keywords": [
+        "data-center",
+        "ai-economy"
+      ],
+      "score": 68,
+      "why": "HN 142 pt",
+      "read_min": 5,
+      "tldr": "テキサス州で計画中のデータセンターの多くに、まだ顧客が付いていないと FT が報じた。AI 向け投資の過熱を巡る議論の材料になっている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 142",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-wantedly-unauthorized-access",
+      "url": "https://japan.cnet.com/article/35256282/",
+      "title": "ウォンテッドリー、不正アクセスで全サービスを一時停止 名刺管理の「Wantedly People」も",
+      "source": "japan.cnet.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-13T20:56:29+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "system-outage",
+        "saas"
+      ],
+      "score": 55,
+      "why": "はてブ 9・国内主要 SaaS の全面停止",
+      "read_min": 3,
+      "tldr": "ウォンテッドリーが 13 日に不正アクセスを確認し、被害拡大防止のため Wantedly People・Wantedly Hire・Mendy を含む全サービスを停止した。第 1 報では情報漏えいの有無や原因は明らかにしていない。",
+      "points": [],
+      "code": null,
+      "signal": "B! 9",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-publickey-hashicorp-ci",
+      "url": "https://www.publickey1.jp/blog/26/hashicorp_1.html",
+      "title": "HashiCorp、社内の開発システムとクラウドサービスへの不正アクセス検知を発表。ユーザーは念のため設定や監視の強化を",
+      "source": "publickey1.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T00:16:27+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "supply-chain",
+        "terraform"
+      ],
+      "score": 60,
+      "why": "Publickey・HashiCorp 公式発表（ビルド・署名用 CI の侵害）",
+      "read_min": 4,
+      "tldr": "HashiCorp が、ソフトウェアのビルド・テスト・署名に使う社内 CI システムで悪意ある活動を検知し、Terraform のクラウドサービスへの不正アクセスも発表した。利用者には念のため設定や監視の強化を呼びかけている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-diamond-wsj-us-stocks",
+      "url": "https://diamond.jp/articles/-/405729",
+      "title": "米株急落、FRBのインフレ抑制で強気相場の終焉を懸念 - WSJ PickUp",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T04:05:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "fed",
+        "us-inflation"
+      ],
+      "score": 86,
+      "why": "matched: 米国株, 利上げ",
+      "read_min": 4,
+      "tldr": "10 日の米 CPI を受けて米株が急落し、FRB の利上げ継続が 4 年続いた強気相場を終わらせるのではとの懸念がウォール街で広がっている（WSJ の翻訳記事、後半は会員限定）。",
+      "points": [
+        "S&P500 は全 11 業種が下落し、VIX は 27% 超上昇。今回は AI 関連だけでなく小売・ハイパースケーラー・銀行まで売りが広がった",
+        "9 日の FRB の金利見通しで来年の利上げ回数の中央値は 2 回（9 月時点はゼロ）。3 回を見込む当局者もいる",
+        "投資家はドルなど安全資産に向かい、ドルは 2025 年初め以来の高値。FRB の引き締めが行き過ぎるとの見方が強まっている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-14-coinpost-bn254",
+      "url": "https://coinpost.jp/?p=751954",
+      "title": "『BN254』の安全性低下とは？ イーサリアム保有者は何をすべきか",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-13T14:00:47+09:00",
+      "category": "crypto",
+      "keywords": [
+        "ethereum",
+        "post-quantum",
+        "cryptography"
+      ],
+      "score": 84,
+      "why": "matched: 仮想通貨, イーサリアム",
+      "read_min": 6,
+      "tldr": "イーサリアム財団が、ゼロ知識証明の検証に使われる楕円曲線 BN254 の安全性低下を警告した。通常のウォレットで ETH を持つ人は対応不要で、影響を受けるのはトルネード・キャッシュなど BN254 を使うサービスの利用者や開発者。",
+      "points": [
+        "財団は 6 日、BN254 を量子コンピュータを使わない攻撃者に対しても安全でないものとして扱うべきと説明。ブテリン氏は安全性が約 78 ビット、場合によっては約 60 ビットまで下がった可能性に言及",
+        "Base・Linea は単独の欠陥では破られない設計で対応不要と説明。財団はトルネード・キャッシュ利用者に数週間かけて落ち着いて引き出すよう推奨",
+        "耐量子取引は 2027 年上期のメインネット実現が目標、耐量子セキュリティ全体は 2027 年末が目標（いずれも確定日程ではない）。「移行」をうたう詐欺への注意も呼びかけ"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-14-diamond-mortgage-dec",
+      "url": "https://diamond-fudosan.jp/articles/-/1113385",
+      "title": "12月のフラット35は「3.850%」へ引き上げ！ 主要銀行の変動金利は据え置き過半、10年固定は引き下げ",
+      "source": "diamond-fudosan.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "score": 90,
+      "why": "matched: 住宅ローン, 金利",
+      "read_min": 6,
+      "tldr": "12 月の住宅ローン金利は、フラット 35（買取型）が 3.850% に上昇した一方、主要銀行の 10 年固定は引き下げが多数となり、固定金利の動きは金融機関で分かれた。変動金利は 13 行中 3 行が引き上げ。",
+      "points": [
+        "フラット 35 は前月の 3.810% から 0.040 ポイント上昇。10 年国債利回りとの差が異常に縮んでいた状態が解消に向かっていると説明",
+        "変動金利は 13 行中 3 行が引き上げ・10 行据え置き（三菱 UFJ は +0.25 ポイントの 1.445%）。10 年固定は 12 行中 8 行が引き下げ",
+        "背景は 9 月 18 日の日銀利上げ（政策金利 1.25%）と、10 月に 3.103% まで上がった後 12 月 1 日に 2.664% へ下がった 10 年国債利回り"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-14-cnet-bitflyer-satoshi",
+      "url": "https://japan.cnet.com/article/35256278/",
+      "title": "サトシのビットコインは「凍結した方が良い」--ビットフライヤー加納代表",
+      "source": "japan.cnet.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-13T19:07:24+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-exchange"
+      ],
+      "score": 70,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "ビットフライヤーの加納代表が、量子コンピューターの進歩を背景に、サトシ・ナカモトのビットコインは凍結した方が良いとの考えを X で示した。放置すれば北朝鮮に奪われる懸念があるとしている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 28",
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-coinpost-btc-23h-trading",
+      "url": "https://coinpost.jp/?p=751965",
+      "title": "ビットコイン軟調、米国株23時間取引開始とクリスマス休暇を警戒｜仮想NISHI",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-13T09:10:57+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "us-stocks",
+        "crypto-market"
+      ],
+      "score": 72,
+      "why": "matched: 米国株, ビットコイン",
+      "read_min": 4,
+      "tldr": "ビットコインは 11 日に一時 4 万 5,600 ドル台まで下げ、12 日に 4 万 8,000 ドル付近へ反発した。米国株の 23 時間取引開始とクリスマス休暇を前に、暗号資産市場の流動性低下が指摘されている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-coinpost-btc-ai-focus",
+      "url": "https://coinpost.jp/?p=751853",
+      "title": "ビットコイン、暗号解読懸念後退も上げ幅失う 焦点はAI投資に｜bitbankアナリスト寄稿",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-13T11:30:10+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market",
+        "ai-economy"
+      ],
+      "score": 62,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "暗号解読への警戒が和らぐ一方、ビットコインは米ハイテク株安に連れて 5 万ドルを再び割り込んだ。市場の焦点は AI インフラ投資の採算性に戻ったとする bitbank アナリストの寄稿。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-diamond-smfg-deposit-rate",
+      "url": "https://diamond.jp/articles/-/404872",
+      "title": "三井住友FG中島社長が「預金金利で競争しない」と明言、純利益2兆円超への成長戦略と海外事業は「臥薪嘗胆」の真意 - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T04:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "jp-stocks"
+      ],
+      "score": 60,
+      "why": "matched: 金利",
+      "read_min": 8,
+      "tldr": "金利上昇を追い風に 2027 年度の純利益 2 兆円超を視野に入れる三井住友 FG の中島社長が、預金金利では競争しないと明言したインタビュー（総予測 2027）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-diamond-rate-world-9pts",
+      "url": "https://diamond.jp/articles/-/404874",
+      "title": "【大図解で一目瞭然】27年“金利ある世界”が経済と暮らしに与える影響「9大ポイント」を徹底解説！利息は増、ローン負担も増、格差拡大… - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T04:35:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "boj-rate-hike",
+        "mortgage-rates"
+      ],
+      "score": 66,
+      "why": "matched: 金利",
+      "read_min": 8,
+      "tldr": "日銀の利上げ加速で本格化する「金利ある世界」が、預金利息・ローン負担・格差など経済と暮らしに与える影響を 9 つのデータで図解する特集記事（総予測 2027）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-diamond-realestate-2027",
+      "url": "https://diamond.jp/articles/-/404873",
+      "title": "【27年の不動産市況】金利負担増の逆風を賃料上昇期待が打ち消して“無難”な展開が続くも、警戒すべき「2つのポイント」とは - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T04:30:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-prices",
+        "interest-rates"
+      ],
+      "score": 64,
+      "why": "matched: 不動産, 金利",
+      "read_min": 8,
+      "tldr": "2026 年の不動産市場は金利上昇の逆風を賃料上昇期待で乗り切ったとし、2027 年の市況見通しと警戒すべき 2 つのポイントを展望する特集記事（総予測 2027）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-14-mainichi-defense-5pct",
+      "url": "https://mainichi.jp/articles/20261212/k00/00m/030/123000c",
+      "title": "「防衛費のGDP比5％、35年までに」 米国防総省が要求 | 毎日新聞",
+      "source": "mainichi.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-12T21:01:53+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal",
+        "geopolitics"
+      ],
+      "score": 50,
+      "why": "はてブ 171・財政への影響",
+      "read_min": 3,
+      "tldr": "米国防総省の当局者が、同盟国に関連経費を含む防衛費を GDP 比 5% に引き上げるよう求めていると毎日新聞に回答した。高市首相は 2027〜31 年度の防衛費を約 66.3 兆円とする方針を示している。",
+      "points": [],
+      "code": null,
+      "signal": "B! 171",
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2131805215082828086",
+      "text": "OpenAI が数学論文 12 本を公開し、拡張リーマン予想や abc 予想など主要な未解決問題を解いたと主張している、と速報した投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-research"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50867875",
+      "text": "『The abc conjecture [pdf]』のスレッド。567 件のコメント",
+      "metrics": "▲ 608  ✉ 567",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "formal-verification"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@al_ramadan343",
+      "url": "https://x.com/al_ramadan343/status/2131583669747724363",
+      "text": "研究者本人が、MediaTek ルーターの Wi-Fi 認証回避などをまとめた「SAEnguine」を公開したと告知。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "firmware",
+        "networking"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@sysxplore",
+      "url": "https://x.com/sysxplore/status/2131674161051247021",
+      "text": "MediaTek の mt_wifi を使う一部の GL.iNet・ASUS・Xiaomi・TP-Link・Cudy ルーターで、電波の届く範囲の誰でもパスワードなしに参加できると研究者が主張、と紹介。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "firmware",
+        "vulnerability-management"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50873078",
+      "text": "『Memory safe C and C++, checked at compile time』のスレッド。214 件のコメント",
+      "metrics": "▲ 314  ✉ 214",
+      "heat": 78,
+      "category": "be",
+      "keywords": [
+        "memory-safety"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@Koichi_biz",
+      "url": "https://x.com/Koichi_biz/status/2127859053355503783",
+      "text": "新 NISA で 12 月に買い足す場合、国内株と投資信託で年内の「受渡日」が異なるため締め切り日に注意、と解説する投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "funds",
+      "keywords": [
+        "new-nisa"
+      ],
+      "posted_at": null
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-17",
+      "title": "日銀 金融政策決定会合（12 月 17〜18 日）",
+      "repo": null,
+      "url": "https://www.nikkei.com/article/DGXZQOUB076VX0X01C26A2000000/",
+      "kind": "event",
+      "note": "前日までに日経の報道で確認した日程。政策金利を 1.25% から 1.5% に上げる公算と複数のメディアが報じている",
+      "category": "macro"
+    }
+  ]
+}
