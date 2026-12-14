@@ -1,0 +1,802 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T05:40:00+09:00",
+  "stats": {
+    "collected": 214,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 41,
+      "tech_blog": 78,
+      "news": 88,
+      "official": 7
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "AI エージェントの新モデルが相次いだ。DeepSeek が V4.1-Flash-1214 を同名・同価格で公開し並列ツール呼び出しとコンピューター操作を強化、OpenAI は 11 日発表の GPT-6.3 Astra（最大 24 時間の Persistent モード）に続き Mac 向け「Skydive」を発表した。",
+      "keywords": [
+        "deepseek",
+        "openai",
+        "ai-agent"
+      ]
+    },
+    {
+      "category": "cloud",
+      "text": "障害と事故が重なった。HCP Terraform の障害が週末を越えて継続、Azure の広域障害と Microsoft 365 のサービス低下も報告され、国内ではヨドバシカメラが不正アクセスでメールアドレス 1043 万件の流出を公表した。",
+      "keywords": [
+        "system-outage",
+        "terraform",
+        "data-breach"
+      ]
+    },
+    {
+      "category": "be",
+      "text": "GitHub Sponsors で寄付金の支払い保留が続いているとの告発が HN で 1,500 pt を集めた。当事者は影響人数・金額を含むポストモーテムの公開を求めている。",
+      "keywords": [
+        "github",
+        "oss"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "12 月短観は大企業製造業 DI が 27（+3）と改善したが、3 月予測は 23 と悪化見通し。14 日の日経平均は 1,118 円高の 5 万 8,683 円で、食料品の消費税を 2027 年 4 月から 1% に下げる法律も成立した。17〜18 日に日銀会合を控える。",
+      "keywords": [
+        "boj-statistics",
+        "nikkei225",
+        "consumption-tax"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "米ビットコイン現物 ETF が 7 週ぶりに週間純流入（約 923 億円）に転じた一方、11 月末〜12 月 6 日の週間下落率 22.5% は FTX 破綻週を上回ったとグラスノードが分析した。",
+      "keywords": [
+        "bitcoin-etf",
+        "bitcoin"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-15-deepseek-v41-flash-1214",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "source": "api-docs.deepseek.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T21:40:17+09:00",
+      "category": "ai",
+      "keywords": [
+        "deepseek",
+        "ai-agent",
+        "benchmark"
+      ],
+      "score": 100,
+      "why": "HN 1516 pt・671 コメント（関連：OpenRouter の試用記事 HN 116 pt）",
+      "read_min": 4,
+      "tldr": "DeepSeek が 12 月 14 日、V4.1 Flash を 1214 版に更新し、Web・アプリ・API を一斉に切り替えた。並列ツール呼び出しで長いタスクの所要時間を減らし、エージェント経由のコンピューター操作を強化したと説明している。",
+      "points": [
+        "API のモデル名は deepseek-flash のままで呼び出し方法・料金も変更なし（料金の具体額はページに記載なし）。NVIDIA GPU と Ascend 950DT で学習したと明記",
+        "公表ベンチマークは Terminal Bench 4.1 が 61.1、OSWorld V2.1 が 83.3（82 問のオフライン部分集合）、THU-ResearchMath 65.7。コーディングエージェント系は Claude Code の枠組みで測定",
+        "前版 1017 と比べて出力の総量はほぼ同じで、最小限の指示からのプロジェクト構築（3D モデリング・映像シーン再構成）やカーネル作成・インフラ設計などの能力も強化したとする"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 1516",
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-tadhglewis-github-sponsors",
+      "url": "https://tadhglewis.dev/github-sponsors-not-paid/",
+      "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+      "source": "tadhglewis.dev",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T20:52:31+09:00",
+      "category": "be",
+      "keywords": [
+        "github",
+        "oss",
+        "payments"
+      ],
+      "score": 100,
+      "why": "HN 1504 pt・233 コメント",
+      "read_min": 8,
+      "tldr": "GitHub Sponsors で、アカウントが予告なく手動支払いに切り替わり寄付金が保留される問題が続いていると、当事者の開発者がまとめた。筆者自身は最初の寄付（A$750）が 131 日保留され、公開ディスカッション後にようやく支払われた。",
+      "points": [
+        "公の苦情だけを数えても 13 人・A$5,553 超が未払いか大幅遅延。規約は初回スポンサーから 60 日後の支払いとする一方、ダッシュボードには 90 日と表示される例がある",
+        "最近は 1,000 ドルの寄付に 1,000 ドルの手数料がかかるバグが話題になり修正されたが、支払い保留の問題は残っていると筆者は主張",
+        "未払い分の即時支払い、根本原因の修正、影響人数・金額・期間を含むポストモーテムの公開、60 日と 90 日の食い違いの説明を GitHub に求めている"
+      ],
+      "code": null,
+      "signal": "▲ 1504",
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-ascii-gpt63-astra",
+      "url": "https://ascii.jp/elem/000/004/460/4460479/",
+      "title": "OpenAI「GPT-6.3 Astra」がすごすぎる 世界中から衝撃の作例が続々",
+      "source": "ascii.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-14T10:45:38+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-coding",
+        "benchmark"
+      ],
+      "score": 90,
+      "why": "はてブ 498",
+      "read_min": 10,
+      "tldr": "OpenAI が 12 月 11 日に発表した最上位モデル GPT-6.3 Astra について、X に投稿された作例をまとめた記事。音声・動画を直接理解し、最大 24 時間自律的に作業と検証を繰り返す Persistent モードを備える。",
+      "points": [
+        "OpenAI 公表の Terminal-Bench 4.1 は 67.3%。ChatGPT の Plus・Pro・Business などに順次提供し、利用枠は前モデル比 3 倍、API は速度 25% 向上で料金据え置き",
+        "作例は一度の指示で作ったゲーム、Persistent モードによる「渋谷版 GTA」、Blender での九龍城砦の再現、Suno を MCP 経由で使った楽曲・MV 制作など",
+        "作例の多くは X 上の報告で第三者検証はなく、不具合の指摘もある。成果物の質は作業環境（データ・ソフト・外部サービス）にも左右されると記事は注意している"
+      ],
+      "code": null,
+      "signal": "B! 498",
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-gravitylinux-m4",
+      "url": "https://gravitylinux.org/blog/m4-release/",
+      "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+      "source": "gravitylinux.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T04:39:58+09:00",
+      "category": "cloud",
+      "keywords": [
+        "linux",
+        "apple"
+      ],
+      "score": 88,
+      "why": "HN 643 pt・337 コメント",
+      "read_min": 6,
+      "tldr": "Fedora リミックスの Gravity Linux が M4 世代の Mac と MacBook Neo 向けにアルファ版を公開した。GPU ドライバが Vulkan 1.4 と D3D12 に対応し、M4 Mac mini で Elden Ring が 1080p・40〜45fps で動くという。",
+      "points": [
+        "中核チームが所有する 16 インチ M4 Max MacBook Pro、13 インチ M4 MacBook Air、M4 Mac mini、MacBook Neo で画面出力と Thunderbolt を確認。未検証機種はインストーラの Developer Mode の裏に隠している",
+        "指紋センサーは未対応、HDR は不安定、消費電力は macOS よりやや高いなどの制約がある",
+        "M5 はレイトレーシング・メッシュシェーディングを含めて解析済みだが、M5 Pro/Max の検証機がなく公開待ち。13 インチ M5 MacBook Air のアルファは macOS 27.3 の出荷後を見込む"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 643",
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-alvarezrosa-new-server",
+      "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+      "title": "First steps on a new server",
+      "source": "david.alvarezrosa.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-13T23:28:14+09:00",
+      "category": "cloud",
+      "keywords": [
+        "linux",
+        "openssh",
+        "cloud-hosting"
+      ],
+      "score": 88,
+      "why": "HN 613 pt・295 コメント",
+      "read_min": 8,
+      "tldr": "新しいサーバーを立てたときに最初にやることを順番にまとめたチェックリスト。Debian を前提に、非 root ユーザー作成・SSH 鍵認証・ufw・自動セキュリティ更新・fail2ban・HTTPS 化までを扱う。",
+      "points": [
+        "DNS の A/AAAA レコードを dig で確認し、root でフルアップグレード後は sudo 権限の一般ユーザーで作業する",
+        "SSH は公開鍵ログインを確認してからパスワード認証を無効化（少なくとも root）。Debian は root の鍵限定ログインが既定だと注記",
+        "ufw は全受信拒否のうえで SSH を先に許可してから有効化し締め出しを防ぐ。unattended-upgrades と fail2ban を入れ、nginx と Certbot で Let's Encrypt を自動更新"
+      ],
+      "code": {
+        "file": "setup.sh",
+        "lang": "bash",
+        "text": "useradd --create-home --groups sudo david\nsudo apt install ufw\nsudo ufw default deny incoming\nsudo ufw allow 22/tcp\nsudo ufw enable\nsudo apt install unattended-upgrades apt-listchanges\nsudo systemctl enable --now fail2ban\nsudo apt install nginx\nsudo apt install certbot python3-certbot-nginx\nsudo certbot"
+      },
+      "signal": "▲ 613",
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-vurt-leaving-canonical",
+      "url": "https://vurt.org/articles/leaving-canonical/",
+      "title": "I’m leaving Canonical and planning to support open source software in Namibia",
+      "source": "vurt.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T08:31:19+09:00",
+      "category": "be",
+      "keywords": [
+        "oss",
+        "linux"
+      ],
+      "score": 87,
+      "why": "HN 592 pt・155 コメント",
+      "read_min": null,
+      "tldr": "Canonical を退職し、ナミビアでオープンソースソフトウェアを支援する活動を計画しているという個人のブログ記事（タイトルより）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 592",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-hashicorp-hcp-terraform-down",
+      "url": "https://status.hashicorp.com",
+      "title": "HashiCorp HCP Terraform is still down after the weekend",
+      "source": "status.hashicorp.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T21:58:59+09:00",
+      "category": "cloud",
+      "keywords": [
+        "terraform",
+        "system-outage"
+      ],
+      "score": 83,
+      "why": "HN 421 pt・259 コメント",
+      "read_min": null,
+      "tldr": "HashiCorp の HCP Terraform の障害が週末を越えても続いているとして、ステータスページが HN で話題になった。同社は前日に社内システムへの不正アクセス検知を公表しているが、障害との関係はここでは確認していない。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 421",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-sid-ai-llm-output",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "source": "sid.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T04:06:06+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-research",
+        "llm"
+      ],
+      "score": 83,
+      "why": "HN 435 pt・287 コメント",
+      "read_min": null,
+      "tldr": "LLM の出力量を人間が書いたテキストと比べ、AI が公開インターネット相当の量を約 15 日ごとに書いているとする調査（タイトルより）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 435",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-antigravity-cli-disk-write",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+      "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T19:40:24+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "coding-agent",
+        "cli"
+      ],
+      "score": 82,
+      "why": "HN 413 pt・176 コメント",
+      "read_min": null,
+      "tldr": "Google Antigravity CLI の Issue で、25MB のバックグラウンドタスクのログのために約 3.5 時間で 287GB の書き込みが発生したと報告された（タイトルより）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 413",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-openai-skydive",
+      "url": "https://openai.com/index/meet-skydive/",
+      "title": "Skydive",
+      "source": "openai.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T04:02:44+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "desktop-app",
+        "ai-agent"
+      ],
+      "score": 79,
+      "why": "HN 325 pt・278 コメント",
+      "read_min": null,
+      "tldr": "OpenAI が Mac 向けの「Skydive」を発表した。AI がコンピューターを操作する製品と報じられている（Investing.com の見出しより）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 325",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-nvd-dropbear-ecdsa",
+      "url": "https://nvd.nist.gov/vuln/detail/cve-2026-146431",
+      "title": "CVE-2026-146431: Dropbear SSH Timing Leak Allows Extraction of Ecdsa Private Key",
+      "source": "nvd.nist.gov",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T09:31:21+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "vulnerability-management",
+        "iot-security"
+      ],
+      "score": 79,
+      "why": "HN 321 pt・110 コメント",
+      "read_min": null,
+      "tldr": "CVE-2026-146431：組み込み機器で広く使われる SSH 実装 Dropbear のタイミング差から ECDSA 秘密鍵を抽出できるとされる脆弱性（NVD のタイトルより）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 321",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-azure-global-outage",
+      "url": "https://azure.status.microsoft/en-us/status",
+      "title": "Global Azure Outage",
+      "source": "azure.status.microsoft",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T04:57:19+09:00",
+      "category": "cloud",
+      "keywords": [
+        "microsoft",
+        "system-outage"
+      ],
+      "score": 76,
+      "why": "HN 265 pt（関連：Microsoft 365 のサービス低下 HN 200 pt）",
+      "read_min": null,
+      "tldr": "Azure の広域障害がステータスページとともに HN で報告され、翌日には Microsoft 365 のサービス低下も別スレッドで話題になった。原因や影響範囲は本文で確認していない。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 265",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-jyn-rust-decentralize",
+      "url": "https://jyn.dev/rust-needs-to-decentralize/",
+      "title": "Rust Needs to Decentralize",
+      "source": "jyn.dev",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T00:46:35+09:00",
+      "category": "be",
+      "keywords": [
+        "rust",
+        "oss"
+      ],
+      "score": 76,
+      "why": "HN 260 pt・179 コメント",
+      "read_min": null,
+      "tldr": "Rust プロジェクトは分散化が必要だと論じるブログ記事（タイトルより）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 260",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-itmedia-yodobashi-leak",
+      "url": "https://www.itmedia.co.jp/news/article/2612/14/2000003999/",
+      "title": "ヨドバシ、顧客のメアド1043万件流出 外部サービス連携システムに不正アクセス",
+      "source": "itmedia.co.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-14T13:37:06+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident"
+      ],
+      "score": 75,
+      "why": "はてブ 174（公式のお詫び はてブ 138 も）",
+      "read_min": null,
+      "tldr": "ヨドバシカメラが外部サービス連携システムへの不正アクセスで顧客のメールアドレス 1043 万件が流出したと公表した。11 月 18 日〜12 月 6 日に不正アクセスを受け、12 月 10 日に判明してシステムを停止したという。",
+      "points": [],
+      "code": null,
+      "signal": "B! 174",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-google-gemini-agent",
+      "url": "https://gemini.google/overview/agent/",
+      "title": "Gemini Agent",
+      "source": "gemini.google",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T02:12:31+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "ai-agent"
+      ],
+      "score": 71,
+      "why": "HN 185 pt・102 コメント",
+      "read_min": null,
+      "tldr": "Google が「Gemini Agent」の紹介ページを公開し、HN で話題になった（タイトルより）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 185",
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-boj-tankan-dec",
+      "url": "http://www.boj.or.jp/statistics/tk/tankan12a.htm",
+      "title": "短観（2026年12月調査）＜概要、要旨＞",
+      "source": "boj.or.jp",
+      "source_group": "official",
+      "published_at": "2026-12-14T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-statistics",
+        "boj-rate-hike",
+        "fx"
+      ],
+      "score": 92,
+      "why": "日銀の公式発表",
+      "read_min": 5,
+      "tldr": "日銀の 12 月短観で、大企業製造業の業況判断 DI は 27 と 9 月から 3 ポイント改善し、大企業非製造業も 36 と 1 ポイント上がった。先行き（3 月予測）は大企業製造業 23、非製造業 31 と悪化を見込む。",
+      "points": [
+        "中小企業は製造業 18（+4）、非製造業 17（+2）といずれも改善したが、先行きはそれぞれ 13・11 と低下の見通し",
+        "2026 年度の設備投資計画（大企業・全産業、土地含む）は前年度比 11.4%。全規模・全産業の想定為替レートは 155.36 円/ドルで 9 月調査の 154.23 円から円安方向に修正",
+        "企業の物価見通し（全規模、物価全般）は 1・3・5 年後とも 2.5%。17〜18 日の金融政策決定会合を前に公表された"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-nhk-consumption-tax-cut",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261214de91070",
+      "title": "【詳しく】消費税減税関連法 参議院本会議で可決・成立 | NHKニュース",
+      "source": "news.web.nhk",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-14T14:26:19+09:00",
+      "category": "macro",
+      "keywords": [
+        "consumption-tax",
+        "jp-fiscal"
+      ],
+      "score": 78,
+      "why": "はてブ 131（TBS の速報 はてブ 99 も）・税制の決定",
+      "read_min": 4,
+      "tldr": "食料品の消費税減税関連法が 12 月 14 日の参議院本会議で可決・成立した。2027 年 4 月から 2 年間、食料品の消費税率を 1% に引き下げる。",
+      "points": [
+        "自民・維新両党などの賛成多数で可決（TBS の報道では賛成 126・反対 117）。立憲・国民・公明・参政などは反対",
+        "TBS によると、委員会で否決された政府提出法案が本会議で可決・成立するのは 1979 年以来 47 年ぶりで、消費税率の引き下げは 1989 年の導入以来初めて",
+        "残り 1% 分で所得に応じた支援金制度を導入するとされる。NHK は円滑な実施と政策効果を今後の焦点に挙げている"
+      ],
+      "code": null,
+      "signal": "B! 131",
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-coinpost-btc-etf-inflow",
+      "url": "https://coinpost.jp/?p=752110",
+      "title": "ビットコイン現物ETF、週間約923億円の純流入 6週連続の流出に歯止め",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T22:30:08+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-etf",
+        "bitcoin",
+        "fund-flows"
+      ],
+      "score": 86,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "米国のビットコイン現物 ETF は 12 月 7〜11 日の週に 5 億 7,100 万ドル（約 923 億円）の純流入となり、6 週連続の純流出が止まった（SoSoValue）。フィデリティの FBTC 単独で 6 億 600 万ドルを集めた。",
+      "points": [
+        "前週は約 18 億ドルの純流出。それまでの 6 週連続流出の累計は約 78 億ドル（Farside）",
+        "日次では 7〜9 日に流入が続き 8 日は 10 月 21 日以来の大きさの 4 億 1,813 万ドル。10・11 日は 2 日で約 2 億 3,800 万ドルの流出に転じた",
+        "IBIT は週 4,214 万ドルの流入、MSBT は 4,798 万ドルの流出。ETF 全体の純資産は 545 億 1,000 万ドルでビットコイン時価総額の 5.82%"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-coinpost-btc-weekly-drop",
+      "url": "https://coinpost.jp/?p=752032",
+      "title": "ビットコイン週間下落率22.5％、FTX破綻週を上回る＝グラスノード",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T15:30:08+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "on-chain",
+        "post-quantum"
+      ],
+      "score": 84,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "グラスノードによると、ビットコインの 11 月 30 日〜12 月 6 日の週間下落率は 22.5% で、2022 年 11 月の FTX 破綻週（21.9%）を上回った。5 日には約 3 年ぶりに 4 万 2,000 ドルを割り込んだ。",
+      "points": [
+        "含み損の BTC は 5 日時点で 1,200 万 BTC 超と流通供給量の約 6 割。保有者全体の純含み損 1,770 億ドルは過去最大",
+        "背景には AI による暗号解析への懸念がある。米政府 3 機関の共同声明は差し迫った広範な脅威ではないと評価する一方、NSA は耐量子暗号への移行加速を求めた。ビットコインの暗号が破られたという発表はない",
+        "11 日に一時 4 万 5,600 ドル台まで下げ、14 日時点は 4 万 7,000 ドル台。米国株の 23 時間取引開始で流動性の低下もみられたという"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-15-nikkei-close-1214",
+      "url": "https://www.nikkei.com/article/DGXZQOFL132IB0T11C26A2000000/",
+      "title": "東証大引け 日経平均は反発 AI投資の持続性を警戒 売買代金は8カ月ぶり低水準",
+      "source": "nikkei.com",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks"
+      ],
+      "score": 74,
+      "why": "前営業日の日経平均（WebSearch で補完）",
+      "read_min": null,
+      "tldr": "12 月 14 日の日経平均は前週末比 1,118.95 円（1.94%）高の 5 万 8,683.56 円で反発した。見出しでは AI 投資の持続性への警戒が残り、売買代金は 8 カ月ぶりの低水準とされる（本文は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-coinpost-btc-deposit-addresses",
+      "url": "https://coinpost.jp/?p=752017",
+      "title": "ビットコイン取引所入金アドレス、7月の2倍に 量子懸念が背景か＝アナリスト",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T15:00:01+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-exchange"
+      ],
+      "score": 70,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "クリプトクアント寄稿者によると、ビットコインの取引所入金アドレス数が 11 月から増え、月平均 14 万 1,200 件と 7 月の約 2.1 倍になった。量子コンピューターへの不安が取引所保管を促している可能性を指摘している（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-diamond-blanchard-fiscal",
+      "url": "https://diamond.jp/articles/-/404878",
+      "title": "「低金利時代の財政運営はもはや通用しない」ブランシャールMIT名誉教授に聞く、先進国で特に不安視される日・米・仏の財政の問題点 - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-15T04:40:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal",
+        "interest-rates",
+        "us-fiscal"
+      ],
+      "score": 62,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "ブランシャール MIT 名誉教授へのインタビューで、低金利を前提にした財政運営は通用しなくなったとし、日・米・仏の財政の問題点を論じる（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-toyokeizai-rakuten-sec-leak",
+      "url": "https://toyokeizai.net/articles/-/967472?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "楽天証券の大規模情報漏洩､発覚から｢25日後｣の会見で露呈したセキュリティーの甘さ以上に深刻なガバナンス不全 | ビジネス | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-14T11:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "data-breach",
+        "corporate-governance"
+      ],
+      "score": 60,
+      "why": "証券会社の情報漏えい（関連：証券口座）",
+      "read_min": null,
+      "tldr": "楽天証券が不正アクセスによる情報漏えいについて、発覚から 25 日後の 12 月 11 日に記者会見を開いた。記事は対応の遅さをガバナンスの問題として論じている（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-coinpost-matsuya-stablecoin",
+      "url": "https://coinpost.jp/?p=752089",
+      "title": "松屋銀座でUSDC・JPYC決済実験、JCBやデジタルガレージら4社",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T13:26:18+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin",
+        "payments"
+      ],
+      "score": 58,
+      "why": "ステーブルコイン決済の実証",
+      "read_min": null,
+      "tldr": "デジタルガレージや JCB など 4 社が 14 日、松屋銀座の一部売場で USDC と JPYC による店頭決済の実証実験を始めた。訪日客を中心に 2027 年 2 月末まで検証する（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-suumo-umeda-condo",
+      "url": "https://suumo.jp/journal/2026/12/14/221265/",
+      "title": "【梅田駅30分以内】中古マンション価格相場が安い駅ランキング2026年！TOP20はALL3000万円以下",
+      "source": "suumo.jp",
+      "source_group": "news",
+      "published_at": "2026-12-14T07:00:22+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-prices",
+        "housing"
+      ],
+      "score": 55,
+      "why": "不動産：中古マンション価格",
+      "read_min": null,
+      "tldr": "梅田駅まで 30 分以内の駅を対象に、中古マンションの価格相場が安い駅をランキングした記事。上位 20 駅はいずれも 3,000 万円以下だったという（タイトルより）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-diamond-wsj-us-recession",
+      "url": "https://diamond.jp/articles/-/405876",
+      "title": "米景気後退リスクが上昇、懸念すべきタイミングとは - WSJ PickUp",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-15T04:05:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "gdp",
+        "us-stocks"
+      ],
+      "score": 52,
+      "why": "米景気の論点",
+      "read_min": null,
+      "tldr": "米経済は減速の兆しを見せていないものの、ある理由から景気後退リスクが高まっていると論じる WSJ の記事（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-15-toyokeizai-tamahome-fsa",
+      "url": "https://toyokeizai.net/articles/-/967533?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "【独自】金融庁と関東財務局がタマホームに報告徴求命令､火災保険の不正請求をめぐる問題で実態を調査 | ビジネス | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-14T15:30:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "fsa",
+        "fraud-prevention"
+      ],
+      "score": 50,
+      "why": "金融庁の行政対応",
+      "read_min": null,
+      "tldr": "住宅メーカーのタマホームが、火災保険の不正請求をめぐる問題で金融庁と関東財務局から報告徴求命令を受けたと東洋経済が報じた（RSS 要約より）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50888574",
+      "text": "『GitHub Sponsors is still not paying thousands of dollars to open source devs』のスレッド。233 件のコメント",
+      "metrics": "▲ 1,504  ✉ 233",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "github",
+        "oss"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@deepseek_ai",
+      "url": "https://x.com/deepseek_ai/status/2132452697710457175",
+      "text": "V4.1-Flash-1214 で長時間のコンピューター操作が大きく改善し、適切なエージェント枠組みと権限があれば画面を読んで裏で複雑なタスクをこなせる、とする公式投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "deepseek",
+        "ai-agent"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@hqmank",
+      "url": "https://x.com/hqmank/status/2132459466096263368",
+      "text": "DeepSeek V4.1-Flash-1214 はモデル名も価格も同じまま、ツール呼び出しの並列化で長いタスクが速く終わるようになった、と要約した投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "deepseek"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@OpenAI",
+      "url": "https://x.com/OpenAI/status/2131479599213351401",
+      "text": "GPT-6.3 Astra を ChatGPT Work と Codex で有料プランに順次提供し、API の gpt-6.3-astra は GPT-6.2 Astra と同じ標準料金とする公式投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "ai-coding"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@SemiAnalysis_",
+      "url": "https://x.com/SemiAnalysis_/status/2132309660434571639",
+      "text": "GPT-6.3 Astra の利用枠が以前の Astra の 3 倍という発表を実測で確認し、ChatGPT Pro の上限を API 価格に換算すると月 1 万ドル超になると試算した投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "llm-cost"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@GergelyOrosz",
+      "url": "https://x.com/GergelyOrosz/status/2131014670475792540",
+      "text": "OpenFreeMap の開発者が GitHub Sponsors の寄付の 6% 以下しか受け取れていないと指摘し、GitHub に説明を求めた投稿（GitHub 側は後にバグと認めた）。",
+      "metrics": null,
+      "heat": null,
+      "category": "be",
+      "keywords": [
+        "github",
+        "payments"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@ReutersJapan",
+      "url": "https://x.com/ReutersJapan/status/2129849064485253495",
+      "text": "日銀が 12 月会合で政策金利を 1.5% へ引き上げる公算で、政府も容認姿勢と関係筋の話として伝えた投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": null
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-14",
+      "title": "食料品の消費税減税関連法が成立",
+      "repo": null,
+      "url": "https://news.web.nhk/newsweb/na/nd-20261214de91070",
+      "kind": "policy",
+      "note": "参議院本会議で可決・成立。2027 年 4 月から 2 年間、食料品の税率を 1% に引き下げる",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "日銀 金融政策決定会合（12 月 17〜18 日）",
+      "repo": null,
+      "url": "https://www.nikkei.com/article/DGXZQOUB076VX0X01C26A2000000/",
+      "kind": "event",
+      "note": "日程は前日までの日経報道と共同通信の報道（X で確認）で確認。政策金利を 1.25% から 1.5% に上げる公算と複数のメディアが報じている",
+      "category": "macro"
+    }
+  ]
+}
