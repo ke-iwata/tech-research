@@ -1,0 +1,756 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T05:40:00+09:00",
+  "stats": {
+    "collected": 248,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 49,
+      "tech_blog": 88,
+      "news": 95,
+      "official": 16
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "iOS 15.0〜27.3 RC に影響するサンドボックス脱出「Hotd0g」が、Apple への報告から約 5 か月進展がないとして公開された（HN 1,119 pt）。国内ではトレンドマイクロが IIS の脆弱性「NemesIIS」経由でパートナーポータルの認証情報が漏洩したと公表した。",
+      "keywords": [
+        "zero-day",
+        "apple",
+        "data-breach"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "AI と雇用をめぐる不安が技術コミュニティで目立った。「AI 不安にどう向き合うか」の Ask HN が 743 コメント、IT 案件の減少を「2008 年前夜」になぞらえた匿名ダイアリーがはてブ 467 を集めた。",
+      "keywords": [
+        "ai-economy"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "15 日の日経平均は 485 円安の 5 万 8,198 円と反落、米ハイテク株安で AI・半導体株が売られた。NY 連銀のウィリアムズ総裁は 2027 年の追加引き締めの可能性に言及し、ドル円は 161 円台後半。17〜18 日に日銀会合を控える。",
+      "keywords": [
+        "nikkei225",
+        "fed",
+        "boj-rate-hike"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "ビットコインの耐量子化を 2 段階で進めるソフトフォーク案「Golditree」が提案され、金融庁は信託型ステーブルコインの一部をトラベルルールの対象にする規則案を公表した。",
+      "keywords": [
+        "post-quantum",
+        "stablecoin"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-16-hn-hotd0g",
+      "url": "https://github.com/lostfnm/hotd0g",
+      "title": "Researcher releases iOS zero-day after no response from Apple",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T01:03:32+09:00",
+      "category": "sec",
+      "keywords": [
+        "apple",
+        "zero-day",
+        "security-research"
+      ],
+      "score": 96,
+      "why": "HN 1119 pt",
+      "read_min": 6,
+      "tldr": "iOS の siriactionsd を突くサンドボックス脱出「Hotd0g」を研究者が GitHub で公開した。作者は 2026 年 7 月 24 日に Apple へ報告したが約 5 か月進展がなく、0-day として公開したと説明している。",
+      "points": [
+        "作者によると影響は iOS 15.0〜27.3 RC。悪意あるアプリが他アプリのコンテナ・Media・Library 配下を読み書きできる（Keychain・TCC・Health のライブデータは対象外）",
+        "原因は VCVoiceShortcutManagerAccessWrapper の resolveBookmarkData:completion: が、兄弟メソッドにある allowFileBookmarksAccess の確認をせずにブックマークを解決する点。PhotosFileProvider のパストラバーサルと連鎖させている",
+        "作者は他に少なくとも 2 人が同じエクスプロイトを持つと主張。README 時点で未修正で、Apple の声明・CVE は確認できていない"
+      ],
+      "code": {
+        "file": "VCVoiceShortcutManagerAccessWrapper.m",
+        "lang": "objc",
+        "text": "- (void)resolveBookmarkData:(NSData *)bookmarkData\n                 completion:(void (^)(FPSandboxingURLWrapper *, NSError *))completion\n{\n    NSError *error = nil;\n    BOOL stale = NO;"
+      },
+      "signal": "▲ 1119",
+      "pick": true
+    },
+    {
+      "id": "2026-12-16-hn-arm-isa-ref",
+      "url": "https://arm.jonpalmisc.com/?date=20261214",
+      "title": "Permission received from Arm to keep running this site",
+      "source": "arm.jonpalmisc.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T03:28:49+09:00",
+      "category": "be",
+      "keywords": [
+        "arm",
+        "technical-writing"
+      ],
+      "score": 93,
+      "why": "HN 929 pt",
+      "read_min": 2,
+      "tldr": "非公式の Arm 命令セット・リファレンスサイト（Armv8-A / Armv9-A の命令とシステムレジスタを検索できる）が削除通知を受けていたが、コミュニティの反響を受けて Arm 社の担当者と話し、運営継続の許可を得たと告知した。",
+      "points": [
+        "Base・SIMD・SVE・SME の命令と AArch64 / AArch32 のシステムレジスタを横断検索できる個人運営のサイト",
+        "Arm 社とは無関係の非公式リソースで、一度テイクダウン通知を受けていた",
+        "大きな反響のあと Arm 社側の適切な担当者に連絡し、継続の許可を得て「サイトは残る」と宣言した"
+      ],
+      "code": null,
+      "signal": "▲ 929",
+      "pick": true
+    },
+    {
+      "id": "2026-12-16-anond-it-jobs",
+      "url": "https://anond.hatelabo.jp/20261215161418",
+      "title": "IT業界、案件が枯れてきた。2008年の前夜みたいな空気が漂っている",
+      "source": "anond.hatelabo.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-15T16:31:25+09:00",
+      "category": "be",
+      "keywords": [
+        "ai-economy",
+        "it-jobs"
+      ],
+      "score": 89,
+      "why": "はてブ 467",
+      "read_min": 5,
+      "tldr": "IT エンジニアの匿名ダイアリーが、秋以降に求人・案件が目に見えて減り 2008 年の前夜に似た空気があると書き、467 ブックマークを集めた。統計ではなく筆者の体感に基づく観察である。",
+      "points": [
+        "筆者の観察：夏までは好調だったが秋以降に求人・案件が減り、特に中堅以上向けが薄く、要件は細分化・過剰化している。リモートやフリーランスの条件も厳しくなった",
+        "筆者の主張：生成 AI は唯一の原因ではなく、コスト削減とリスク回避で新規開発が減り保守中心になる流れが 2008 年頃と似ている",
+        "筆者の方針：高リスク案件を追わず保守・段階移行など継続性のある仕事を選び、個人で新技術や AI 活用の学習を続ける"
+      ],
+      "code": null,
+      "signal": "B! 467",
+      "pick": true
+    },
+    {
+      "id": "2026-12-16-hn-ai-anxiety",
+      "url": "https://news.ycombinator.com/item?id=50890747",
+      "title": "Ask HN: How do you deal with AI anxiety?",
+      "source": "news.ycombinator.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-14T23:50:12+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-economy",
+        "llm"
+      ],
+      "score": 89,
+      "why": "HN 664 pt",
+      "read_min": 10,
+      "tldr": "「AI 不安にどう向き合うか」という Ask HN が 664 pt・743 コメントを集めた。投稿者は AI による失業不安と、作られた熱狂への疑念で意欲を失っていると書いている。",
+      "points": [
+        "上位コメントは「社会は適応してきた」「ソフトウェアを作り保守したくない人は多く、技術者の役割は残る」という楽観論",
+        "AI によるゲーム生成デモは公開・収益化とは別物で、デモは能力を誇張しているという指摘も多い",
+        "生産性向上で労働者の交渉力が失われるという悲観論との対立が最も激しく、スレッド後半は荒れ気味"
+      ],
+      "code": null,
+      "signal": "▲ 664",
+      "pick": true
+    },
+    {
+      "id": "2026-12-16-qiita-wire-vpn",
+      "url": "https://qiita.com/Sabakan0123/items/cc7fee4a8901f321d8b8",
+      "title": "PDFの広告がうざいので調べていたら入れた覚えのないVPNが動いてて流石に激鬱 - Qiita",
+      "source": "qiita.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-15T10:10:45+09:00",
+      "category": "sec",
+      "keywords": [
+        "malware",
+        "privacy",
+        "security-incident"
+      ],
+      "score": 88,
+      "why": "はてブ 424",
+      "read_min": 12,
+      "tldr": "PDF 変換の迷惑広告を調べた筆者が、入れた覚えのない「Wire VPN」が Windows サービスとして常駐し、約 53.6 GB を送信していた記録を見つけた経緯を報告した。経路は TLauncher 同梱の 360 Total Security の広告と推定している。",
+      "points": [
+        "wire.exe / upWire.exe が起動時にファイアウォール許可規則を追加しつつ常駐。署名者は WEILAI 社で、Infoblox は住宅用プロキシとしての悪用可能性を指摘（同社は否定）",
+        "360 の設定ファイルやキャッシュに残った広告 HTML からインストーラーの経路をたどった。Defender は upWire.exe を検出",
+        "360 を削除しても wire.exe は再起動後も自動起動しており、筆者はクリーンインストールを検討。別端末でのログイン履歴確認も勧めている"
+      ],
+      "code": {
+        "file": "process-chain.txt",
+        "lang": "text",
+        "text": "wininit.exe → services.exe → upWire.exe → cmd.exe → netsh.exe\n\n# 広告の配布元（無害化済み）\ndisp.360totalsecurity[.]com/popup_outbrain.html\ndisp.360totalsecurity[.]com/assets/popup_outbrain-Bmvj6sw5.js"
+      },
+      "signal": "B! 424",
+      "pick": true
+    },
+    {
+      "id": "2026-12-16-trendmicro-leak",
+      "url": "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html",
+      "title": "【重要】お客さま情報の漏洩に関するお知らせ | トレンドマイクロ",
+      "source": "trendmicro.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-15T17:56:15+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident",
+        "vulnerability-management"
+      ],
+      "score": 82,
+      "why": "はてブ 290",
+      "read_min": null,
+      "tldr": "トレンドマイクロが、Microsoft IIS の脆弱性「NemesIIS」を悪用した攻撃で IIS サーバ 1 台からパートナーポータルの情報（氏名・会社名・メールアドレス・ユーザー名・ログイン用パスワード）が漏洩したと公表した。件数は未公表で、パスワードはリセット済み、不正ログインは確認されていないとしている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 290",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-osai-trace-act",
+      "url": "https://osaidefense.org/campaigns/stop-the-trace-act/",
+      "title": "Tell Congress: No ID Checks for Open Models",
+      "source": "osaidefense.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T01:32:17+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-regulation",
+        "open-weight"
+      ],
+      "score": 86,
+      "why": "HN 537 pt",
+      "read_min": null,
+      "tldr": "オープンモデルの公開・利用に本人確認を課す法案（TRACE Act）に反対し、議会への働きかけを呼びかけるキャンペーンページ。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 537",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-oxide-technical-review",
+      "url": "https://rfd.shared.oxide.computer/rfd/0801",
+      "title": "Technical Review at Oxide",
+      "source": "rfd.shared.oxide.computer",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T04:25:33+09:00",
+      "category": "be",
+      "keywords": [
+        "software-design",
+        "technical-writing"
+      ],
+      "score": 85,
+      "why": "HN 494 pt",
+      "read_min": null,
+      "tldr": "Oxide Computer が社内の技術レビューの進め方を RFD（設計文書）として公開した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 494",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-loop-engineering",
+      "url": "https://jonathannen.com/principles-of-loop-engineering/",
+      "title": "Principles of Loop Engineering",
+      "source": "jonathannen.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T20:35:41+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "ai-coding"
+      ],
+      "score": 83,
+      "why": "HN 446 pt",
+      "read_min": null,
+      "tldr": "AI エージェントを反復ループで動かす開発手法「Loop Engineering」の原則をまとめたブログ記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 446",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-keytremor",
+      "url": "https://github.com/ds-kimi/keytremor",
+      "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T05:43:21+09:00",
+      "category": "sec",
+      "keywords": [
+        "apple",
+        "security-research",
+        "privacy"
+      ],
+      "score": 83,
+      "why": "HN 447 pt",
+      "read_min": null,
+      "tldr": "MacBook の内蔵モーションセンサーの振動からキー入力を推定するという研究プロジェクト「keytremor」が GitHub で公開された。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 447",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-france-minfin",
+      "url": "https://presse.economie.gouv.fr/acces-illegitime-au-systeme-dinformation-de-la-direction-generale-du-tresor/",
+      "title": "Unauthorized access to the information system of France's Ministry of Finance",
+      "source": "presse.economie.gouv.fr",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T06:12:33+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "government"
+      ],
+      "score": 78,
+      "why": "HN 301 pt",
+      "read_min": null,
+      "tldr": "フランス経済・財務省が、所管部局の情報システムへの不正アクセスを公表した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 301",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-kryptos-predator",
+      "url": "https://www.lighthousereports.com/investigation/hidden-exploits/",
+      "title": "US cybersecurity firm Kryptos Logic provided code which powered Predator spyware",
+      "source": "lighthousereports.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T02:30:31+09:00",
+      "category": "sec",
+      "keywords": [
+        "surveillance",
+        "security-industry"
+      ],
+      "score": 78,
+      "why": "HN 296 pt",
+      "read_min": null,
+      "tldr": "米セキュリティ企業 Kryptos Logic が、商用スパイウェア Predator に使われたエクスプロイトのコードを提供していたと Lighthouse Reports が調査報道した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 296",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-go-llm-era",
+      "url": "https://go.dev/blog/llm-era",
+      "title": "Go Contributions in the LLM Era",
+      "source": "go.dev",
+      "source_group": "hackernews",
+      "published_at": "2026-12-15T23:53:47+09:00",
+      "category": "be",
+      "keywords": [
+        "go",
+        "oss",
+        "ai-coding"
+      ],
+      "score": 71,
+      "why": "HN 178 pt・Go 公式ブログ",
+      "read_min": null,
+      "tldr": "Go 公式ブログが、LLM 時代の Go へのコントリビューションに関する方針を説明した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 178",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-web-install-api",
+      "url": "https://www.publickey1.jp/blog/26/webweb_install_apichromeedge.html",
+      "title": "Webサイトをアプリ化する「インストール」ボタンを簡単に作れる「Web Install API」がChrome/Edgeで利用可能に",
+      "source": "publickey1.jp",
+      "source_group": "news",
+      "published_at": "2026-12-15T00:29:38+09:00",
+      "category": "be",
+      "keywords": [
+        "web-browser",
+        "javascript"
+      ],
+      "score": 70,
+      "why": "はてブ 124",
+      "read_min": null,
+      "tldr": "Web サイトをボタン 1 つで単体アプリとしてインストールさせる「Web Install API」が、11 月中旬リリースの Chrome / Edge で利用可能になったと Publickey が紹介した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 124",
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-investing-ny-fx",
+      "url": "https://jp.investing.com/news/forex-news/article-1790762",
+      "title": "NY外為：ドル下げ止まる、ウィリアムズ米NY連銀総裁が来年の追加利上げを示唆",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-16T04:15:04+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "fed",
+        "us-inflation"
+      ],
+      "score": 86,
+      "why": "matched: 為替, 金利",
+      "read_min": 3,
+      "tldr": "NY 外為市場でドル円は 161 円 67 銭の安値から 161 円 77 銭へ戻した。ウィリアムズ NY 連銀総裁が「インフレは鈍化しておらず、2027 年もいくらか引き締めが必要となる可能性が強い」と述べ、来年の追加利上げを示唆した。",
+      "points": [
+        "ウィリアムズ総裁は 2027 年の追加引き締めの可能性に言及（同日、関税が米インフレを押し上げたとも発言）",
+        "株安を背景に米国債へ資金が向かい、ドル売りが先行していた",
+        "同時点で日経平均は 58,198.21 円（-0.83%）、NY ダウは 47,972.72 ドル（-1.09%）、金は 3,741.55 ドル（+1.41%）"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-16-coinpost-golditree",
+      "url": "https://coinpost.jp/?p=752304",
+      "title": "ビットコインの耐量子化へ2段階案、強制移行なしのソフトフォーク",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-15T22:30:56+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 84,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "ビットコイン開発者のオルロフスキー氏が、耐量子化を 2 段階で進めるソフトフォーク案「Golditree」を開発者メーリングリストに投稿した。既存形式の資金も無期限に使え、移行は任意とする。",
+      "points": [
+        "第 1 段階：SegWit v2 の新出力形式「P2ST」を導入し、送金するまで公開鍵をチェーン上に出さない。Decaf448 のシュノア署名を追加し、有効化はマイナー 95% 以上の支持",
+        "第 2 段階：約 6 か月後にハッシュベース署名「SLINKS」と予備の「SPRINGS」を追加。P2ST アドレスのまま使え移し替えは不要",
+        "UTXO の凍結期限や手数料ペナルティは設けない。正式提出前の議論段階で、新草案に BIP 番号はまだない"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-16-coinpost-fsa-travel-rule",
+      "url": "https://coinpost.jp/?p=752283",
+      "title": "信託型ステーブルコインの一部、トラベルルール対象に 金融庁が規則案",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-15T15:28:00+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin",
+        "aml",
+        "fsa"
+      ],
+      "score": 78,
+      "why": "金融庁の規則案",
+      "read_min": 3,
+      "tldr": "金融庁が犯罪収益移転防止法の施行規則改正案を公表した。受益権原簿で保有者を追えない信託型ステーブルコインをトラベルルール（送金時に送り手・受け手の情報を事業者間で通知する義務）の対象に加える定義を整える。",
+      "points": [
+        "対象は「受益証券発行信託によらない特定信託受益権等」で、信託会社が送り手・受け手を把握できないタイプ",
+        "受益証券発行信託を使い、無記名受益権に当たらないものは引き続き対象外",
+        "意見募集は 2027 年 1 月 22 日正午まで。公布・施行は募集終了後の予定で、具体的な日付は未定"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-16-nikkei-close-1215",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612150861",
+      "title": "日経平均15日大引け＝反落、485円安の5万8198円",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": "2026-12-15T15:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "us-stocks"
+      ],
+      "score": 80,
+      "why": "matched: 米国株・前営業日の終値",
+      "read_min": null,
+      "tldr": "15 日の日経平均は前日比 485 円安の 5 万 8,198 円と反落し、TOPIX も 0.77% 安の 3,785.84 だった。米ハイテク株安を受けて AI・半導体関連が売られ、NY ダウも 1.09% 安で引けた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-diamond-boj-neutral",
+      "url": "https://diamond.jp/articles/-/405946",
+      "title": "日銀“12月利上げ後”は「27年4月か7月」で中立金利実現!?物価目標は柔軟化の可能性 - 経済分析の哲人が斬る！市場トピックの深層",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-16T04:12:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "score": 82,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "日銀は 12 月会合での利上げ後、2027 年 4 月か 7 月の利上げで中立金利到達を目指す構えだとする分析記事。物価目標の位置付けを柔軟化する可能性にも触れている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-investing-nyfed-tariff",
+      "url": "https://jp.investing.com/news/economy-news/article-1790763",
+      "title": "NYニューヨーク連銀総裁、関税が米インフレ率に打撃を与えたと発言",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-16T04:18:24+09:00",
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "us-inflation"
+      ],
+      "score": 60,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "ウィリアムズ NY 連銀総裁が、関税が米国のインフレ率を押し上げたと述べた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-coinpost-tether-reserve",
+      "url": "https://coinpost.jp/?p=752323",
+      "title": "ステーブルコイン大手テザー、ビットコインと金の下落で超過準備金が7割以上減少か",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-15T21:55:22+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin",
+        "bitcoin",
+        "gold"
+      ],
+      "score": 66,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "テザーの超過準備金は、金とビットコインを直近急落時の安値で評価し直すと約 76% 減る計算になるとブルームバーグが試算した。資産は依然として負債を上回っているとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-toyokeizai-kodomo-nisa",
+      "url": "https://toyokeizai.net/articles/-/966930?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "孫に100万円渡しただけなのに｢贈与税｣が…2027年開始｢こどもNISA｣で祖父母が知っておきたい落とし穴 | ライフ | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-15T08:30:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "new-nisa",
+        "tax"
+      ],
+      "score": 74,
+      "why": "matched: nisa",
+      "read_min": null,
+      "tldr": "2026 年で教育資金贈与の非課税制度が終わり、2027 年開始の「こどもNISA」が注目されるなか、祖父母が資金を渡す際の贈与税や名義預金の注意点を解説する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-toyokeizai-ideco",
+      "url": "https://toyokeizai.net/articles/-/966479?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "｢NISAをやっているからiDeCoは不要｣はもったいない…12月に制度が変わったiDeCo､チェックしておきたいこと | ライフ | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-15T07:45:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "retirement-plan",
+        "new-nisa"
+      ],
+      "score": 70,
+      "why": "matched: nisa",
+      "read_min": null,
+      "tldr": "2026 年 12 月から iDeCo の掛金上限引き上げや 70 歳までの拠出が可能になったことを受け、NISA との違いや勤務先の企業年金との関係を整理する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-coinpost-ldp-tokenization",
+      "url": "https://coinpost.jp/?p=752296",
+      "title": "自民党、国債・株式トークン化に期限 ST課税見直しも提言",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-15T17:15:04+09:00",
+      "category": "macro",
+      "keywords": [
+        "tokenization",
+        "jgb",
+        "crypto-tax"
+      ],
+      "score": 58,
+      "why": "matched: 国債・株式のトークン化",
+      "read_min": null,
+      "tldr": "自民党のプロジェクトチームが第 2 次提言で、財務省に国債トークン化の工程表を 2026 年度内、金融庁に上場株式の工程表を 2027 年夏までに策定するよう求めた。一部のセキュリティ・トークンの課税見直しも 2027 年夏の方針決定を求めている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-fsa-major-banks",
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/20261215-1/20261215.html",
+      "title": "主要行等の令和８年９月期決算の概要について公表しました。",
+      "source": "fsa.go.jp",
+      "source_group": "official",
+      "published_at": "2026-12-16T00:00:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "bank-supervision",
+        "earnings",
+        "fsa"
+      ],
+      "score": 55,
+      "why": "金融庁の公式発表",
+      "read_min": null,
+      "tldr": "金融庁が主要行等の令和 8 年 9 月期決算の概要を公表した（同日に地域銀行分も公表）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-16-yomiuri-tsukuruba",
+      "url": "https://news.yahoo.co.jp/articles/b90a830edee1457b86081ab6ca8dedb97a189273",
+      "title": "中古・リノベ住宅の「ツクルバ」、新卒採用内定３３人に合意解約申し入れへ…「不動産市況停滞で収益獲得できない」（読売新聞オンライン） - Yahoo!ニュース",
+      "source": "news.yahoo.co.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-15T08:22:13+09:00",
+      "category": "realestate",
+      "keywords": [
+        "housing",
+        "real-estate-prices"
+      ],
+      "score": 52,
+      "why": "matched: 不動産市況",
+      "read_min": null,
+      "tldr": "中古・リノベ住宅流通の「ツクルバ」が、不動産市況の停滞で収益が見込めないとして、新卒内定者 33 人に合意解約を申し入れる方針を発表したと読売新聞が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 6",
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@CyberInsidercom",
+      "url": "https://x.com/CyberInsidercom/status/2132453720176668836",
+      "text": "研究者 lostfnm が Apple の修正を約 5 か月待った末に iOS のサンドボックス脱出「hotd0g」を GitHub で公開。iOS 15.0〜27.3 RC で悪意あるアプリが他アプリのデータを読み書きできると伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "apple",
+        "zero-day"
+      ],
+      "posted_at": "2026-12-14T21:32:40+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@nikkei",
+      "url": "https://x.com/nikkei/status/2132808746946437493",
+      "text": "日経電子版が「トレンドマイクロ、パスワードなど流出 マイクロソフトの脆弱性悪用」と速報。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident"
+      ],
+      "posted_at": "2026-12-15T21:03:25+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50890747",
+      "text": "『Ask HN: How do you deal with AI anxiety?』のスレッド。743 件のコメント",
+      "metrics": "▲ 664  ✉ 743",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "ai-economy"
+      ],
+      "posted_at": "2026-12-14T23:50:12+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50906571",
+      "text": "『Researcher releases iOS zero-day after no response from Apple』のスレッド。526 件のコメント",
+      "metrics": "▲ 1,119  ✉ 526",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "apple",
+        "zero-day"
+      ],
+      "posted_at": "2026-12-16T01:03:32+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@mainichi",
+      "url": "https://x.com/mainichi/status/2130968296254284280",
+      "text": "毎日新聞が、日銀は 17〜18 日の会合で政策金利を 1.25% から 1.5% 程度へ引き上げる公算が大きいと速報。年 3 回以上の利上げは 1989 年以来 37 年ぶりとした。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": "2026-12-10T19:10:07+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@nikkei",
+      "url": "https://x.com/nikkei/status/2130901177164255548",
+      "text": "日経電子版が「日銀12月利上げ1.5％へ、27年も引き上げ継続」と特報。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "posted_at": "2026-12-10T14:43:25+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-17",
+      "title": "日銀 金融政策決定会合（12 月 17〜18 日）",
+      "repo": null,
+      "url": "https://x.com/mainichi/status/2130968296254284280",
+      "kind": "event",
+      "note": "日程は共同通信・毎日新聞などの報道で確認。政策金利を 1.25% から 1.5% 程度に引き上げる公算と報じられている（決定前）",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "金融庁 犯収法施行規則改正案（信託型ステーブルコインのトラベルルール）",
+      "repo": null,
+      "url": "https://www.fsa.go.jp/news/r8/sonota/20261215/20261215.html",
+      "kind": "policy",
+      "note": "意見募集は 2027 年 1 月 22 日正午まで",
+      "category": "crypto"
+    }
+  ]
+}
