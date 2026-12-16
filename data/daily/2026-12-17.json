@@ -1,0 +1,865 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T06:30:00+09:00",
+  "stats": {
+    "collected": 246,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 50,
+      "tech_blog": 90,
+      "news": 94,
+      "official": 12
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "米議会の TRACE 法案（公開 AI モデル利用者の身元登録）に反対し、オープンウェイト AI の保護を求める公開書簡が HN で 1,100 pt 超。comma.ai の openpilot 1.0 も 10 年でベータを卒業した。",
+      "keywords": [
+        "open-weight",
+        "ai-regulation",
+        "self-driving"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "まつもとゆきひろ氏が Spinel の開発で実装・レビューを AI に任せ、テストと性能のゲートで自動コミットする体制を説明。Google は判定特化の Gemini Decision 2 を公開した。",
+      "keywords": [
+        "ai-coding",
+        "coding-agent",
+        "llm-as-judge"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "TRM Labs の集計で 2026 年の暗号資産盗難は約 90 億ドル、北朝鮮が 83% を占めた。国内では国税庁の暗号資産調査で追徴 44 億円が公表された。",
+      "keywords": [
+        "exchange-hack",
+        "crypto-tax"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "日銀は 17〜18 日の決定会合で 1.5% への利上げが見込まれている（決定前）。16 日の日経平均は 165 円安の 5 万 8033 円で続落。",
+      "keywords": [
+        "boj-rate-hike",
+        "nikkei225"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "金融庁の金融審議会 WG が、大企業向け貸付けの貸金業規制の柔軟化とノンバンク社債法の廃止を盛り込んだ報告を公表した。",
+      "keywords": [
+        "fsa"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-17-hn-protect-open-models",
+      "url": "https://openintelligence.foundation/protect-open-models/",
+      "title": "We call upon Congress to protect open source and open-weight A.I.",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T09:36:57+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-regulation",
+        "oss"
+      ],
+      "score": 96,
+      "why": "HN 1132 pt",
+      "read_min": 8,
+      "tldr": "サンフランシスコの非営利団体 Open Intelligence Foundation が、オープンソース／オープンウェイト AI を守るよう米議会に求める公開書簡と署名活動を始めた。主な標的は、公開 AI モデルの利用者に身元登録を課す TRACE 法案（H.R. 11301）。",
+      "points": [
+        "TRACE 法案は外国起源のモデルや派生物をアップロード・ダウンロードする人の身元をプラットフォームに収集・記録させるとして、現行案のまま却下するよう求めている",
+        "情報を受け取る自由も表現の自由に含まれるとして過去の判例（Bernstein 事件など）を挙げる一方、モデルの重みの憲法上の位置づけは未確定だと認めている",
+        "過度な規制は大企業しか負担できない参入障壁になるとし、研究・中小企業・消費者の選択肢を守るための根拠に基づく比例的な規制を求めている"
+      ],
+      "code": null,
+      "signal": "▲ 1132",
+      "pick": true
+    },
+    {
+      "id": "2026-12-17-hn-openpilot-1",
+      "url": "https://blog.comma.ai/openpilot1.0/",
+      "title": "openpilot 1.0",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T04:14:36+09:00",
+      "category": "ai",
+      "keywords": [
+        "self-driving",
+        "oss",
+        "world-model"
+      ],
+      "score": 95,
+      "why": "HN 1078 pt",
+      "read_min": 6,
+      "tldr": "comma.ai が運転支援ソフト openpilot の 1.0 を公開した。0.1 アルファから 10 年で、ステアリング・アクセル・ブレーキを 1 つのエンドツーエンドモデルが担う形になった。",
+      "points": [
+        "運転モデルは 1,000 万分の人間の運転データから学習し、赤信号での停止やカーブでの減速を個別ルールなしで行うとしている",
+        "対応は 26 ブランド・335 車種。専用機器 comma four に対応し、睡眠検知は運転支援が作動していなくても常時有効になった",
+        "研究・データセット・コードは公開。GitHub スター 64k、累計走行 4 億 2,000 万マイル以上、貢献者 972 名以上としている"
+      ],
+      "code": null,
+      "signal": "B! 2 · ▲ 1078",
+      "pick": true
+    },
+    {
+      "id": "2026-12-17-hn-rtings-tv-firmware",
+      "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
+      "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T09:26:59+09:00",
+      "category": "sec",
+      "keywords": [
+        "firmware",
+        "benchmark"
+      ],
+      "score": 94,
+      "why": "HN 973 pt",
+      "read_min": null,
+      "tldr": "レビューサイト Rtings が、テレビのファームウェア内に自社名を参照する記述を見つけ、テスト時の挙動を変えて評価を良く見せる仕組みの可能性を動画で指摘した（動画のため本文未確認）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 973",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-type-matz-ai-loop",
+      "url": "https://type.jp/et/feature/32323/",
+      "title": "コードを1行も書かず、レビューもAIに任せる。Rubyの父・まつもとゆきひろが自らを開発ループから外した理由 - エンジニアtype | 転職type",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-16T14:23:29+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "coding-agent",
+        "ruby"
+      ],
+      "score": 87,
+      "why": "はてブ 404",
+      "read_min": 10,
+      "tldr": "まつもとゆきひろ氏が、Ruby の AOT コンパイラ Spinel の開発で、実装もレビューも AI エージェントに任せ自身を開発ループから外した理由を語ったインタビュー。AI 経由の Issue・PR が 1 日最大 520 件に達し、人間のレビューが追いつかなくなったことが背景。",
+      "points": [
+        "PR ごとに「既存テストが全て通る」「コンパイル時間・実行速度が劣化しない」を自動で確認し、合格すれば AI がコミット・プッシュ、解決できない場合だけ人間が判断する",
+        "挙動の正解は CRuby との一致で判定し、対応外の機能は limitations.md に明記。AI の間違いはルールに反映し、1〜2 週間ごとに古いルールを整理する",
+        "人間の注意力は方向性・設計・トレードオフの判断に使い、AI が書いたコードでも責任は人間が負う、意図はプロンプトではなくコードで表すべきだと主張している"
+      ],
+      "code": null,
+      "signal": "B! 404",
+      "pick": true
+    },
+    {
+      "id": "2026-12-17-google-gemini-decision-2",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "title": "Gemini Decision 2",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T07:07:20+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "llm",
+        "llm-as-judge"
+      ],
+      "score": 87,
+      "why": "HN 599 pt",
+      "read_min": 7,
+      "tldr": "Google が、入力に対して用意した質問の各選択肢の確率スコアを 1 回の処理で返す「意思決定モデル」Gemini Decision 2 を公開した。分類・採点・ルーティングなど、文章生成ではなく判定に特化したモデル。",
+      "points": [
+        "Artificial Analysis Decision Index で 79（前世代から +13）、API の遅延は 120〜170 ms としている",
+        "テキスト・画像・音声・動画・PDF を最大 256K トークンで受け、契約書のルーブリック採点、エージェントのツール選択、RAG の候補並べ替えなどに使える",
+        "Google AI Studio と Gemini Decisions API で提供。料金は入力 100 万トークンあたり 0.10 ドル、出力は無料"
+      ],
+      "code": {
+        "file": "decision.py",
+        "lang": "python",
+        "text": "result = client.decisions.create(\n    model=\"gemini-decision-2\",\n    input=[{\"type\": \"video\", \"uri\": \"https://.../ForBiggerBlazes.mp4\", \"mime_type\": \"video/mp4\"}],\n    questions={\n        \"has_fire\": {\"type\": \"noul\", \"instructions\": \"Does the video show fire or flames?\"},\n        \"format\": {\"type\": \"choice\", \"instructions\": \"Classify the video format.\",\n                   \"criteria\": {\"advertisement\": \"Product ad\", \"tutorial\": \"How-to\", \"news\": \"News report\"}},\n    },\n)\nprint(result.answers[\"format\"].choice)"
+      },
+      "signal": "B! 12 · ▲ 599",
+      "pick": true
+    },
+    {
+      "id": "2026-12-17-hn-radiology-ai-ct",
+      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+      "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T20:02:32+09:00",
+      "category": "ai",
+      "keywords": [
+        "medical-ai",
+        "benchmark",
+        "ai-research"
+      ],
+      "score": 86,
+      "why": "HN 553 pt",
+      "read_min": null,
+      "tldr": "「放射線科医の育成をやめるべき」発言から 10 年の節目に、放射線 AI が CT の全文レポート作成では 81〜93% で不合格になったとする評価記事。高いベンチマークスコアと実際の読影レポートの差を論じている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 553",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-google-gemini-titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "title": "Gemini Titanium",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T01:03:28+09:00",
+      "category": "sec",
+      "keywords": [
+        "google",
+        "ai-security"
+      ],
+      "score": 85,
+      "why": "HN 517 pt",
+      "read_min": null,
+      "tldr": "Google がサイバー防御向けのフロンティアモデルとして Gemini Titanium を発表した（URL とタイトルより。本文未確認）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 517",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-krebs-ai-attack-tech-debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "title": "AI attack tools are making margin calls on tech debt",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T12:26:39+09:00",
+      "category": "sec",
+      "keywords": [
+        "ai-security",
+        "vulnerability-management"
+      ],
+      "score": 84,
+      "why": "HN 470 pt",
+      "read_min": null,
+      "tldr": "KrebsOnSecurity が、AI を使った攻撃ツールが放置された技術的負債を次々に突き、組織に「追い証」のように対応を迫っている状況を論じた記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 470",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-reuters-google-ftc-ai-mode",
+      "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+      "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T00:54:59+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "ai-regulation"
+      ],
+      "score": 83,
+      "why": "HN 417 pt",
+      "read_min": null,
+      "tldr": "Google が FTC との和解で 10 億ドルを支払い、学校が検索の AI モードを利用しない選択（オプトアウト）をできるようにすると Reuters が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 417",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-itmedia-zeirishi-maintenance",
+      "url": "https://www.itmedia.co.jp/news/article/2612/16/2000004051/",
+      "title": "プログラミング経験ゼロの税理士がAIで業務ツール自作 待っていたのは月100時間の“保守地獄” ……一体何が起きた？",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-16T12:27:51+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "claude"
+      ],
+      "score": 81,
+      "why": "はてブ 272",
+      "read_min": null,
+      "tldr": "プログラミング未経験の税理士が Claude Code で通帳や領収書から仕訳データを作るシステムを約 1 か月で自作したが、稼働後は 7 月だけで変更履歴が 81 本に上る保守の負担に直面した事例。",
+      "points": [],
+      "code": null,
+      "signal": "B! 272",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-hn-ai-was-cheap",
+      "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
+      "title": "AI was cheap until we couldn't work without it",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T06:57:34+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm-cost",
+        "ai-economy"
+      ],
+      "score": 81,
+      "why": "HN 370 pt",
+      "read_min": null,
+      "tldr": "AI は安価に始められたが、業務が依存した後に価格が上がるという構図を論じたエッセイ。HN では 422 件のコメントがついた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 370",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-allstate-ai-attacks",
+      "url": "https://www.allstate.com/serviceupdate",
+      "title": "Allstate has been attacked almost continuously by AI tools",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T01:22:03+09:00",
+      "category": "sec",
+      "keywords": [
+        "ai-security",
+        "security-incident"
+      ],
+      "score": 78,
+      "why": "HN 297 pt",
+      "read_min": null,
+      "tldr": "米保険大手 Allstate がサービス状況のお知らせで、AI ツールによるほぼ継続的な攻撃を受けていると説明した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 297",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-hn-go-sdk-binary-size",
+      "url": "https://jo3-l.dev/posts/chonky-sdk/",
+      "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T01:19:24+09:00",
+      "category": "be",
+      "keywords": [
+        "go",
+        "anthropic",
+        "openai"
+      ],
+      "score": 75,
+      "why": "HN 243 pt",
+      "read_min": null,
+      "tldr": "Anthropic と OpenAI の Go SDK を組み込んだところ、Go バイナリが約 75 MB 増えたという調査記事。原因の切り分けを扱っている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 243",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-impress-muse-windows",
+      "url": "https://pc.watch.impress.co.jp/docs/news/2165136.html",
+      "title": "ついに「Muse」がWindows上陸。PCの操作まで任せられる",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-16T10:39:02+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-agent",
+        "desktop-app"
+      ],
+      "score": 74,
+      "why": "はてブ 168・Qiita の活用記事も はてブ 154",
+      "read_min": null,
+      "tldr": "AI ツール「Muse」が Windows に対応し、PC の操作まで任せられるようになったと PC Watch が報じた。同日には Qiita のヘビーユーザーによる活用状況の記事もはてブで話題になった。",
+      "points": [],
+      "code": null,
+      "signal": "B! 168",
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-publickey-hcp-terraform",
+      "url": "https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html",
+      "title": "HashiCorpの「HCP Terraform」、サービス停止からようやく回復。提供ソフトウェアについても問題ないと",
+      "source": "tech",
+      "source_group": "news",
+      "published_at": "2026-12-17T00:26:27+09:00",
+      "category": "cloud",
+      "keywords": [
+        "terraform",
+        "security-incident",
+        "system-outage"
+      ],
+      "score": 60,
+      "why": "HashiCorp の公式発表（HCP Terraform の提供再開）",
+      "read_min": null,
+      "tldr": "IBM 傘下の HashiCorp が、12 月 8 日から調査していた社内システムとクラウドサービスへの侵入の疑いについて調査・検証を終え、HCP Terraform などの提供を再開したと Publickey が報じた。配布ソフトウェアにも問題はないとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-upi-nk-crypto-theft",
+      "url": "https://www.upi.com/Top_News/World-News/2026/12/16/North-Korea-crypto-theft-2026-83-percent-hacking-Binance/8841797409775/",
+      "title": "North Korea behind 83% of global crypto theft in 2026, report says",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T18:09:48+09:00",
+      "category": "crypto",
+      "keywords": [
+        "exchange-hack",
+        "crypto-market"
+      ],
+      "score": 82,
+      "why": "暗号資産の大型盗難の年間集計（TRM Labs）",
+      "read_min": 5,
+      "tldr": "TRM Labs の集計として、2026 年（12 月 7 日まで）の暗号資産盗難額は約 90 億ドルで、うち北朝鮮によるものが過去最高の 74 億ドル・83% を占めたと UPI が報じた。10 月の Binance 事件（約 63.6 億ドル）が大半を占める。",
+      "points": [
+        "盗難総額は 2025 年全体から 210% 増。北朝鮮の比率は 2020 年 7%、2025 年 63%、2026 年 83% と上昇している",
+        "Binance 事件を除くと北朝鮮分は約 10.5 億ドルで残りの 40%。FBI は同事件を北朝鮮の国家支援ハッカーの犯行と断定し、北朝鮮は否定している",
+        "手口は送金承認システムの侵害や、偽のビデオ通話・ディープフェイクによるなりすまし。TRM は AI の進歩が脆弱性発見や詐欺の高度化に寄与した可能性を指摘している"
+      ],
+      "code": null,
+      "signal": "▲ 306",
+      "pick": true
+    },
+    {
+      "id": "2026-12-17-coinpost-nta-crypto-audit",
+      "url": "https://coinpost.jp/?p=752337",
+      "title": "追徴総額44億円、申告漏れは156億円 国税庁の暗号資産取引調査で",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-16T07:30:22+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-tax",
+        "bitcoin"
+      ],
+      "score": 78,
+      "why": "matched: ビットコイン（暗号資産の税務調査）",
+      "read_min": 4,
+      "tldr": "国税庁が 2025 年 7 月〜2026 年 6 月の所得税の調査状況を公表し、暗号資産取引を行う個人 547 件への実地調査で追徴税額が総額 44 億円、申告漏れ所得が 156 億円だった。",
+      "points": [
+        "1 件当たりの追徴税額は 796 万円で、所得税の実地調査全体（367 万円）の約 2.2 倍。1 件当たりの申告漏れは 2,852 万円に増えた",
+        "自作システムで売買を自動化し 5 年分を無申告だった会社員の例では、申告漏れ約 1 億 7,700 万円・追徴約 7,800 万円とされる",
+        "国税当局はデジタル取引の専門職員を増やし、データ分析機器を導入する方針"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-17-fsa-growth-finance-wg",
+      "url": "https://www.fsa.go.jp/singi/singi_kinyu/tosin/20261215.html",
+      "title": "金融審議会「成長企業への資金供給の在り方等に関するワーキング・グループ」報告について公表しました。",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-16T02:00:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "fsa"
+      ],
+      "score": 72,
+      "why": "金融庁の公式発表（金融審議会 WG 報告）",
+      "read_min": 6,
+      "tldr": "金融庁が、金融審議会「成長企業への資金供給の在り方等に関するワーキング・グループ」の報告を公表した。事業者向け貸付けについて貸金業規制を柔軟化し、ノンバンク社債法を廃止する方向を示している。",
+      "points": [
+        "十分な経営基盤のある大企業等向けの貸付けを行う者に新たな登録制度を設け、純資産 5,000 万円以上などの参入規制や書面交付の行為規制を緩和する",
+        "銀行が主幹事の協調融資に限り、国内拠点のない外国金融機関等も新制度の下で貸付けを可能にする",
+        "スタートアップへの資金供給のため、社債を発行する貸金業者に 10 億円以上の資本金要件を課すノンバンク社債法を廃止する。報告は今後、金融審議会総会などに報告される"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-17-coinpost-boe-stablecoin",
+      "url": "https://coinpost.jp/?p=752462",
+      "title": "英中銀、ポンド建てステーブルコイン規則を最終化 発行上限約8.3兆円",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-16T16:00:43+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin",
+        "crypto-regulation"
+      ],
+      "score": 70,
+      "why": "ステーブルコイン規制の公式ルール（英中銀）",
+      "read_min": 4,
+      "tldr": "英中銀（BoE）が 15 日、ポンド建てのシステミック・ステーブルコインの最終規則を公表した。1 銘柄 400 億ポンドの発行上限を暫定で維持し、裏付け資産の 30% 以上を無利息の中銀預金で持つことを求める。",
+      "points": [
+        "残りは残存 6 か月以内の英国債で運用可能（最大 70%）。当初案の中銀預金 40% から 30% に引き下げた",
+        "立ち上げ時にシステミック認定された発行体は当初最大 95% を国債で保有でき、規模に応じて 70% まで下げる。償還は請求から 24 時間以内",
+        "正式な制定は政府の立法後。BoE は 2027 年に監督方針の最終版、2028 年に DLT ガイダンスを公表する予定"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-17-nikkei-n225-close-1216",
+      "url": "https://nikkei.com/article/DGXZQOUB160JHTW6A211C2000000",
+      "title": "日経平均終値165円安 やまぬNVIDIA不安、AI関連買い戻し鈍く",
+      "source": "nikkei.com",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "nvidia"
+      ],
+      "score": 80,
+      "why": "matched: 日本株の市況（前営業日の終値）",
+      "read_min": null,
+      "tldr": "12 月 16 日の日経平均は前日比 165.10 円安の 5 万 8033.11 円で 2 日続落した。見出しでは NVIDIA を巡る不安が続き、AI 関連の買い戻しが鈍かったとしている（本文は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-diamond-boj-2pct-scenario",
+      "url": "https://diamond.jp/articles/-/406026",
+      "title": "日銀利上げ継続シナリオ「27年央に金利2％」阻むリスクを総点検、警戒すべきAI市場の急変 - 日銀 早耳深掘",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-17T04:13:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "score": 85,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "日銀は 12 月の利上げ後も 3 か月に 1 回程度のペースで利上げを続け、政策金利は 2027 年央に 2% に達するとの見方を示し、それを阻むリスクとして AI 市場の急変を挙げる分析記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-diamond-asset-managers",
+      "url": "https://diamond.jp/articles/-/406075",
+      "title": "野村・大和・三菱UFJ・三井住友トラスト…資産運用10社の「稼ぐ力」を徹底比較！新NISAと株高の追い風でも埋まらない、世界との“絶対格差” - アセットマネジメント 巨額マネー運用の新序列",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-17T04:53:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "new-nisa",
+        "index-fund"
+      ],
+      "score": 76,
+      "why": "matched: nisa",
+      "read_min": null,
+      "tldr": "新 NISA と株高を追い風に運用資産を伸ばす国内主要 10 社の資産運用会社について、収益力のランキングや世界大手との比較から構造的な課題を探る特集。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-investing-db-dollar-view",
+      "url": "https://jp.investing.com/news/forex-news/article-93CH-1792203",
+      "title": "ドイツ銀行、2027年強気見通しの中で短期的なドル下落を予想",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-17T04:54:07+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx"
+      ],
+      "score": 66,
+      "why": "matched: 為替",
+      "read_min": null,
+      "tldr": "ドイツ銀行が 2027 年に強気の見通しを示す一方、短期的にはドルの下落を予想していると Investing.com が伝えた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-fsa-regional-banks-sep",
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/20261215/20261215.html",
+      "title": "地域銀行の令和８年９月期決算の概要について公表しました。",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-16T00:00:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "fsa",
+        "regional-banks"
+      ],
+      "score": 58,
+      "why": "金融庁の公式発表",
+      "read_min": null,
+      "tldr": "金融庁が地域銀行の令和 8 年 9 月期決算の概要を公表した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-coinpost-btc-puell",
+      "url": "https://coinpost.jp/?p=752488",
+      "title": "ビットコインのマイナー赤字示すプエル倍数0.6、底値形成か＝アナリスト",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-16T22:00:30+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-mining"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "CryptoQuant のアナリストが、ビットコインのマイナー収益指標「プエル倍数」が 0.6 に下がったと指摘した。過去 2 回は 2 月と 6 月の目先の安値と重なったが、相場の勢いが続くかは判断できないとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-coinpost-dormant-btc-moves",
+      "url": "https://coinpost.jp/?p=752335",
+      "title": "15年以上休眠のビットコイン、30日間で1600億円相当分が移動 量子コンピュータ対策か",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-16T08:15:18+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 68,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "Galaxy Research によると、14 日までの 30 日間に 15 年以上動いていなかった 2 万 3,100 BTC が移動し、従来記録の約 10 倍になった。量子コンピュータへの備えとの観測がある。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-coinpost-metaplanet-deposit",
+      "url": "https://coinpost.jp/?p=752376",
+      "title": "メタプラネット関連ウォレット、コインベースへ8410ビットコイン入金＝分析",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-16T09:59:38+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-treasury",
+        "bitcoin"
+      ],
+      "score": 64,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "分析会社によると、メタプラネット関連ウォレットが 15 日に Coinbase Prime へ 8,410 BTC を入金した。12 月 3 日以降の純入金は保有量の約 52% に当たるが、同社は売却を開示していない。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-coinpost-ledger-rng",
+      "url": "https://coinpost.jp/?p=752460",
+      "title": "レジャー、秘密鍵漏洩の恐れは乱数の偏りが原因と報告 修正版OSは公開済み",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-16T17:00:30+09:00",
+      "category": "crypto",
+      "keywords": [
+        "wallet",
+        "random-number"
+      ],
+      "score": 60,
+      "why": "暗号資産ウォレットの重大な不具合",
+      "read_min": null,
+      "tldr": "ハードウェアウォレットの Ledger が、秘密鍵が漏洩する恐れがあった問題の技術レポートを公開した。Ledger OS の乱数関数の偏りが原因で、12 日に修正版を公開済み。更新前に署名したアドレスには資金の移動を求めている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-coinpost-wisdomtree-token-etf",
+      "url": "https://coinpost.jp/?p=752336",
+      "title": "ウィズダムツリー、ETFをトークンで発行・売買へ 米SECは取り締まらない見解",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-16T07:15:20+09:00",
+      "category": "funds",
+      "keywords": [
+        "tokenization",
+        "etf",
+        "sec"
+      ],
+      "score": 58,
+      "why": "ETF のトークン化（米 SEC の見解）",
+      "read_min": null,
+      "tldr": "米 SEC の投資運用局スタッフが、WisdomTree の ETF 株式をブロックチェーン上のトークンで発行・売買しても執行措置を勧告しないとするノーアクションレターを出した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-17-suumo-support-housing",
+      "url": "https://suumo.jp/journal/2026/12/16/220983/",
+      "title": "入居後も見守りが付く新制度「居住サポート住宅」はなぜ増えない？ 全国登録は700戸弱、第1号のNPOが語る支援費の壁 北九州市・抱樸",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-16T07:00:39+09:00",
+      "category": "realestate",
+      "keywords": [
+        "housing"
+      ],
+      "score": 45,
+      "why": "不動産（住宅政策）",
+      "read_min": null,
+      "tldr": "入居後の見守りが付く新制度「居住サポート住宅」の全国登録は 700 戸弱にとどまり、第 1 号の NPO が支援費の壁を語った記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@comma_ai",
+      "url": "https://x.com/comma_ai/status/2132996257165779051",
+      "text": "comma が openpilot 1.0 を発表。初公開から 10 年でベータを卒業し、ハンズフリー、赤信号・一時停止への対応などをうたう。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "self-driving",
+        "oss"
+      ],
+      "posted_at": "2026-12-16T09:28:31+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@sysxplore",
+      "url": "https://x.com/sysxplore/status/2132940412012868046",
+      "text": "openpilot 1.0 が初のアルファから 10 年で公開され、対応車では赤信号で自動停止するようになったと紹介。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "self-driving"
+      ],
+      "posted_at": "2026-12-16T05:46:36+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50913048",
+      "text": "『We call upon Congress to protect open source and open-weight A.I.』のスレッド。382 件のコメント",
+      "metrics": "▲ 1,132  ✉ 382",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-regulation"
+      ],
+      "posted_at": "2026-12-16T09:36:57+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50911482",
+      "text": "『Gemini Decision 2』のスレッド。175 件のコメント",
+      "metrics": "▲ 599  ✉ 175",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "google",
+        "llm"
+      ],
+      "posted_at": "2026-12-16T07:07:20+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@nikkei",
+      "url": "https://x.com/nikkei/status/2130901177164255548",
+      "text": "日経電子版が「日銀 12 月利上げ 1.5% へ、27 年も引き上げ継続」と特報。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": "2026-12-10T14:43:25+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50916849",
+      "text": "『North Korea behind 83% of global crypto theft in 2026, report says』のスレッド。208 件のコメント",
+      "metrics": "▲ 306  ✉ 208",
+      "heat": 77,
+      "category": "crypto",
+      "keywords": [
+        "exchange-hack"
+      ],
+      "posted_at": "2026-12-16T18:09:48+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-17",
+      "title": "kubernetes v1.38.0",
+      "repo": "kubernetes/kubernetes",
+      "url": "https://github.com/kubernetes/kubernetes/releases/tag/v1.38.0",
+      "kind": "release",
+      "note": "git タグの差分で検出したマイナーリリース。変更内容は未確認",
+      "category": "cloud"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "uv 0.13.16",
+      "repo": "astral-sh/uv",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.13.16",
+      "kind": "release",
+      "note": "git タグの差分で検出したパッチリリース",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "Patroni 5.0.0",
+      "repo": null,
+      "url": "https://www.postgresql.org/about/news/patroni-500-released-3494/",
+      "kind": "release",
+      "note": "PostgreSQL の高可用性ツールのメジャーリリース。サイトを意識したクラスタ管理などを追加（postgresql.org のお知らせ要約より）",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-17",
+      "title": "日銀 金融政策決定会合（12 月 17〜18 日）",
+      "repo": null,
+      "url": "https://x.com/nikkei/status/2130901177164255548",
+      "kind": "event",
+      "note": "政策金利を 1.25% から 1.5% 程度へ引き上げる公算と複数の報道（決定前）。結果は 18 日に公表予定",
+      "category": "macro"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "金融審議会「成長企業への資金供給の在り方等に関する WG」報告",
+      "repo": null,
+      "url": "https://www.fsa.go.jp/singi/singi_kinyu/tosin/20261215.html",
+      "kind": "policy",
+      "note": "事業者向け貸付けの貸金業規制の柔軟化とノンバンク社債法の廃止を提言。今後、金融審議会総会などに報告",
+      "category": "stocks"
+    }
+  ]
+}
