@@ -1,0 +1,833 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T05:45:00+09:00",
+  "stats": {
+    "collected": 246,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 50,
+      "tech_blog": 89,
+      "news": 100,
+      "official": 7
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "海賊版ライブラリ Anna's Archive が法執行とみられる措置でサーバーを失い「おそらく終わり」と告知（HN 3,800 pt 超）。カナダでは合法的傍受法案 C-22 の成立を受け、VPN の Windscribe が国外移転を表明した。",
+      "keywords": [
+        "web-archiving",
+        "privacy",
+        "surveillance"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Google がサイバー防御専用モデル Gemini Titanium を承認済み組織に限定提供。HN では同僚の Claude 出力の丸投げを嫌う投稿が 1,700 pt を集めた。",
+      "keywords": [
+        "google",
+        "ai-security",
+        "ai-slop"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "Linux カーネル v4.20 以降の kTLS に root 取得可能な脆弱性 Dirty Wrap（CVE-2026-145930）。公開エクスプロイトがあり、12 月 14 日の安定版で修正済み。",
+      "keywords": [
+        "linux",
+        "vulnerability-management"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "日銀の資金循環統計で 9 月末の家計金融資産は 2,522 兆円（前年比 +8.8%）。投信 +26.5%・株式等 +37.4% に対し現預金は横ばい。日銀会合の結果は 18 日に公表予定で、1.5% への利上げ観測が報じられている。",
+      "keywords": [
+        "boj-statistics",
+        "fund-flows",
+        "boj-rate-hike"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "クリプトクアント CEO が量子攻撃の最大損失を約 200 万 BTC と試算。取引所の移管で公開鍵が露出した BTC は減少している。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-18-hn-annas-archive",
+      "url": "https://annas-archive.gl/",
+      "title": "The end of Anna's Archive",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T03:58:40+09:00",
+      "category": "sec",
+      "keywords": [
+        "web-archiving",
+        "digital-ownership",
+        "licensing"
+      ],
+      "score": 100,
+      "why": "HN 3821 pt",
+      "read_min": 3,
+      "tldr": "海賊版書籍・論文の検索サイト Anna's Archive が、法執行とみられる措置でサーバーから締め出されたと告知し「おそらく終わりになる」と表明した。措置の主体や内容は明らかにしていない。",
+      "points": [
+        "データの大半はボランティアと少数の企業がバックアップしているとし、長期保存の方法を検討するとした（トレント等の扱いは未記載）",
+        "寄付金にもほぼアクセスできなくなり返金はしないが、再開できれば既存の会員資格は尊重するとしている",
+        "今後の公式連絡は PGP 署名付きで行うとし、署名のない「Anna's Archive」を名乗る者は詐欺だと警告。HN では 1,000 件超のコメントで分散保存（IPFS・BitTorrent v2）や AI 学習との関係が議論された"
+      ],
+      "code": null,
+      "signal": "B! 3 · ▲ 3821",
+      "pick": true
+    },
+    {
+      "id": "2026-12-18-hn-canada-c22",
+      "url": "https://news.ycombinator.com/item?id=50927980",
+      "title": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T08:44:46+09:00",
+      "category": "sec",
+      "keywords": [
+        "privacy",
+        "surveillance",
+        "cryptography"
+      ],
+      "score": 100,
+      "why": "HN 2401 pt・関連 3 スレッドが上位",
+      "read_min": 5,
+      "tldr": "カナダで「合法的傍受（lawful access）」法案 C-22 が成立したとする HN の投稿が 2,400 pt 超。VPN の Windscribe が「識別用メタデータの記録には従わない」としてカナダを離れると表明し、関連スレッドも上位に並んだ。",
+      "points": [
+        "投稿は人権団体 CCLA の説明を引き、メッセージアプリや端末などのサービスに裁判所の令状なしで監視機能の組み込みを命じられ、利用データを最大 6 か月保持させうると要約している",
+        "Windscribe 以外の撤退企業名は投稿中にない。法案は 2026 年 3 月に提出され、上下院を通過したとしている",
+        "コメントでは報道の少なさ、請願の実効性（2013 年の C-30 撤回の例）、エンドツーエンド暗号やセルフホストでの回避可能性などが議論された"
+      ],
+      "code": null,
+      "signal": "▲ 2401",
+      "pick": true
+    },
+    {
+      "id": "2026-12-18-hn-claude-output",
+      "url": "https://news.ycombinator.com/item?id=50927814",
+      "title": "I don't want your Claude output",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T08:28:40+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-slop",
+        "claude",
+        "ai-adoption"
+      ],
+      "score": 100,
+      "why": "HN 1766 pt",
+      "read_min": 4,
+      "tldr": "同僚が Claude の長い出力をそのまま会話に流し込み、検証まで求めてくることへの不満を書いた短い Ask/Tell HN 投稿が 1,700 pt 超を集めた。コメントは職場での生成 AI 利用のマナーや評価をめぐって 780 件以上に広がった。",
+      "points": [
+        "投稿者は「1 回プロンプトを書いたことは専門性ではない」とし、説明できない AI 出力で議論に参加すべきでないと主張",
+        "コメントでは Slack に AI エージェントを接続してメンションに自動応答させる例や、管理職が「Claude で要約すればいい」と取り合わない例が挙がった",
+        "AI 生成コードが技術的負債を増やすか、検索・要約に役立つかなど、擁護と批判の両論が出ている"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 1766",
+      "pick": true
+    },
+    {
+      "id": "2026-12-18-hn-own-your-phone",
+      "url": "https://www.ownyourphone.org/",
+      "title": "Own Your Phone",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T04:58:25+09:00",
+      "category": "sec",
+      "keywords": [
+        "android",
+        "digital-ownership",
+        "mobile-app"
+      ],
+      "score": 100,
+      "why": "HN 1674 pt",
+      "read_min": 5,
+      "tldr": "スマートフォンの所有者がブートローダーを解除・再ロックでき、独自 OS でも銀行・行政アプリが使えるよう法的保護を求めるキャンペーン「Own Your Phone」。EU の欧州市民イニシアチブとして拘束力のある立法を目指している。",
+      "points": [
+        "要求は、カスタム鍵でのブートローダーのロック解除・再ロックの無条件許可、Play Integrity のような閉じたハードウェア認証（アテステーション）の禁止、ベンダーに依存しない修理・保守の保証",
+        "銀行・公共サービス・本人確認アプリが非純正 OS を締め出していること、ロックされたブートローダーと計画的陳腐化を問題としている",
+        "賛同団体として KDE Eco、Murena、/e/ Foundation、Repair Café などを挙げている"
+      ],
+      "code": null,
+      "signal": "▲ 1674",
+      "pick": true
+    },
+    {
+      "id": "2026-12-18-google-gemini-titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "title": "Gemini Titanium",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T01:03:28+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "ai-security",
+        "vulnerability-management"
+      ],
+      "score": 90,
+      "why": "HN 735 pt",
+      "read_min": 6,
+      "tldr": "Google がサイバー防御向けのフロンティアモデル「Gemini Titanium」を発表した。審査を強化した「Fairwind Beacon」枠の承認済み組織（重要インフラ事業者など）に限って提供する。",
+      "points": [
+        "脆弱性発見・エクスプロイト・ペネトレーションテスト・パッチ作成・マルウェア解析・セキュリティ運用・AI レッドチーミングの 7 領域を対象とする",
+        "Google の発表値では SEC-bench Pro で pass@1 92.2%、ExploitBench PLUS で Chrome の任意コード実行成功 63.5%、間接プロンプトインジェクションの攻撃成功率は 0.3%（前モデル 2.3%）",
+        "API 料金は入力 100 万トークンあたり 6 ドル・出力 30 ドル。先行利用した 5 つの研究グループが 48 時間で 100 件超のゼロデイを報告し、責任ある開示を進めている"
+      ],
+      "code": null,
+      "signal": "B! 3 · ▲ 735",
+      "pick": true
+    },
+    {
+      "id": "2026-12-18-oss-sec-dirty-wrap",
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "title": "Linux privilege escalation on every kernel from v4.20",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T09:04:32+09:00",
+      "category": "sec",
+      "keywords": [
+        "linux",
+        "vulnerability-management",
+        "zero-day"
+      ],
+      "score": 88,
+      "why": "HN 618 pt",
+      "read_min": 6,
+      "tldr": "Linux カーネルの kTLS に、一般ユーザーが読み取り専用ファイルのページキャッシュを書き換えて root を取れる権限昇格の脆弱性 CVE-2026-145930（Dirty Wrap）が公開された。v4.20 以降が対象で、12 月 14 日に 6.1.195・6.6.165・6.12.122・6.18.68・7.3.9 で修正済み、公開エクスプロイトあり。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 618",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-reuters-google-ftc",
+      "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+      "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T00:54:59+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "ai-regulation",
+        "antitrust"
+      ],
+      "score": 88,
+      "why": "HN 616 pt",
+      "read_min": null,
+      "tldr": "ロイターの見出しによると、Google が FTC との和解で 10 億ドルを支払い、学校が検索の「AI モード」を無効化できるようにする。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 616",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-opencode-rune",
+      "url": "https://opencode.ai/changelog/v2.6.0",
+      "title": "Goodbye Electron: Native desktop and web on Rune",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-18T00:01:06+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "desktop-app"
+      ],
+      "score": 88,
+      "why": "HN 633 pt",
+      "read_min": null,
+      "tldr": "opencode v2.6.0 の変更履歴。見出しでは Electron をやめ、独自の「Rune」でネイティブのデスクトップ版と Web 版を提供するとしている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 633",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-hn-opus-safeguards",
+      "url": "https://news.ycombinator.com/item?id=50933107",
+      "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T18:18:12+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-safety",
+        "local-llm"
+      ],
+      "score": 88,
+      "why": "HN 623 pt",
+      "read_min": null,
+      "tldr": "Huawei 製 GPU やローカルモデルについて質問すると Opus 5.5 のセーフガードが作動するという報告スレッド。約 300 件のコメントが付いた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 623",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-dbg-ios-camera",
+      "url": "https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/",
+      "title": "Tapping Don't Allow did not stop an app from accessing camera in iOS",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T04:19:40+09:00",
+      "category": "sec",
+      "keywords": [
+        "apple",
+        "privacy",
+        "security-research"
+      ],
+      "score": 87,
+      "why": "HN 565 pt",
+      "read_min": null,
+      "tldr": "iOS でカメラ許可に「許可しない」を選んでもアプリがカメラにアクセスできた問題（CVE-2026-86990）の解説記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 565",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-radaibench-radiology",
+      "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+      "title": "Are radiologists out of a job? I tested 8 AI models to find out",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-16T20:02:32+09:00",
+      "category": "ai",
+      "keywords": [
+        "medical-ai",
+        "benchmark"
+      ],
+      "score": 87,
+      "why": "HN 576 pt",
+      "read_min": null,
+      "tldr": "8 つの AI モデルを実際の CT レポートで試し、放射線科のベンチマークで高い点が出ても実データでは崩れることを論じた記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 576",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-allstate-ai-attacks",
+      "url": "https://www.allstate.com/serviceupdate",
+      "title": "Allstate has been attacked almost continuously by AI tools",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T01:22:03+09:00",
+      "category": "sec",
+      "keywords": [
+        "ai-security",
+        "system-outage"
+      ],
+      "score": 86,
+      "why": "HN 547 pt",
+      "read_min": null,
+      "tldr": "米保険大手 Allstate のサービス状況ページ。AI ツールによるほぼ継続的な攻撃を受けているとする告知が HN で話題になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 547",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-redis-breach",
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T03:45:47+09:00",
+      "category": "be",
+      "keywords": [
+        "security-incident",
+        "data-breach"
+      ],
+      "score": 83,
+      "why": "HN 418 pt",
+      "read_min": null,
+      "tldr": "Redis が開発系システムのセキュリティインシデントを公表。HN の見出しでは 26 の顧客データベースのバックアップ計 8.4 MB が持ち出されたとしている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 418",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-digital-go-ai-guidebook",
+      "url": "https://www.digital.go.jp/press/f6c7d91a-85ac-48ce-b5d8-c6dbb2495c79",
+      "title": "AIを活用した政府情報システム開発の実践的な指針「AI駆動開発実践ガイドブック」を公表します｜デジタル庁",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-17T13:05:40+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "government",
+        "software-design"
+      ],
+      "score": 82,
+      "why": "はてブ 297",
+      "read_min": null,
+      "tldr": "デジタル庁が、AI を活用した政府情報システム開発の実践的な指針「AI駆動開発実践ガイドブック」を公表した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 297",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-php-critical-security",
+      "url": "https://www.php.net/archive/2026.php",
+      "title": "Upcoming Critical PHP Security Release",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-17T04:56:01+09:00",
+      "category": "sec",
+      "keywords": [
+        "php",
+        "rce"
+      ],
+      "score": 81,
+      "why": "B! 117 · HN 369 pt・関連 CVE も上位",
+      "read_min": null,
+      "tldr": "PHP 公式が重大なセキュリティリリースを予告した。関連して、レガシー文字コードでシェルエスケープを回避できるコマンドインジェクション CVE-2026-128988 のアドバイザリも HN に上がっている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 117 · ▲ 369",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-boj-flow-of-funds",
+      "url": "http://www.boj.or.jp/statistics/sj/sj.htm",
+      "title": "資金循環統計（速報）（2026年第3四半期）",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-17T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-statistics",
+        "fund-flows",
+        "new-nisa"
+      ],
+      "score": 88,
+      "why": "日銀の公式発表・matched: nisa, インデックス",
+      "read_min": 5,
+      "tldr": "日銀の 2026 年 7〜9 月期の資金循環統計（速報）で、9 月末の家計金融資産は 2,522 兆円と前年比 8.8% 増えた。株式等（+37.4%）と投資信託（+26.5%）の伸びが大きく、現金・預金は横ばいだった。",
+      "points": [
+        "家計金融資産 2,522 兆円の内訳は、現金・預金 1,122 兆円（構成比 44.5%、前年比 ±0.0%）、株式等 493 兆円（19.5%）、投資信託 194 兆円（7.7%）",
+        "投資信託は前年比 +26.5%、株式等は +37.4%、債務証券は +19.8% と、価格上昇と資金流入でリスク資産の比率が高まった",
+        "現金・預金の前年比は 6 月末の +0.5% からほぼゼロに鈍化した（参考図表 図表 3-1 より）"
+      ],
+      "code": null,
+      "signal": "B! 4",
+      "pick": true
+    },
+    {
+      "id": "2026-12-18-coinpost-quantum-2m-btc",
+      "url": "https://coinpost.jp/?p=752661",
+      "title": "クリプトクアントCEO、量子攻撃の最大損失を約200万ビットコインと試算",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-17T23:30:00+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "on-chain"
+      ],
+      "score": 85,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "クリプトクアントの CEO が、量子コンピュータによる攻撃で失われうるビットコインは最悪でも約 200 万 BTC（供給量の約 10%）と試算した。取引所が資産を未使用アドレスへ移しており、公開鍵が露出した BTC は減っている。",
+      "points": [
+        "200 万 BTC にはサトシ・ナカモトの初期採掘分とされるコインや、10 年以上動いていない紛失とみられるコインが含まれる",
+        "公開鍵が露出した残り約 400 万 BTC は、現行暗号が破られる「Q-Day」より前に新アドレスへ移せるとの見方。2 月の別試算では約 689 万 BTC が理論上のリスクにさらされるとしていた",
+        "バイナンスなどが未使用の SegWit アドレスへ移管し、グラスノードのデータでは公開鍵露出の BTC が 12 月 2〜11 日に約 59 万 BTC 減り、供給比は約 36% から約 33% に下がった"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-18-coinpost-mining-cost",
+      "url": "https://coinpost.jp/?p=752590",
+      "title": "半減期後のビットコイン採掘コスト、現難易度なら12.4万ドル 現価格の約3倍",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-17T15:00:14+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-mining"
+      ],
+      "score": 78,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "クリプトクアントの CEO が、現在の採掘難易度が続けば 2028 年 4 月の半減期後に 1 BTC あたりの採掘コストが 6.2 万ドルから 12.4 万ドルに倍増すると試算した。投稿時点の価格約 4.3 万ドルの約 2.9 倍にあたる。",
+      "points": [
+        "根拠は半減期でブロック報酬が 3.125 BTC から 1.5625 BTC に半減すること",
+        "価格がこの水準まで上がらなければ、マイナーは採算割れの計算になる",
+        "同 CEO は同じ 17 日に量子攻撃の最大損失の試算も示している"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-18-coinpost-exposed-pubkey",
+      "url": "https://coinpost.jp/?p=752535",
+      "title": "公開鍵が露出したビットコイン、約92万BTC減少 バイナンスなどが未使用アドレスへ移動＝クリプトクアント",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-17T10:00:37+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 60,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "クリプトクアントによると、量子対策を背景に公開鍵が見えるビットコインが 12 月 3 日のピークから約 92 万 BTC 減った。バイナンスなどが未使用アドレスへ移している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-coinbase-ishares-tokens",
+      "url": "https://coinpost.jp/?p=752576",
+      "title": "コインベース、ブラックロックETF11銘柄を参照するトークンを提供開始",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-17T15:30:17+09:00",
+      "category": "crypto",
+      "keywords": [
+        "tokenization",
+        "crypto-exchange",
+        "etf"
+      ],
+      "score": 50,
+      "why": "matched: 米国株（ETF）",
+      "read_min": null,
+      "tldr": "コインベースがトークン化株式サービスに、ブラックロックの iShares ETF 11 銘柄を参照するトークンを追加した。ビットコインや米国債、金銀などが含まれる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-morningstar-fund-flows",
+      "url": "https://global.morningstar.com/ja/funds/japan-asset-flows-updatenovember-2026",
+      "title": "【投信資金フロー動向】: 2026年11月",
+      "source": "money",
+      "source_group": "news",
+      "published_at": null,
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "index-fund",
+        "new-nisa"
+      ],
+      "score": 80,
+      "why": "matched: インデックス, nisa",
+      "read_min": null,
+      "tldr": "モーニングスターによる 2026 年 11 月の国内公募投信の資金フロー集計。本文は取得できず、見出しと検索結果のみ確認。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-diamond-smtam-nisa",
+      "url": "https://diamond.jp/articles/-/406184",
+      "title": "三井住友トラスト・アセマネの小林社長が「運用残高より気にしている」こととは？新NISAの追い風があっても収益確保は「なかなかシビア」 - アセットマネジメント 巨額マネー運用の新序列",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-18T04:35:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "new-nisa",
+        "index-fund",
+        "asset-management"
+      ],
+      "score": 70,
+      "why": "matched: nisa",
+      "read_min": null,
+      "tldr": "三井住友トラスト・アセットマネジメントの社長インタビュー。低コストのパッシブ運用が潮流となるなか、新 NISA の追い風があっても運用会社の収益確保は厳しいと語る。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-diamond-dollar-ai",
+      "url": "https://diamond.jp/articles/-/406189",
+      "title": "ドル、AIブームを追い風に強気相場へ - WSJ PickUp",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-18T04:10:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "ai-economy"
+      ],
+      "score": 65,
+      "why": "matched: 為替",
+      "read_min": null,
+      "tldr": "WSJ の転載記事。ドルはほぼ 2 年ぶりの高水準にあり、AI ブームを背景に「チップ（半導体）ダラー」といった言葉も出ている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-nhk-tax-revenue",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261217de92987",
+      "title": "今年度の国の税収 初めて90兆円を超える見通し | NHKニュース",
+      "source": "money",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-17T13:57:57+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal"
+      ],
+      "score": 55,
+      "why": "はてブ 153・国の財政",
+      "read_min": null,
+      "tldr": "今年度の国の税収が当初見込みを上回り、初めて 90 兆円を超える見通しになった。法人税に加え所得税・消費税も伸びた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 153",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-nikkei-tokyo-corp-tax",
+      "url": "https://www.nikkei.com/article/DGXZQOUA16AX20W6A211C2000000/",
+      "title": "東京都の法人事業税、4800億円を地方に配分 政府・与党方針 - 日本経済新聞",
+      "source": "money",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-17T12:57:14+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal",
+        "tax"
+      ],
+      "score": 50,
+      "why": "はてブ 225・税制改正",
+      "read_min": null,
+      "tldr": "政府・与党は 2027 年度税制改正で、東京都の法人事業税を地方に再配分する割合を 3 割程度から 52% に引き上げる方針。都から約 4,800 億円を追加で地方に配分する。",
+      "points": [],
+      "code": null,
+      "signal": "B! 225",
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-toyokeizai-2027-stocks",
+      "url": "https://toyokeizai.net/articles/-/967921?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "【2027年の株式市場】AIバブル「崩壊」の行き着く先／エヌビディアがもう「取り戻せないもの」／オープンAIの価値は「ゼロに」？ ／「夢見る自転車操業」の終焉／ファン氏は今後もトランプ追及材料に | ビジネス | 東洋経済オンライン",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-17T19:00:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "ai-economy",
+        "nvidia"
+      ],
+      "score": 55,
+      "why": "matched: 米国株",
+      "read_min": null,
+      "tldr": "東洋経済の 2027 年展望記事。AI バブル「崩壊」の行き着く先や、エヌビディア・OpenAI を取り巻く論点を取り上げている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-diamond-tax-saving-realestate",
+      "url": "https://diamond.jp/articles/-/406149",
+      "title": "年末は「節税商品の駆け込み営業」に要注意！不動産小口化商品から地方アパート投資、コインランドリーまで…「ほぼ効果なし」の商品に踊った富裕層の末路 - 富裕層必見！ 資産防衛＆節税術",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-18T04:10:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-investment",
+        "tax"
+      ],
+      "score": 50,
+      "why": "不動産（税制改正）",
+      "read_min": null,
+      "tldr": "来年度の税制改正で貸付用不動産と不動産小口化商品を使った節税がふさがれるのを前に、駆け込みを狙う節税商品の営業が盛んになっているとし、冷静な判断を促す記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-fsa-fsb-nbfi",
+      "url": "https://www.fsa.go.jp/inter/fsf/20261216/20261216.html",
+      "title": "国際関係,金融安定理事会による「2026年ノンバンク金融仲介に係るグローバル・モニタリングレポート」について公表しました。",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-17T02:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fsa",
+        "financial-stability"
+      ],
+      "score": 45,
+      "why": "金融庁の公式発表",
+      "read_min": null,
+      "tldr": "金融庁が、金融安定理事会（FSB）の「2026 年ノンバンク金融仲介に係るグローバル・モニタリングレポート」の公表を案内した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-18-diamond-turkey-stocks",
+      "url": "https://diamond.jp/articles/-/406133",
+      "title": "「トルコ株式市場」広がる混乱、新興国市場から“格下げ”も？リラ安とインフレ再燃懸念で狭まる追加利下げ余地 - 西濵徹の新興国スコープ",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-18T04:13:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "emerging-markets",
+        "inflation"
+      ],
+      "score": 40,
+      "why": "新興国市場",
+      "read_min": null,
+      "tldr": "トルコの株式市場が投資信託の流動性問題を発端に混乱し、MSCI による新興国市場からの分類変更も懸念されるとの解説。リラ安とインフレ再燃の懸念から追加利下げの余地は狭まっているとする。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@IntCyberDigest",
+      "url": "https://x.com/IntCyberDigest/status/2133301514907324482",
+      "text": "Anna's Archive が法執行とみられる措置でサーバーから締め出され「おそらく終わり」と告知したと速報。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "web-archiving"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@CityNewsTO",
+      "url": "https://x.com/CityNewsTO/status/2133382165031485922",
+      "text": "Windscribe が「合法的傍受」法案 C-22 の成立を受けてカナダを離れると報道。NordVPN や Signal も撤退を示唆していたと伝える。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "privacy",
+        "surveillance"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@GoogleAI",
+      "url": "https://x.com/GoogleAI/status/2133231268032651678",
+      "text": "Google がサイバー防御向けのフロンティアモデル Gemini Titanium を発表し、一部の防御側組織への提供を始めたと告知。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "google",
+        "ai-security"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50928210",
+      "text": "『Linux privilege escalation on every kernel from v4.20』のスレッド。261 件のコメント",
+      "metrics": "▲ 618  ✉ 261",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "linux"
+      ],
+      "posted_at": "2026-12-17T09:04:32+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@ReutersJapan",
+      "url": "https://x.com/ReutersJapan/status/2129849064485253495",
+      "text": "日銀が 12 月会合で政策金利を 1.5% へ引き上げる公算で、政府も容認姿勢と関係筋の話として報道。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@kobeshinbun",
+      "url": "https://x.com/kobeshinbun/status/2129471564722971021",
+      "text": "日銀が 17・18 日の会合で政策金利を 1.25% 程度から 1.5% 程度に引き上げる方針を政府に伝えたと報道。年 3 回の利上げは 37 年ぶり。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "posted_at": null
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-18",
+      "title": "uv 0.13.17",
+      "repo": "astral-sh/uv",
+      "url": "https://github.com/astral-sh/uv/releases/tag/0.13.17",
+      "kind": "release",
+      "note": "git タグの差分で検出したパッチリリース",
+      "category": "be"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Linux stable 6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 / 7.3.9",
+      "repo": null,
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "kind": "release",
+      "note": "kTLS の権限昇格 CVE-2026-145930（Dirty Wrap）の修正を含む安定版（oss-security の告知より）",
+      "category": "sec"
+    },
+    {
+      "date": "2026-12-18",
+      "title": "日銀 金融政策決定会合 結果公表（12 月 17〜18 日会合）",
+      "repo": null,
+      "url": "https://x.com/ReutersJapan/status/2129849064485253495",
+      "kind": "event",
+      "note": "政策金利を 1.25% 程度から 1.5% 程度へ引き上げる公算と複数の報道（決定前）。結果と総裁会見は 18 日",
+      "category": "macro"
+    }
+  ]
+}
