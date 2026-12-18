@@ -1,0 +1,838 @@
+{
+ "date": "2026-12-19",
+ "generated_at": "2026-12-19T05:40:00+09:00",
+ "stats": {
+  "collected": 232,
+  "sources_ok": 25,
+  "sources_total": 26,
+  "by_group": {
+   "hackernews": 50,
+   "tech_blog": 75,
+   "news": 99,
+   "official": 8
+  },
+  "failed_sources": [
+   "coindesk_jp"
+  ]
+ },
+ "digest": [
+  {
+   "category": "macro",
+   "text": "日銀が政策金利を 1.25% 程度から 1.5% 程度へ引き上げ（賛成 7・反対 2、21 日から適用）。年 3 回の利上げは 1989 年以来と報じられ、声明は今後も利上げを続ける方針を示した。日経平均は 716 円高の 6 万 482 円で 6 万円台を回復。",
+   "keywords": [
+    "boj-rate-hike",
+    "nikkei225"
+   ]
+  },
+  {
+   "category": "ai",
+   "text": "Mistral が NVIDIA と共同開発したオープンウェイトの Mistral 5 Nano／Flash をプレビュー公開（HN 1,625 pt）。Anthropic は Claude エージェントが公開データから見つけた生物学の未検証仮説カタログ「Claude Conjectures」と最大 1 億ドルの検証助成を発表した。",
+   "keywords": [
+    "open-weight",
+    "anthropic",
+    "ai-research"
+   ]
+  },
+  {
+   "category": "sec",
+   "text": "カナダの合法的傍受法案 C-22 が成立に向かい、メタデータ最長 6 か月保存や秘密の監視命令に批判（HN 1,613 pt）。Keycloak の認証バイパスと PHP のコマンドインジェクションの CVE も公開された。",
+   "keywords": [
+    "surveillance",
+    "privacy",
+    "vulnerability-management"
+   ]
+  },
+  {
+   "category": "crypto",
+   "text": "2027 年度税制改正大綱で信託型ステーブルコインの法定調書が不要に。Chainalysis は 2026 年の暗号資産盗難額を過去最高の 100 億ドル超と集計した。",
+   "keywords": [
+    "crypto-tax",
+    "stablecoin",
+    "exchange-hack"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-19-hn-mistral-5",
+   "url": "https://mistral.ai/news/mistral-5/",
+   "title": "Mistral 5 Nano and Flash",
+   "source": "mistral.ai",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T03:33:57+09:00",
+   "category": "ai",
+   "keywords": [
+    "open-weight",
+    "llm",
+    "nvidia",
+    "benchmark"
+   ],
+   "score": 100,
+   "why": "HN 1625 pt",
+   "read_min": 6,
+   "tldr": "Mistral が NVIDIA の Nemotron チームと共同開発したオープンウェイトモデル Mistral 5 Nano（総 95B・アクティブ 7B の MoE）と Flash（総 422B・アクティブ 24B）をプレビュー公開した。重みは Hugging Face、API は Mistral・OpenRouter で提供する。",
+   "points": [
+    "ライセンスは改変 MIT の「Mistral Ecosystem Open-Weight 5」。大きな収益を上げるホスティング事業者・大企業以外は無償で使える",
+    "API 価格は 100 万トークンあたり Flash が入力 $0.21／出力 $0.60、Nano が $0.105／$0.30。Nano は Hopper GPU 1 枚で動くとしている",
+    "Artificial Analysis Intelligence Index は Flash 40.4・Nano 35.6（同社発表）。HN では 380 件超のコメントで欧州発オープンモデルの位置づけやライセンス条件が議論された"
+   ],
+   "code": null,
+   "signal": "B! 3 · ▲ 1625",
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-hn-bill-c22",
+   "url": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
+   "title": "Bill C-22's passage is a generational mistake",
+   "source": "openmedia.org",
+   "source_group": "hackernews",
+   "published_at": "2026-12-17T23:24:52+09:00",
+   "category": "sec",
+   "keywords": [
+    "surveillance",
+    "privacy",
+    "cryptography"
+   ],
+   "score": 100,
+   "why": "HN 1613 pt",
+   "read_min": 5,
+   "tldr": "カナダの合法的傍受法案 C-22 が 12 月 9 日に下院を通過し、上院の修正案の大半を退けた形で成立に向かっている。デジタル人権団体 OpenMedia は「世代的な過ち」と批判し、憲章訴訟を支援すると表明した。",
+   "points": [
+    "事業者に全利用者のメタデータ（位置・通信相手・時刻）を最長 6 か月保存させられる。内容は含まない",
+    "大臣が監視機能の実装を求める秘密の更新可能な命令を出せる。暗号の弱体化を禁じる上院案や、必要性・比例性の要件、年次報告は政府が拒否した",
+    "OpenMedia は保存されたメタデータが侵害の標的になると警告。HN では前日の Windscribe の国外移転表明に続き 460 件超のコメントが付いた"
+   ],
+   "code": null,
+   "signal": "▲ 1613",
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-hn-long-live-annas-archive",
+   "url": "https://murugappan.com/long-live-annas-archive/",
+   "title": "Long Live Anna's Archive",
+   "source": "murugappan.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T22:33:32+09:00",
+   "category": "sec",
+   "keywords": [
+    "web-archiving",
+    "digital-ownership",
+    "licensing"
+   ],
+   "score": 94,
+   "why": "HN 986 pt",
+   "read_min": 4,
+   "tldr": "閉鎖を告知した海賊版ライブラリ Anna's Archive を擁護する個人ブログ。AI 企業による書籍の大量スキャンとの扱いの差を「二重基準」と批判し、運動の継続を訴えている（著者の意見記事）。",
+   "points": [
+    "著者は Anna's Archive を「記録に残る最大の公共図書館」と位置づけ、反海賊版措置による停止を批判",
+    "AI 学習向けに書籍を買ってスキャンした企業の事例と対比し、法執行が一般のアクセスだけを狙っていると主張",
+    "同日の HN では Anna's Archive のトレント群の状態を調べた「Torrent Swarm Triage」（409 pt）や閉鎖の皮肉を論じた記事（271 pt）も上位に入った"
+   ],
+   "code": null,
+   "signal": "▲ 986",
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-hn-google-billing-ban",
+   "url": "https://news.ycombinator.com/item?id=50936177",
+   "title": "Ask HN: Google disabled my company's billing mail out of the blue",
+   "source": "news.ycombinator.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-17T23:24:41+09:00",
+   "category": "cloud",
+   "keywords": [
+    "google",
+    "system-outage",
+    "saas"
+   ],
+   "score": 91,
+   "why": "HN 754 pt",
+   "read_min": 5,
+   "tldr": "会社の請求メール用に使っていた Google アカウントが突然無効化され、SMS 認証のループで異議申し立てもできないという Ask HN。OAuth で連携した複数サービスに入れず、高額サブスクも解約できないまま課金が続いているという。",
+   "points": [
+    "投稿者は Gemini（Google One）サブスクと紐づく個人向けアカウントを業務に使っていた。回復用の電話や BBB への苦情も定型回答だった",
+    "コメントでは、新規ユーザー向け Gemini 割引を複数アカウントで重ねた人の停止が相次いでいるという指摘や、独自ドメイン＋別プロバイダで依存を減らす案が多く出た",
+    "同日、Gemini 規約違反の疑いで GCP プロジェクト全体を停止されたという報告（HN 451 pt）も上位に入った"
+   ],
+   "code": null,
+   "signal": "▲ 754",
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-hn-claude-conjectures",
+   "url": "https://www.anthropic.com/conjectures",
+   "title": "Claude Conjectures",
+   "source": "anthropic.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T02:05:34+09:00",
+   "category": "ai",
+   "keywords": [
+    "anthropic",
+    "claude",
+    "ai-research",
+    "ai-agent"
+   ],
+   "score": 89,
+   "why": "HN 660 pt",
+   "read_min": 8,
+   "tldr": "Anthropic が、Claude エージェント群に公開ゲノム・タンパク質構造データを探索させて得た生物学の「予想」（未検証の仮説）数百件をオープンカタログとして公開した。検証研究に最大 1 億ドルの助成を出す。",
+   "points": [
+    "エージェントが数万件の候補を出し、別のエージェントが批判・新規性確認・再現・重要度評価を行い、有望なものを社内の科学者が予想にまとめた",
+    "例として 4・8・16 文字単位で読まれる可能性のある遺伝暗号、サメの嗅覚受容体候補、細菌の天然のゲノム編集酵素候補などを挙げる。4 件は自社ラボで検証した preprint を公開",
+    "助成は 1 予想 1 件で現金 12 万ドル＋Claude クレジット 10 万ドル。結果（否定的結果を含む）を 6 か月以内に公開する条件。タンパク質構造比較ツール VIA-align も OSS で公開"
+   ],
+   "code": null,
+   "signal": "B! 3 · ▲ 660",
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-hn-everything-is-shit",
+   "url": "https://enshittification.peng.ly/",
+   "title": "Everything Is Shit Now",
+   "source": "enshittification.peng.ly",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T21:24:05+09:00",
+   "category": "be",
+   "keywords": [
+    "saas",
+    "digital-ownership"
+   ],
+   "score": 91,
+   "why": "HN 779 pt",
+   "read_min": 5,
+   "tldr": "サービスやソフトウェアの質の劣化（enshittification）を嘆くエッセイ。HN で 450 件超のコメントを集めた。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 779",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-meet-hn",
+   "url": "https://meet.hn",
+   "title": "The Hacker News community in your city",
+   "source": "meet.hn",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T13:55:30+09:00",
+   "category": "be",
+   "keywords": [
+    "social-media"
+   ],
+   "score": 91,
+   "why": "HN 771 pt",
+   "read_min": 2,
+   "tldr": "都市ごとに Hacker News 利用者の集まりを探せるサイト meet.hn の紹介。HN 自身が /meet ページを持つべきかという Ask HN（250 pt）も立った。",
+   "points": [],
+   "code": null,
+   "signal": "B! 1 · ▲ 771",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-1password-autofill",
+   "url": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+   "title": "1Password autofill leaked name, email and partial card numbers",
+   "source": "terra.security",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T02:43:42+09:00",
+   "category": "sec",
+   "keywords": [
+    "security-research",
+    "privacy",
+    "web-browser"
+   ],
+   "score": 87,
+   "why": "HN 559 pt",
+   "read_min": 6,
+   "tldr": "1Password の自動入力機能で、氏名・メールアドレス・カード番号の一部が漏れ得たとするセキュリティ企業の報告。HN で 559 pt。",
+   "points": [],
+   "code": null,
+   "signal": "B! 4 · ▲ 559",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-nomodem",
+   "url": "https://github.com/jonathanmuller/NoModem",
+   "title": "NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card",
+   "source": "github.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T14:40:48+09:00",
+   "category": "be",
+   "keywords": [
+    "iot-security",
+    "firmware"
+   ],
+   "score": 88,
+   "why": "HN 605 pt",
+   "read_min": 4,
+   "tldr": "モデムチップも SIM も使わず、5 ドルの ESP32-S3 で LTE 通信を試みる OSS プロジェクト。HN で 605 pt。",
+   "points": [],
+   "code": null,
+   "signal": "B! 3 · ▲ 605",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-magnolia-ca",
+   "url": "https://blog.magnolia-ca.eu/hello/",
+   "title": "Magnolia, a free post-quantum CA operated in Europe",
+   "source": "blog.magnolia-ca.eu",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T05:30:57+09:00",
+   "category": "sec",
+   "keywords": [
+    "post-quantum",
+    "certificate-authority",
+    "tls"
+   ],
+   "score": 85,
+   "why": "HN 502 pt",
+   "read_min": 4,
+   "tldr": "欧州で運営される無料の耐量子（post-quantum）認証局 Magnolia の立ち上げ告知。",
+   "points": [],
+   "code": null,
+   "signal": "B! 1 · ▲ 502",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-keycloak-cve",
+   "url": "https://nvd.nist.gov/vuln/detail/cve-2026-127227",
+   "title": "Keycloak authentication bypass/account takeover vulnerability",
+   "source": "nvd.nist.gov",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T05:44:55+09:00",
+   "category": "sec",
+   "keywords": [
+    "authentication",
+    "vulnerability-management"
+   ],
+   "score": 84,
+   "why": "HN 455 pt",
+   "read_min": 3,
+   "tldr": "Keycloak の認証バイパス／アカウント乗っ取りの脆弱性（CVE-2026-127227）が NVD に登録された。利用者は修正版の確認が必要。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 455",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-gemini-helium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+   "title": "Gemini Helium",
+   "source": "blog.google",
+   "source_group": "hackernews",
+   "published_at": "2026-12-19T01:33:12+09:00",
+   "category": "ai",
+   "keywords": [
+    "google",
+    "llm"
+   ],
+   "score": 82,
+   "why": "HN 406 pt",
+   "read_min": 4,
+   "tldr": "Google が新しい Gemini モデル「Gemini Helium」を発表した。HN で 355 件のコメント。",
+   "points": [],
+   "code": null,
+   "signal": "B! 3 · ▲ 406",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-anthropic-rattle",
+   "url": "https://github.com/anthropics/rattle",
+   "title": "Anthropic's Rattle Language",
+   "source": "github.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-19T01:15:01+09:00",
+   "category": "ai",
+   "keywords": [
+    "anthropic",
+    "programming-language"
+   ],
+   "score": 81,
+   "why": "HN 378 pt",
+   "read_min": 4,
+   "tldr": "Anthropic が GitHub で公開したプログラミング言語「Rattle」のリポジトリ。HN で 378 pt。",
+   "points": [],
+   "code": null,
+   "signal": "B! 1 · ▲ 378",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-gpt-live-1-2",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+   "title": "GPT‑Live‑1.2 with full-duplex video",
+   "source": "openai.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-19T01:04:39+09:00",
+   "category": "ai",
+   "keywords": [
+    "openai",
+    "llm"
+   ],
+   "score": 78,
+   "why": "HN 293 pt",
+   "read_min": 4,
+   "tldr": "OpenAI がリアルタイム音声・映像モデル GPT-Live-1.2 を発表。全二重の映像対話に対応したとしている。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 293",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-contabo-breach",
+   "url": "https://chalmovsky.com/posts/contabo",
+   "title": "Contabo got pwned. How bad is it? They'd like to know too",
+   "source": "chalmovsky.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T23:10:45+09:00",
+   "category": "cloud",
+   "keywords": [
+    "security-incident",
+    "cloud-hosting"
+   ],
+   "score": 77,
+   "why": "HN 273 pt",
+   "read_min": 5,
+   "tldr": "VPS 事業者 Contabo の侵害について、公表内容から影響範囲がはっきりしない点を検証した個人ブログ。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 273",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-php-cve",
+   "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp",
+   "title": "CVE-2026-128988: PHP shell escaping bypass legacy charsets – command injection",
+   "source": "github.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-17T23:22:02+09:00",
+   "category": "sec",
+   "keywords": [
+    "php",
+    "rce",
+    "vulnerability-management"
+   ],
+   "score": 76,
+   "why": "HN 252 pt",
+   "read_min": 3,
+   "tldr": "PHP のシェルエスケープがレガシー文字セットで回避できるコマンドインジェクション（CVE-2026-128988）のアドバイザリ。前日予告されていたセキュリティリリースに関連する。",
+   "points": [],
+   "code": null,
+   "signal": "B! 1 · ▲ 252",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-hn-go-1-28-rc",
+   "url": "https://go.dev/doc/go1.28",
+   "title": "Go 1.28 Release Candidate is released",
+   "source": "go.dev",
+   "source_group": "hackernews",
+   "published_at": "2026-12-18T02:08:18+09:00",
+   "category": "be",
+   "keywords": [
+    "go"
+   ],
+   "score": 74,
+   "why": "HN 218 pt",
+   "read_min": 5,
+   "tldr": "Go 1.28 のリリース候補が公開され、リリースノート草稿が出た。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 218",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-boj-rate-hike",
+   "url": "http://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "title": "金融市場調節方針の変更について",
+   "source": "boj.or.jp",
+   "source_group": "official",
+   "published_at": "2026-12-18T12:40:00+09:00",
+   "category": "macro",
+   "keywords": [
+    "boj-rate-hike",
+    "boj-policy",
+    "interest-rates"
+   ],
+   "score": 92,
+   "why": "日銀の公式発表 / matched: 金利",
+   "read_min": 5,
+   "tldr": "日本銀行が 12 月 18 日の金融政策決定会合で政策金利（無担保コール翌日物）を 1.25% 程度から 1.5% 程度へ引き上げた（賛成 7・反対 2）。12 月 21 日から適用し、年 3 回の利上げは 1989 年以来と報じられている。",
+   "points": [
+    "補完当座預金の付利を 1.5%、基準貸付利率を 1.75% に変更",
+    "物価の基調は 2% 目標と概ね整合的とし、中長期の予想物価上昇率が目標を上振れるリスクを指摘。中東情勢・AI 関連需要・為替をリスク要因に挙げた",
+    "今後も経済・物価・金融情勢に応じて利上げを続ける方針を示し、タイミングとペースは見通しの確度を点検しながら検討するとした"
+   ],
+   "code": null,
+   "signal": null,
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-oanda-nikkei-1218",
+   "url": "https://www.oanda.jp/lab-education/market_news/mn_1049722_202612181753/",
+   "title": "日経平均サマリー（18日）",
+   "source": "oanda.jp",
+   "source_group": "news",
+   "published_at": "2026-12-18T17:53:00+09:00",
+   "category": "stocks",
+   "keywords": [
+    "nikkei225",
+    "jp-stocks",
+    "topix"
+   ],
+   "score": 85,
+   "why": "matched: 日経平均, 日銀",
+   "read_min": 3,
+   "tldr": "18 日の日経平均は前日比 716 円高の 6 万 482 円で、6 万円台を回復した。TOPIX も 28 ポイント高の 3,844。日銀の利上げは織り込み済みで、発表後の反応は限られた。",
+   "points": [
+    "前日の米国株高を受けて寄り付きから 6 万円台に乗せ、一時 6 万 900 円台まで上昇。米マイクロンの時間外下落で伸び悩んだ",
+    "ルネサスエレクトロニクスは米企業の買収発表後に 8% 超下落。アスクルは上期の営業損益の黒字転換で急伸",
+    "東証プライムの売買代金は概算約 10 兆円"
+   ],
+   "code": null,
+   "signal": null,
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-coinpost-tax-reform-2027",
+   "url": "https://coinpost.jp/?p=752765",
+   "title": "2027年度税制改正大綱を決定、信託型ステーブルコインの法定調書を提出不要に",
+   "source": "coinpost.jp",
+   "source_group": "news",
+   "published_at": "2026-12-18T16:22:50+09:00",
+   "category": "crypto",
+   "keywords": [
+    "crypto-tax",
+    "stablecoin",
+    "crypto-etf",
+    "new-nisa"
+   ],
+   "score": 84,
+   "why": "matched: 仮想通貨, nisa, 税制",
+   "read_min": 4,
+   "tldr": "2027 年度税制改正大綱が決まり、信託型ステーブルコインの保有者変更時の法定調書が不要になる（2027 年 1 月以降の提出分から）。暗号資産 ETF を国内で組成可能にする方針も盛り込まれた。",
+   "points": [
+    "受託者が税務署に出す受益者別調書を不要にし、信託の計算書の記載も簡素化。金融庁の 8 月の要望に沿った内容",
+    "暗号資産やそのデリバティブに投資する上場投信などは NISA 成長投資枠の対象から除外する",
+    "政府は年内に閣議決定し、2027 年の通常国会に関連法案を出す。施行時期は示されていない"
+   ],
+   "code": null,
+   "signal": null,
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-coinpost-crypto-theft-2026",
+   "url": "https://coinpost.jp/?p=752717",
+   "title": "2026年の仮想通貨盗難、過去最高の1.6兆円超 北朝鮮系が約8割＝分析",
+   "source": "coinpost.jp",
+   "source_group": "news",
+   "published_at": "2026-12-18T10:00:38+09:00",
+   "category": "crypto",
+   "keywords": [
+    "exchange-hack",
+    "crypto-market",
+    "security-incident"
+   ],
+   "score": 80,
+   "why": "matched: 仮想通貨, セキュリティ",
+   "read_min": 4,
+   "tldr": "Chainalysis の集計で、2026 年（12 月初めまで）の暗号資産盗難額は 100 億ドル超と過去最高になり、2025 年の約 2.3 倍。北朝鮮関連とみられる攻撃者がサービスへのハッキング損失の約 86% を占めた。",
+   "points": [
+    "サービスへのハッキングが約 90 億ドル（88%）、個人ウォレットからの盗難が約 13 億ドル。サービスへの攻撃は 350 件超で集計開始以来最多",
+    "10 月のバイナンスのホットウォレット流出（約 64 億ドル）が単独で史上最大",
+    "盗まれたステーブルコインが北朝鮮関連ウォレットにとどまる時間は平均 29 分に短縮。官民の取り組みで約 27 億ドルが確保された"
+   ],
+   "code": null,
+   "signal": null,
+   "pick": true
+  },
+  {
+   "id": "2026-12-19-diamond-boj-hike-household",
+   "url": "https://diamond.jp/articles/-/406093",
+   "title": "日銀利上げで「年5万円ソンする人」と「年3万円トクする人」の決定的な違い - Lifestyle Analysis",
+   "source": "diamond.jp",
+   "source_group": "news",
+   "published_at": "2026-12-18T16:30:00+09:00",
+   "category": "realestate",
+   "keywords": [
+    "mortgage-rates",
+    "boj-rate-hike",
+    "interest-rates"
+   ],
+   "score": 78,
+   "why": "matched: 金利, 住宅ローン",
+   "read_min": 6,
+   "tldr": "日銀の利上げが家計に与える影響を、住宅ローンの変動金利と預金金利の両面から整理した解説記事。",
+   "points": [],
+   "code": null,
+   "signal": "B! 1",
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-diamond-boj-2pct",
+   "url": "https://diamond.jp/articles/-/406202",
+   "title": "日銀の政策金利「2％超え」予想の理由、12月利上げ後も中小企業の賃上げ・価格転嫁拡大でインフレ圧力続く - 日銀 早耳深掘",
+   "source": "diamond.jp",
+   "source_group": "news",
+   "published_at": "2026-12-19T04:40:00+09:00",
+   "category": "macro",
+   "keywords": [
+    "boj-rate-hike",
+    "inflation"
+   ],
+   "score": 74,
+   "why": "matched: 金利, 日銀",
+   "read_min": 6,
+   "tldr": "12 月の利上げ後も、中小企業の賃上げや価格転嫁の広がりでインフレ圧力が続くとして、政策金利が 2% を超えるとの見方を紹介する解説。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-toyokeizai-yen-2027",
+   "url": "https://toyokeizai.net/articles/-/968040?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "【円安は終わらない】唐鎌大輔氏が2027年のドル円相場を展望／円安が「新たな次元」に入る“きっかけ”／「円安抑止のための利上げ」に限界？／AI投資の“波乱”がもたらす為替影響／貿易赤字はどこまで拡大？ | ビジネス | 東洋経済オンライン",
+   "source": "toyokeizai.net",
+   "source_group": "news",
+   "published_at": "2026-12-18T19:00:00+09:00",
+   "category": "macro",
+   "keywords": [
+    "fx",
+    "boj-rate-hike"
+   ],
+   "score": 70,
+   "why": "matched: 為替",
+   "read_min": 8,
+   "tldr": "2027 年のドル円相場を展望するインタビュー。円安抑止のための利上げに限界があるという論点を扱う。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-toyokeizai-jp-fiscal",
+   "url": "https://toyokeizai.net/articles/-/967693?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+   "title": "どこまで本気？高市政権の｢脱リフレ｣､予算編成で｢新規国債40兆円以下｣の\"試金石\"をクリアすればOKなのか | 政治・経済・投資 | 東洋経済オンライン",
+   "source": "toyokeizai.net",
+   "source_group": "news",
+   "published_at": "2026-12-18T11:30:00+09:00",
+   "category": "macro",
+   "keywords": [
+    "jp-fiscal",
+    "jgb"
+   ],
+   "score": 62,
+   "why": "matched: 国債, 財政",
+   "read_min": 6,
+   "tldr": "政権の「脱リフレ」姿勢と、予算編成で新規国債発行を 40 兆円以下に抑えられるかを論じる記事。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-coinpost-jcba-wallet",
+   "url": "https://coinpost.jp/?p=752806",
+   "title": "JCBA、自己保管型ウォレットに民間認証制度を提言 金融庁研究会",
+   "source": "coinpost.jp",
+   "source_group": "news",
+   "published_at": "2026-12-18T18:44:26+09:00",
+   "category": "crypto",
+   "keywords": [
+    "wallet",
+    "crypto-regulation",
+    "fsa"
+   ],
+   "score": 68,
+   "why": "matched: 仮想通貨, 金融庁",
+   "read_min": 3,
+   "tldr": "日本暗号資産等取引業協会（JCBA）が金融庁の研究会で、自己保管型ウォレットへの民間認証制度を提言した。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-coinpost-jpm-quantum-btc",
+   "url": "https://coinpost.jp/?p=752686",
+   "title": "量子懸念でビットコインが「極端な弱気水準」に、JPモルガン分析",
+   "source": "coinpost.jp",
+   "source_group": "news",
+   "published_at": "2026-12-18T06:15:17+09:00",
+   "category": "crypto",
+   "keywords": [
+    "bitcoin",
+    "post-quantum"
+   ],
+   "score": 66,
+   "why": "matched: ビットコイン",
+   "read_min": 3,
+   "tldr": "JPモルガンの分析として、量子計算への懸念からビットコインの市場心理が「極端な弱気水準」にあると伝える記事。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-coinpost-kraken-xpo",
+   "url": "https://coinpost.jp/?p=752728",
+   "title": "クラーケン、トークン化未上場株の取引サービス「xPO」発表 27年1月にローンチ予定",
+   "source": "coinpost.jp",
+   "source_group": "news",
+   "published_at": "2026-12-18T11:00:42+09:00",
+   "category": "crypto",
+   "keywords": [
+    "tokenization",
+    "crypto-exchange",
+    "ipo"
+   ],
+   "score": 60,
+   "why": "matched: 仮想通貨",
+   "read_min": 3,
+   "tldr": "Kraken がトークン化した未上場株の取引サービス「xPO」を発表した。2027 年 1 月のローンチを予定する。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-19-diamond-mizuho-roe",
+   "url": "https://diamond.jp/articles/-/406256",
+   "title": "みずほFG木原社長が語る「ROE15～16％」への勝算・ゼネコン「技術者数」ランキング【日建連加盟128社】・神奈川県の食品メーカー製造拠点を買収したスーパーの「実名」と狙い - ダイヤモンド編集部厳選 必読！今日のニュース3本",
+   "source": "diamond.jp",
+   "source_group": "news",
+   "published_at": "2026-12-18T17:00:00+09:00",
+   "category": "stocks",
+   "keywords": [
+    "jp-stocks",
+    "regional-banks",
+    "corporate-governance"
+   ],
+   "score": 55,
+   "why": "matched: 株式, 銀行",
+   "read_min": 8,
+   "tldr": "みずほ FG の社長が ROE 15〜16% 目標への道筋を語るインタビューを含む特集記事。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  }
+ ],
+ "social": [
+  {
+   "network": "x",
+   "author": "@MistralAI",
+   "url": "https://x.com/MistralAI/status/2133629913743663493",
+   "text": "Mistral 5 Nano と Flash（通称 NemoChonks）を公開し、重量あたりで過去最高のオープンモデルだと主張。",
+   "metrics": null,
+   "heat": null,
+   "category": "ai",
+   "keywords": [
+    "open-weight",
+    "llm"
+   ],
+   "posted_at": null
+  },
+  {
+   "network": "x",
+   "author": "@ArtificialAnlys",
+   "url": "https://x.com/ArtificialAnlys/status/2133640764735598733",
+   "text": "Mistral 5 Flash は中国以外で開発されたオープンウェイトモデルとして首位と評価。総 422B・アクティブ 24B。",
+   "metrics": null,
+   "heat": null,
+   "category": "ai",
+   "keywords": [
+    "open-weight",
+    "benchmark"
+   ],
+   "posted_at": null
+  },
+  {
+   "network": "x",
+   "author": "@jareddk",
+   "url": "https://x.com/jareddk/status/2133617308648251404",
+   "text": "生物学チームが Claude エージェント群と 2 か月で公開ゲノムデータから数万件の候補発見を生成したと紹介（Claude Conjectures）。",
+   "metrics": null,
+   "heat": null,
+   "category": "ai",
+   "keywords": [
+    "anthropic",
+    "ai-research"
+   ],
+   "posted_at": null
+  },
+  {
+   "network": "x",
+   "author": "@Nature",
+   "url": "https://x.com/Nature/status/2133649135542636940",
+   "text": "Anthropic が Claude エージェントの生成した数百の生物学的「予想」を公開したと報道。",
+   "metrics": null,
+   "heat": null,
+   "category": "ai",
+   "keywords": [
+    "anthropic",
+    "ai-research"
+   ],
+   "posted_at": null
+  },
+  {
+   "network": "x",
+   "author": "@nikkei",
+   "url": "https://x.com/nikkei/status/2133758655904313561",
+   "text": "日銀が政策金利を 1.5% に引き上げ決定、37 年ぶりの年 3 回の利上げと速報。",
+   "metrics": null,
+   "heat": null,
+   "category": "macro",
+   "keywords": [
+    "boj-rate-hike"
+   ],
+   "posted_at": null
+  },
+  {
+   "network": "x",
+   "author": "@BloombergTV",
+   "url": "https://x.com/BloombergTV/status/2133880174898721046",
+   "text": "日銀の 1.5% への利上げは 1995 年以来の高水準で、追加利上げも示唆したと伝える。",
+   "metrics": null,
+   "heat": null,
+   "category": "macro",
+   "keywords": [
+    "boj-rate-hike",
+    "interest-rates"
+   ],
+   "posted_at": null
+  },
+  {
+   "network": "hn",
+   "author": null,
+   "url": "https://news.ycombinator.com/item?id=50936183",
+   "text": "『Bill C-22's passage is a generational mistake』のスレッド。461 件のコメント",
+   "metrics": "▲ 1,613  ✉ 461",
+   "heat": 100,
+   "category": "sec",
+   "keywords": [
+    "surveillance",
+    "privacy"
+   ],
+   "posted_at": null
+  }
+ ],
+ "releases": [
+  {
+   "date": "2026-12-19",
+   "title": "uv 0.14.0",
+   "repo": "astral-sh/uv",
+   "url": "https://github.com/astral-sh/uv/releases/tag/0.14.0",
+   "kind": "release",
+   "note": "git タグの差分で検出したマイナーリリース",
+   "category": "be"
+  },
+  {
+   "date": "2026-12-21",
+   "title": "日銀 政策金利 1.5% 程度の適用開始",
+   "repo": null,
+   "url": "https://www.boj.or.jp/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+   "kind": "policy",
+   "note": "12 月 18 日の決定会合で決定（賛成 7・反対 2）。補完当座預金の付利 1.5%、基準貸付利率 1.75%",
+   "category": "macro"
+  }
+ ]
+}
