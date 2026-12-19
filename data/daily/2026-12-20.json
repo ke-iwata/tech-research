@@ -1,0 +1,712 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T05:40:00+09:00",
+  "stats": {
+    "collected": 188,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "tech_blog": 67,
+      "hackernews": 41,
+      "news": 80
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "Anthropic が次の Opus から LLM 事前学習の研究支援をブロックすると発表（HN 681 pt）。社内モデルは対象外としたことに批判が集まり、Anthropic だけを除外する「MIT + NO CLAUDE」ライセンスも登場した（HN 1,093 pt）。",
+      "keywords": [
+        "anthropic",
+        "ai-safety",
+        "licensing"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Meta が 30B のオープンウェイトモデル Muse Glimmer 1.5 を Apache 2.0 で公開（HN 723 pt）。消費者向け GPU 1 枚でのローカル実行を打ち出した。",
+      "keywords": [
+        "meta",
+        "open-weight",
+        "local-llm"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "英 HMRC が約 850 万人のデータ窃取を通知していなかったとの報道（HN 507 pt）、Redis の GitHub アカウント乗っ取り続報、ドイツの IP アドレス保存義務の可決が話題に。",
+      "keywords": [
+        "data-breach",
+        "surveillance",
+        "supply-chain"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "暗号資産は耐量子化が焦点。イーサリアムは「ヘゴタ」に耐量子アカウント移行を採用し、ヴァンエックは 1 月末のビットコイン耐量子署名草案を次の材料に挙げた。ギャラクシーは長期保有者の売りの約半分がアドレス移行によるものと分析した。",
+      "keywords": [
+        "post-quantum",
+        "bitcoin",
+        "ethereum"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "週末のため国内市場は休場。18 日の米国株は S&P 500 が +1.46%、NASDAQ が +1.92% で引けた（data/markets.json）。",
+      "keywords": [
+        "us-stocks"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-20-hn-muse-glimmer",
+      "url": "https://dev.meta.ai/models/muse-glimmer",
+      "title": "Muse Glimmer 1.5 | Meta",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-19T08:19:25+09:00",
+      "category": "ai",
+      "keywords": [
+        "meta",
+        "open-weight",
+        "local-llm",
+        "benchmark"
+      ],
+      "score": 100,
+      "why": "HN 723 pt・はてブにも掲載",
+      "read_min": 6,
+      "tldr": "Meta が 30B パラメータの密なマルチモーダル LLM「Muse Glimmer 1.5」をオープンウェイト（Apache 2.0）で公開した。対応 GPU や互換 Mac でローカル実行でき、長時間のコーディング・エージェント用途を想定している。",
+      "points": [
+        "重みは改変・量子化・再配布が可能な Apache 2.0。vLLM・llama.cpp・ExecuTorch（スマホ・エッジ向け）の導入ガイドを用意",
+        "同社発表のベンチマークは DeepSWE v1.1 で 74.1、OSWorld v2.1 で 32.1、HLE Diamond-AA で 24.7。Qwen 系や前版 Glimmer 1.0 と比較している",
+        "同時に Muse Video 2 も公開（HN 113 pt）。X では各種 GPU・Mac での推論速度の報告が相次いだ"
+      ],
+      "code": null,
+      "signal": "B! 23 · ▲ 723",
+      "pick": true
+    },
+    {
+      "id": "2026-12-20-anthropic-ai-research-safeguards",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "title": "Expanding our safeguards on AI research",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-19T17:04:07+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-safety",
+        "ai-research",
+        "claude"
+      ],
+      "score": 99,
+      "why": "HN 681 pt・関連スレッド（批判の投稿 1,317 pt、「生物学隣接コードを拒否」報告 310 pt）を統合",
+      "read_min": 8,
+      "tldr": "Anthropic が Claude を AI 研究に使う際の制限を拡大すると発表した。次の Opus モデルから LLM の事前学習研究（学習データ・トークナイザー・アーキテクチャ・最適化手法・スケーリング）をブロックし、ブロック時は旧モデルへ自動で切り替える。",
+      "points": [
+        "対象は LLM 研究に限り、金融モデル・推薦・不正検知など LLM 以外の機械学習は対象外。強化学習やカーネル作業の多くは次の Opus ではまだブロックしないが、将来は対象に加える可能性がある",
+        "Fable 5.2 以降の公開モデルは事前学習手法やアーキテクチャの能力が伸びにくいよう学習段階で調整済み。社内の研究用モデルにはこの制限がないと明記している",
+        "次の大規模事前学習を少なくとも 6 週間遅らせること、外部評価者への社員並みのアクセス付与なども併記。HN・X では「社内だけ無制限」への批判や過剰ブロックの報告が広がった"
+      ],
+      "code": null,
+      "signal": "B! 16 · ▲ 681",
+      "pick": true
+    },
+    {
+      "id": "2026-12-20-hn-annas-archive-swarm",
+      "url": "https://project-elyx.github.io/ATor/",
+      "title": "Anna's Archive Torrent Swarm Triage",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T03:06:01+09:00",
+      "category": "sec",
+      "keywords": [
+        "web-archiving",
+        "digital-ownership"
+      ],
+      "score": 99,
+      "why": "HN 1420 pt・関連（Swarmholler 344 pt、閉鎖をめぐる論考 299 pt）を統合",
+      "read_min": 4,
+      "tldr": "Anna's Archive のトレント群のシード状況を可視化し、ボランティアがどのトレントを保持すべきか選べるダッシュボード「ATor」が公開された。シーダー数で Dead・Critical・Endangered・Healthy に分類する。",
+      "points": [
+        "シーダー 0 を Dead、1〜2 を Critical、3〜5 を Endangered、6 以上を Healthy と分類し、件数と容量を集計する",
+        "提供できるディスク容量を入れると、危険度の高いものから選ぶなどの方針で対象トレントを自動選定し、マグネットリンクや CSV で出力できる",
+        "データは 12 月 10 日時点のカタログを基準に更新。スクレイパーを実行して JSON を更新する PR を受け付けている"
+      ],
+      "code": {
+        "file": "README（更新手順）",
+        "lang": "bash",
+        "text": "# リポジトリを clone して最新のシード状況を取得\npython3 scrape_swarm.py\n# 更新された JSON を PR で送る"
+      },
+      "signal": "B! 1 · ▲ 1420",
+      "pick": true
+    },
+    {
+      "id": "2026-12-20-hn-mitnc-license",
+      "url": "https://github.com/the-shop/mitnc",
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-20T01:14:51+09:00",
+      "category": "ai",
+      "keywords": [
+        "licensing",
+        "oss",
+        "anthropic"
+      ],
+      "score": 96,
+      "why": "HN 1093 pt",
+      "read_min": 4,
+      "tldr": "MIT ライセンスの許諾を Anthropic とその関連会社・クローラー・学習パイプラインだけ除外する独自ライセンス「MIT + NO CLAUDE（MITNC-1.0）」が公開された。12 月 18 日の Anthropic の研究制限の発表への反発として作られた。",
+      "points": [
+        "Anthropic 以外には MIT 相当の利用・改変・再配布・販売を認め、Anthropic には一切の権利を与えず、テキスト・データマイニングの権利も留保する",
+        "特定組織を差別するため OSI のオープンソース定義・FSF のフリーソフトウェアには当たらない「ソースアベイラブル」だと README 自身が明記している",
+        "自分が著作権を持つ作品にのみ適用し、上流の MIT・Apache・GPL などの表示は消さないよう注意書き。法的助言ではないとしている"
+      ],
+      "code": null,
+      "signal": "▲ 1093",
+      "pick": true
+    },
+    {
+      "id": "2026-12-20-hn-wix-domain",
+      "url": "https://news.ycombinator.com/item?id=50962809",
+      "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T17:04:59+09:00",
+      "category": "cloud",
+      "keywords": [
+        "saas",
+        "dns"
+      ],
+      "score": 93,
+      "why": "HN 918 pt",
+      "read_min": 5,
+      "tldr": "Wix から .com ドメインの移管を試みた利用者が、返金後にアカウントをロックされ、Wix 側がドメインの所有権を主張していると訴えた Ask HN 投稿。ドメイン管理を事業者に任せるリスクが議論された。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 918",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-modulovalue-rattle-bugs",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "title": "Three bugs in Anthropic's verified Rattle parser",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T08:17:24+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "programming-language",
+        "formal-verification"
+      ],
+      "score": 86,
+      "why": "HN 548 pt",
+      "read_min": 5,
+      "tldr": "Anthropic が公開した新言語 Rattle の「検証済み」パーサーに 3 つのバグを見つけたとするブログ記事。形式検証の範囲と実装の食い違いが論点になっている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 548",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-hamel-ai-benchmarks",
+      "url": "https://hamel.dev/blog/posts/benchmarks/",
+      "title": "Lies, damned lies, and AI benchmarks",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-18T17:44:07+09:00",
+      "category": "ai",
+      "keywords": [
+        "benchmark",
+        "llm"
+      ],
+      "score": 86,
+      "why": "HN 542 pt",
+      "read_min": 5,
+      "tldr": "AI ベンチマークの数字がどのように誤解を生むかを論じたブログ記事。モデル比較で公表スコアをうのみにする危うさを扱う。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 542",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-therecord-hmrc-breach",
+      "url": "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+      "title": "British tax agency was hacked and never told 8.5M people their data was stolen",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T03:20:59+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident",
+        "government"
+      ],
+      "score": 85,
+      "why": "HN 507 pt",
+      "read_min": 5,
+      "tldr": "英国の歳入関税庁（HMRC）がハッキングを受けながら、データを盗まれた約 850 万人に通知していなかったと The Record が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 507",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-bundestag-ip-retention",
+      "url": "https://www.bundestag.de/dokumente/textarchiv/2026/kw51-de-ip-adressspeicherung-1245328",
+      "title": "IP address retention by ISPs approved in Germany",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-18T20:30:32+09:00",
+      "category": "sec",
+      "keywords": [
+        "surveillance",
+        "privacy"
+      ],
+      "score": 84,
+      "why": "HN 479 pt",
+      "read_min": 5,
+      "tldr": "ドイツ連邦議会が、プロバイダーに IP アドレスの保存を義務づける法案を可決した。前日のカナダ C-22 に続き、通信データ保存をめぐる議論が HN で続いた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 479",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-cockroachdb-closed-source",
+      "url": "https://www.cockroachlabs.com/blog/source-code-protection/",
+      "title": "New versions of CockroachDB are going to be closed source",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T05:50:26+09:00",
+      "category": "be",
+      "keywords": [
+        "oss",
+        "licensing",
+        "ai-security"
+      ],
+      "score": 83,
+      "why": "HN 440 pt",
+      "read_min": 5,
+      "tldr": "Cockroach Labs が CockroachDB とストレージエンジン Pebble の新バージョンのソースコードを公開リポジトリに出さない方針を示した。AI によるコード解析・複製のリスクや著作権保護の不確実さを理由に挙げ、既存リポジトリは過去分のスナップショットとして残す。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 440",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-hn-chonk-cpp",
+      "url": "https://github.com/V3sr/chonk.cpp",
+      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T04:57:18+09:00",
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "mistral",
+        "open-weight"
+      ],
+      "score": 82,
+      "why": "HN 404 pt",
+      "read_min": 5,
+      "tldr": "Mistral 5 Nano（95B）を RTX 3090 1 枚で毎秒 107.9 トークン動かせたとする推論エンジン chonk.cpp の Show HN。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 404",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-immich-v4",
+      "url": "https://immich.app/blog/v4.0.0-release",
+      "title": "Immich v4.0",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T06:51:46+09:00",
+      "category": "be",
+      "keywords": [
+        "homelab",
+        "oss"
+      ],
+      "score": 80,
+      "why": "HN 340 pt",
+      "read_min": 5,
+      "tldr": "セルフホスト型の写真・動画管理 OSS「Immich」がメジャーバージョン v4.0 をリリースした。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 340",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-knoxcall-redis-github",
+      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T05:56:56+09:00",
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "github",
+        "security-incident"
+      ],
+      "score": 80,
+      "why": "HN 348 pt",
+      "read_min": 5,
+      "tldr": "Redis が GitHub 上の侵害を認め、乗っ取られたアカウントがパッケージ署名鍵に及んだとする記事。12 月 18 日に報じられた顧客 DB バックアップ流出に続く続報。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 348",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-gitlab-pq-ssh",
+      "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
+      "title": "Gitlab.com now supports post-quantum SSH keys",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T12:32:27+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "openssh",
+        "git"
+      ],
+      "score": 77,
+      "why": "HN 272 pt",
+      "read_min": 5,
+      "tldr": "GitLab.com が耐量子暗号の SSH 鍵に対応したと発表した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 272",
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-coinpost-vaneck-btc",
+      "url": "https://coinpost.jp/?p=752863",
+      "title": "ヴァンエック、ビットコインの12か月見通しは「慎重ながら楽観的」 耐量子化の進展が焦点",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-19T20:00:49+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-market"
+      ],
+      "score": 88,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "ヴァンエックがビットコインの 12 か月見通しを「慎重ながら楽観的」とした。11 月 11 日〜12 月 10 日の 30 日間で約 37% 下落した要因を整理し、2027 年 1 月末に予定される耐量子署名の草案を次の焦点に挙げた。",
+      "points": [
+        "30 日間の実現損失は 670 億ドルで過去 6 年の最大だが、時価総額比 5.7% は FTX 破綻時（7%）を下回ると分析",
+        "下落要因として強い 10 月 CPI と米 10 年債利回りの 5% 超え、AI 関連のリスク回避、暗号技術の脆弱性への懸念を挙げた",
+        "開発者 9 名が 2027 年 1 月末までに耐量子署名の枠組みと新しい出力タイプの草案を公開予定。信頼回復には暗号面の具体的な進展が必要だとしている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-20-coinpost-galaxy-lth",
+      "url": "https://coinpost.jp/?p=752776",
+      "title": "ビットコイン長期保有者の売り、実際は見かけの約半分＝ギャラクシー",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-18T22:00:17+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "on-chain"
+      ],
+      "score": 85,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "ギャラクシー・リサーチは、ビットコイン長期保有者の大量売りに見えたオンチェーン指標の約半分が、取引所やカストディ業者のアドレス移行によるものだったと分析した。",
+      "points": [
+        "持ち主を変えずに新アドレスへ移された BTC は約 124 万（供給量の 6.1%）。最大はバイナンスの 52.6 万 BTC",
+        "長期保有者の保有減少は 16 日間で 133 万 BTC に見えたが、補正後は 68 万 BTC。12 月 16 日の実現損失も 76.9 億ドルから 19.3 億ドルに縮小",
+        "移行の多くは公開鍵が露出したアドレスからで、公開鍵露出分の供給比率は 35.9% から 28.7% に低下。量子リスク対策の動きとも重なる"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-20-coinpost-eth-hegota",
+      "url": "https://coinpost.jp/?p=752886",
+      "title": "イーサリアム『ヘゴタ』、耐量子署名へのアカウント移行を最優先",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-19T13:35:33+09:00",
+      "category": "crypto",
+      "keywords": [
+        "ethereum",
+        "post-quantum"
+      ],
+      "score": 70,
+      "why": "関心外だが耐量子化の主要な決定",
+      "read_min": 5,
+      "tldr": "イーサリアムの開発者が次々期アップグレード「ヘゴタ」に、量子コンピュータに耐える署名へアカウントを移す変更を盛り込み、他の 20 件の提案を見送った。スマートコントラクトのウォレットを使わずに耐量子アカウントを使えるようにする。",
+      "points": [
+        "採用はアカウントの管理を署名鍵からアカウントのコードへ移す提案と、移行後の署名検証を変える提案の 2 件",
+        "標準の耐量子署名はハッシュベースの leanSPHINCS。機関投資家が求める NIST 標準の ML-DSA への対応は 21〜22 日に判断する",
+        "開発用ネットワークは 21 日、仕様確定は 29 日が目標。メインネットの稼働日は未定"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-20-coinpost-tokenized-mmf",
+      "url": "https://coinpost.jp/?p=752830",
+      "title": "11月のトークン化MMF純資産が初めて30億ドル超え、米SEC統計",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-19T08:45:13+09:00",
+      "category": "funds",
+      "keywords": [
+        "tokenization",
+        "sec",
+        "fund-flows"
+      ],
+      "score": 65,
+      "why": "関心外だがトークン化ファンドの節目",
+      "read_min": 4,
+      "tldr": "米 SEC の統計で、SEC 登録のトークン化 MMF の 11 月末純資産が 30 億 1,100 万ドルとなり、初めて 30 億ドルを超えた。純流入は 5 億 1,000 万ドルだった。",
+      "points": [
+        "対象は 9 本で、JP モルガン、BNY、ブラックロック、フィデリティ、フランクリン・テンプルトン、ウィズダムツリーの商品を含む",
+        "政府系 MMF（2 本）が 5 億 4,600 万ドルの純流入で残高を 14 億ドルに伸ばし、米国債型（7 本）は 3,600 万ドルの純流出",
+        "前年同月は 5 本・17 億 1,800 万ドル。1 年で残高は約 12.9 億ドル、本数は 4 本増えた"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-20-coinpost-boj-btc",
+      "url": "https://coinpost.jp/?p=752833",
+      "title": "日銀が31年ぶり高水準の1.5％に利上げ、ビットコインは4万7000ドル前後で推移",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-19T06:35:19+09:00",
+      "category": "crypto",
+      "keywords": [
+        "boj-rate-hike",
+        "bitcoin"
+      ],
+      "score": 85,
+      "why": "matched: 金利, ビットコイン",
+      "read_min": 5,
+      "tldr": "日銀が 18 日に政策金利を 1.5% 程度へ引き上げた後も、ビットコインは 4 万 7,000 ドル前後で推移した。円キャリートレードの巻き戻しによる売りは確認されていないと伝えている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-toyokeizai-boj-ai",
+      "url": "https://toyokeizai.net/articles/-/968041?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "〈政策金利は1.5％へ〉日銀･植田総裁がタカ派姿勢の裏でにじませた｢AI投資失速｣への警戒感 | ビジネス | 東洋経済オンライン",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-19T06:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "boj-policy",
+        "ai-economy"
+      ],
+      "score": 80,
+      "why": "matched: 金利",
+      "read_min": 5,
+      "tldr": "日銀の 1.5% への利上げを受け、植田総裁の会見などから足元の経済への警戒感、特に AI 投資の失速への懸念がにじんだとする解説記事（本文の大半は会員限定）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-diamond-rates-17-industries",
+      "url": "https://diamond.jp/articles/-/404892",
+      "title": "【金利上昇・17業種への影響を大予測】マネーの流れは金利復活でどう変わる？企業の競争や投資にどう響くのか？ - 総予測2027",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-20T04:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "jp-stocks"
+      ],
+      "score": 72,
+      "why": "matched: 金利",
+      "read_min": 5,
+      "tldr": "金利上昇が銀行を含む 17 業種に与える影響を予測した特集記事。家計の資金が預金から投資や高金利の金融機関へ移り、2027 年は銀行・証券・保険の間で資金獲得競争が激しくなるとみている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-coinpost-staking-withholding",
+      "url": "https://coinpost.jp/?p=752832",
+      "title": "米当局の暫定措置、外国人投資家のステーキング報酬で源泉徴収を不要に",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-19T06:55:17+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-tax"
+      ],
+      "score": 55,
+      "why": "暗号資産の税制",
+      "read_min": 5,
+      "tldr": "米財務省と IRS が、外国法人と非居住外国人に支払う暗号資産のステーキング報酬について、支払者の源泉徴収を不要とする暫定措置を公表した。所得源泉の扱いは確定していない。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-toyokeizai-gold",
+      "url": "https://toyokeizai.net/articles/-/968051?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "【金価格の行方】「急騰」の反動減はいつまで？／「地政学リスクで金が上がる」は過去の話に／下落局面で“超大胆”に買っている中国／反転へのカギは「利上げ一服」／AI株が「暴落」したら金価格はどう動く？ | ビジネス | 東洋経済オンライン",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-19T19:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "gold"
+      ],
+      "score": 50,
+      "why": "金価格の見通し",
+      "read_min": 5,
+      "tldr": "年初に 1 トロイオンス 5,500 ドル超をつけた後に下落が続く金価格について、日本貴金属マーケット協会の代表理事に 2027 年の見通しを聞いたインタビュー。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-20-coinpost-forward-industries",
+      "url": "https://coinpost.jp/?p=752878",
+      "title": "米上場フォワード・インダストリーズ、2026年度通期は890億円の赤字 ソラナ下落相場が要因",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-19T16:00:32+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-market",
+        "earnings"
+      ],
+      "score": 45,
+      "why": "暗号資産保有企業の決算",
+      "read_min": 5,
+      "tldr": "ソラナを保有する米上場のフォワード・インダストリーズが 2026 年度の暫定決算を発表し、通期の純損失は 5 億 4,800 万ドルとなった。第 4 四半期は黒字で、証拠金ローンは借り換えた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@AIatMeta",
+      "url": "https://x.com/AIatMeta/status/2134035004175028414",
+      "text": "30B のオープンウェイトモデル Muse Glimmer 1.5 を公開。対応 Mac や消費者向け GPU 1 枚の PC でローカル実行できるとした。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "meta",
+        "open-weight"
+      ],
+      "posted_at": "2026-12-19T06:16:08+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@tomgreenwald",
+      "url": "https://x.com/tomgreenwald/status/2134120873103897029",
+      "text": "Muse Glimmer 1.5 の推論速度を報告。Mac mini M5 Pro で毎秒 54 トークン、RTX 3090 で 159、RTX 5090 で 376 トークン。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "benchmark"
+      ],
+      "posted_at": "2026-12-19T11:57:20+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@Sam_McCandlish",
+      "url": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+      "text": "次の Opus から LLM 事前学習の研究をブロックすると告知。ブロックは利用者に見える形で行い、アプリでは旧モデルに自動で切り替えるとした。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-safety"
+      ],
+      "posted_at": "2026-12-19T11:49:29+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@mark_k",
+      "url": "https://x.com/mark_k/status/2134189805395120497",
+      "text": "Transformer を公開した Google の研究者が同じ懸念を持たなかったのは Anthropic にとって幸運だったと皮肉り、公開研究の上に築いた企業が研究を制限することを批判。HN でも 1,317 pt を集めた。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-research"
+      ],
+      "posted_at": "2026-12-19T16:31:15+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@nikkei",
+      "url": "https://x.com/nikkei/status/2133758655904313561",
+      "text": "日銀が政策金利を 1.5% に引き上げ決定。年 3 回の利上げは 37 年ぶりと報じた。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": "2026-12-18T11:58:01+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@tv_asahi_news",
+      "url": "https://x.com/tv_asahi_news/status/2134127677774979148",
+      "text": "日銀の政策金利 1.5% 程度への引き上げについて、変動金利で住宅を買った人から「想定外」との声を伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "boj-rate-hike"
+      ],
+      "posted_at": "2026-12-19T12:24:23+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-21",
+      "title": "イーサリアム「ヘゴタ」開発用ネットワーク立ち上げ（目標）",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=752886",
+      "kind": "event",
+      "note": "仕様確定は 12 月 29 日が目標。ML-DSA 対応は 21〜22 日に判断予定（CoinPost 報道）",
+      "category": "crypto"
+    }
+  ]
+}
