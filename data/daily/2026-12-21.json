@@ -1,0 +1,752 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T05:40:00+09:00",
+  "stats": {
+    "collected": 175,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 38,
+      "tech_blog": 77,
+      "news": 60
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "Anthropic への反発が拡大。LLM 事前学習研究のブロック方針への批判投稿が HN 2,812 pt を集め、Opus 5.5 が生物学寄りのコードを拒否するという報告（1,761 pt）や、Anthropic のクローラー遮断・解約を呼びかける投稿も上位に並んだ。",
+      "keywords": [
+        "anthropic",
+        "ai-safety",
+        "ai-research"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "1Password の 11 月の侵害は、偽の採用面接で渡されたコーディング課題が発端と判明。業務用 Linux 端末から GitHub トークンを盗まれ、不正コードが本番に 24 分載った。保管庫は無事で、同社はツール未導入の Linux 端末を機密リソースから締め出した。",
+      "keywords": [
+        "security-incident",
+        "supply-chain"
+      ]
+    },
+    {
+      "category": "be",
+      "text": "TypeScript 7.1 の Content Mappers が話題（HN 465 pt）。SQL や CSS などを外部プロセスで仮想 TS モジュールに変換し、tsc とエディタで型検査できる。",
+      "keywords": [
+        "typescript"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "FRB は 12 月に 4.00〜4.25% へ利上げし、2027 年もさらに 2 回の利上げが中心シナリオ。ビットコインは 16 日に一時 690 万円まで下げ、23 日の米 PCE が次の材料とされる。",
+      "keywords": [
+        "us-rates",
+        "bitcoin"
+      ]
+    },
+    {
+      "category": "realestate",
+      "text": "日銀の 1.5% 利上げを受け、主要 12 行の変動金利は 1 年で 0.5〜1.0 ポイント上昇。一方で長期金利の低下から 10 年固定を下げる銀行も出て、変動と固定の差が縮まりつつある。",
+      "keywords": [
+        "mortgage-rates",
+        "boj-rate-hike"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-21-hn-anthropic-backlash",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "source": "twitter.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T23:06:24+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-safety",
+        "ai-research",
+        "claude"
+      ],
+      "score": 100,
+      "why": "HN 2812 pt・関連スレッド（Opus 5.5 の「生物学隣接コード」拒否 1761 pt、Anthropic のクローラー遮断 1218 pt、MITNC ライセンス 2059 pt など）を統合",
+      "read_min": 8,
+      "tldr": "Anthropic が次の Opus から LLM 事前学習研究の支援をブロックすると表明したことへの批判が HN で最大の話題に。同時に、Opus 5.5 が血液細胞の機械学習解析など生物学寄りのコードを「[bio]」フラグで拒否するという研究者の報告（HN 1761 pt）も広がった。",
+      "points": [
+        "批判投稿は、Transformer などの公開研究の上に成り立つ企業が研究を制限するのは矛盾だと指摘。HN では Anthropic のトラフィックを遮断する robots 設定集（1218 pt）や「Cancel Claude」サイト（275 pt）も上位に入った",
+        "拒否を報告したのはポスドク研究者で、Claude for Science の契約が約 2 か月は問題なく使えていたが、Opus 5.5 でほぼ全ての解析コードが拒否され、Fable 5.2 では動いたという。コメントでは配列データや受容体生物学でも誤検知が出るとの報告が続いた",
+        "拒否メッセージは誤検知を減らすよう改善中とし、サポート記事へ誘導している。コメント欄では安全対策を支持する声と、オープンウェイトモデルへの移行を表明する声に分かれた"
+      ],
+      "code": null,
+      "signal": "▲ 2812",
+      "pick": true
+    },
+    {
+      "id": "2026-12-21-hn-claude-api-rates",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "title": "Don't pay Claude API rates",
+      "source": "lukasschwab.me",
+      "source_group": "hackernews",
+      "published_at": "2026-12-20T07:47:07+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm-cost",
+        "anthropic",
+        "benchmark"
+      ],
+      "score": 94,
+      "why": "HN 945 pt",
+      "read_min": 6,
+      "tldr": "Artificial Analysis の Intelligence Index とタスクあたりコストを比べると、Anthropic の API は性能の割に割高だと論じる記事。トークン単価は OpenAI と同じでも、Claude はタスクあたりのトークン消費が多いのが原因だとしている。",
+      "points": [
+        "コストと性能のフロンティアに乗る Claude は Fable 5.2 だけで、それも最高スコアだからという位置づけ",
+        "Fable 5.2 は GPT-6.3 Astra に比べ指数が +0.74 高いだけで、タスクあたりコストは 4.3 倍",
+        "GPT-6.2 Sol (max) は Sonnet 5.5 (high) より指数が 20 高く、コストは 38% 低いとする。価格もモデルも頻繁に変わるため暫定的な結論と断っている"
+      ],
+      "code": null,
+      "signal": "▲ 945",
+      "pick": true
+    },
+    {
+      "id": "2026-12-21-hn-ts-content-mapper",
+      "url": "https://colinhacks.com/essays/typescript-content-mappers",
+      "title": "TypeScript's new Content Mapper API is a big deal",
+      "source": "colinhacks.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-20T16:48:49+09:00",
+      "category": "be",
+      "keywords": [
+        "typescript",
+        "javascript"
+      ],
+      "score": 84,
+      "why": "HN 465 pt",
+      "read_min": 8,
+      "tldr": "TypeScript 7.1 の Content Mappers は、SQL や CSS など .ts 以外のファイルを外部プロセスで仮想 TypeScript モジュールに変換し、tsc とエディタで型検査できるようにする仕組み。生成した .d.ts やラッパーツールが不要になる。",
+      "points": [
+        "tsconfig.json にマッパーのパッケージを登録し、パッケージ側の package.json に起動コマンドと対象拡張子を書く",
+        "エラーは通常の tsc 診断として出せ、位置を元ファイルに対応付けるため、ホバー・定義ジャンプ・リネームが TS 以外のファイルでも効く",
+        "型検査専用で JavaScript は出力しないため、実行時にはバンドラーのプラグインや Node のローダーが別途必要"
+      ],
+      "code": {
+        "file": "tsconfig.json",
+        "lang": "json",
+        "text": "  \"contentMappers\": [\n    { \"package\": \"reylo\" },\n    { \"package\": \"css-modules-content-mapper\" }\n  ]\n}"
+      },
+      "signal": "▲ 465",
+      "pick": true
+    },
+    {
+      "id": "2026-12-21-hn-1password-breach",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "title": "1Password to stop using Linux devices after fake job interview led to breach",
+      "source": "theregister.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-20T00:15:45+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "supply-chain",
+        "data-breach"
+      ],
+      "score": 84,
+      "why": "HN 453 pt・はてブ（窓の杜）にも掲載",
+      "read_min": 7,
+      "tldr": "1Password の 11 月の侵害は、開発者が偽の採用面接で受け取ったコーディング課題を私物 PC で動かしたことが発端だった。攻撃者は業務用 Linux 端末から GitHub のトークンを盗み、未レビューのコードを本番にデプロイしたが、24 分でロールバックされた。",
+      "points": [
+        "11 月 14 日に課題リポジトリを受け取り、既存の SSH 接続から業務用 Linux 端末へ侵入。GitHub CLI の OAuth トークンを窃取し、11 月 19 日にワークフローを改変して本番デプロイした",
+        "米国環境（1Password.com）のユーザー情報の一部（氏名・メールアドレス・SRP 検証子・一部の招待/復旧用トークン）が流出。保管庫の中身と鍵は無事で、カナダ・欧州環境は影響なし",
+        "対策として業務端末へのリモート接続を遮断し、セキュリティツール一式のない Linux 端末は社内の機密リソースにサインインできないようにした。認証情報は全て交換・失効（窓の杜の記事による）"
+      ],
+      "code": null,
+      "signal": "B! · ▲ 453",
+      "pick": true
+    },
+    {
+      "id": "2026-12-21-hatena-codex-manga",
+      "url": "https://note.com/fresh_kiwi2408/n/nb4332c4e27f4",
+      "title": "「いかにもAI漫画」から脱却する。ChatGPT（Codex）と会話するだけで漫画がまるごと作れる制作キットと完全ガイド",
+      "source": "note.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-20T03:32:53+09:00",
+      "category": "ai",
+      "keywords": [
+        "image-generation",
+        "codex"
+      ],
+      "score": 88,
+      "why": "はてブ上位（buzz 88）",
+      "read_min": 15,
+      "tldr": "Codex（ChatGPT）のデスクトップアプリ 1 つで、AI っぽさの少ない漫画を会話だけで作るための制作キットとガイド。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-hn-cloudflare-fingerprint",
+      "url": "https://news.ycombinator.com/item?id=50975635",
+      "title": "Cloudflare blocks users who try to avoid being fingerprinted",
+      "source": "news.ycombinator.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-20T20:13:15+09:00",
+      "category": "sec",
+      "keywords": [
+        "cloudflare",
+        "privacy"
+      ],
+      "score": 85,
+      "why": "HN 516 pt",
+      "read_min": 3,
+      "tldr": "フィンガープリント対策をしているブラウザが Cloudflare に遮断される、というスクリーンショット付きの投稿。HN で 276 件のコメントが付いた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 516",
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-hn-deepseek-v41-flash",
+      "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+      "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+      "source": "compute.cheap",
+      "source_group": "hackernews",
+      "published_at": "2026-12-20T11:44:21+09:00",
+      "category": "ai",
+      "keywords": [
+        "deepseek",
+        "open-weight"
+      ],
+      "score": 84,
+      "why": "HN 466 pt",
+      "read_min": 3,
+      "tldr": "DeepSeek v4.1 Flash を毎秒 812 トークンで提供するとうたう推論サービスの紹介。HN で 221 件のコメント。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 466",
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-zenn-dpop",
+      "url": "https://zenn.dev/indigo_san/articles/dpop-instead-of-bearer",
+      "title": "Authorization: Bearer を書くのをやめて、DPoPを使おう",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-20T07:00:07+09:00",
+      "category": "sec",
+      "keywords": [
+        "authorization",
+        "oauth"
+      ],
+      "score": 83,
+      "why": "はてブ上位（buzz 83）",
+      "read_min": 12,
+      "tldr": "ブラウザやモバイルアプリなどのパブリッククライアントで Bearer トークンをそのまま使う代わりに、トークンを鍵に結び付ける DPoP を使おうと勧める解説記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-hatena-kishida-ai-work",
+      "url": "https://nowokay.hatenablog.com/entry/2026/12/20/003534",
+      "title": "知識差で価値を出す仕事がAIにとって代わられ、経験や人間関係、思考力が重要になった結果、夜型やリモートが不利になってきている",
+      "source": "nowokay.hatenablog.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-20T02:57:59+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-economy",
+        "remote-work"
+      ],
+      "score": 83,
+      "why": "はてブ上位（buzz 83）",
+      "read_min": 5,
+      "tldr": "知識の多さで価値を出す仕事が AI に置き換わり、即時性や人間関係が重要になった結果、夜型やリモートが不利になっていると感じるというエッセイ。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-hn-npr-ai-safety",
+      "url": "https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety",
+      "title": "Former employees say OpenAI and Anthropic prioritized winning over safety",
+      "source": "npr.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-19T22:39:22+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-safety",
+        "anthropic",
+        "openai"
+      ],
+      "score": 80,
+      "why": "HN 346 pt",
+      "read_min": 8,
+      "tldr": "OpenAI と Anthropic の元従業員が、両社は安全性より競争に勝つことを優先したと語ったと NPR が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 346",
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-hatena-smbc-app",
+      "url": "https://japan.cnet.com/article/35256666/",
+      "title": "三井住友銀行、iPhone版アプリの更新呼びかけ 前日に数百万円の不正出金報道",
+      "source": "japan.cnet.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-20T13:36:26+09:00",
+      "category": "sec",
+      "keywords": [
+        "mobile-banking",
+        "security-incident"
+      ],
+      "score": 72,
+      "why": "はてブ上位（buzz 72）",
+      "read_min": 4,
+      "tldr": "三井住友銀行が iPhone 版アプリの更新を呼びかけた。前日には利用者の口座から数百万円が不正に引き出されたと報じられていたが、届いたメッセージが正規の案内だったかなどは分かっていない。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-hn-3fs",
+      "url": "https://github.com/deepseek-ai/3fs",
+      "title": "3FS: High Performance Distributed Filesystem",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-21T03:22:56+09:00",
+      "category": "be",
+      "keywords": [
+        "deepseek",
+        "storage"
+      ],
+      "score": 66,
+      "why": "HN 123 pt",
+      "read_min": 5,
+      "tldr": "DeepSeek の高性能分散ファイルシステム 3FS のリポジトリが HN で再び話題に。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 123",
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-hn-google-code-graph",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "title": "Google releases an open-source tool that reduces coding agent token usage",
+      "source": "cloud.google.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-20T01:58:16+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "llm-cost"
+      ],
+      "score": 64,
+      "why": "HN 110 pt",
+      "read_min": 6,
+      "tldr": "Google Cloud が、コードをグラフとして Spanner に格納し、コーディングエージェントのトークン消費を減らすオープンソースツールを紹介した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 110",
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-hatena-ai-seo-poisoning",
+      "url": "https://www.sankei.com/article/20261220-X4XDY25EIBMI3NB7NVRQV7PFDM/",
+      "title": "汚染される検索結果、生成AIが偽ショッピングサイトに誘導 8月までで6千件超",
+      "source": "sankei.com",
+      "source_group": "news",
+      "published_at": "2026-12-20T17:37:03+09:00",
+      "category": "sec",
+      "keywords": [
+        "phishing",
+        "llm"
+      ],
+      "score": 61,
+      "why": "はてブ上位（buzz 61）",
+      "read_min": 4,
+      "tldr": "生成 AI に商品の販売サイトを尋ねると偽サイトが回答される事例が急増しているとセキュリティ会社が調査。偽サイトを検索上位に表示させる「ポイズニング」とみられる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-publickey-ipa-holiday",
+      "url": "https://www.publickey1.jp/blog/26/ipa_2.html",
+      "title": "IPA、年末年始の長期休暇期間におけるセキュリティ対策について「対応方針や手順をあらかじめ定めるよう準備を」",
+      "source": "publickey1.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-21T00:29:42+09:00",
+      "category": "sec",
+      "keywords": [
+        "incident-response"
+      ],
+      "score": 50,
+      "why": "IPA の公式の注意喚起（年末年始の休暇前）",
+      "read_min": 4,
+      "tldr": "IPA が年末年始の長期休暇に向け、インシデント時の対応方針や手順を事前に定めておくよう企業の経営者らに呼びかけた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-coinpost-btc-700man",
+      "url": "https://coinpost.jp/?p=752710",
+      "title": "ビットコイン、一時700万円割れ マイクロン決算と23日PCE発表が焦点｜bitbankアナリスト寄稿",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-20T11:30:57+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-etf",
+        "crypto-market"
+      ],
+      "score": 88,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "米ハイテク株安と FRB 高官のタカ派発言を受け、ビットコイン円は 16 日に一時 690 万円まで下落し、17 日時点で 730 万円台に戻した。現物 ETF からの資金流出が続いており、米ハイテク株に左右されやすい地合いとアナリストは見ている。",
+      "points": [
+        "16 日に一時 690 万円まで下落。15 日の戻り高値 747 万円台が上値の目安、5 日安値の 658 万円台が二番底の目安として挙げられている",
+        "米国の現物ビットコイン ETF は 16 日まで 5 営業日連続の純流出で、累計 10 億ドル超",
+        "材料は 23 日の米 11 月 PCE デフレーター、マイクロン決算で確認する AI 向け半導体需要、米中関係"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-21-diamond-fed-2027",
+      "url": "https://diamond.jp/articles/-/406201",
+      "title": "FRBは27年「2回利上げ」がメインシナリオ、政策判断の鍵はAI投資動向と金融市場の反応",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-21T04:13:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "us-rates",
+        "interest-rates",
+        "fed"
+      ],
+      "score": 80,
+      "why": "matched: 金利",
+      "read_min": 6,
+      "tldr": "FRB は 12 月 8〜9 日の FOMC で政策金利を 0.25% 引き上げて 4.00〜4.25% とし、年 2 回目の利上げを全会一致で決めた。FOMC 参加者の見通しでは 2027 年末に 4.625% と、さらに 2 回の利上げが中心シナリオになっている。",
+      "points": [
+        "政策金利見通しの中央値（2027 年末）は 4.625% で、9 月時点の 4.125% から引き上げ",
+        "長期の実質成長率は 2.0% → 2.2%、長期の政策金利水準は 3.2% → 3.4% にそれぞれ上方修正",
+        "記事はウォーシュ議長が市場の反応を見ながら慎重に進める姿勢をにじませたと分析。AI 投資動向に関する後半は有料部分で未確認"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-21-dfudosan-mortgage-dec",
+      "url": "https://diamond-fudosan.jp/articles/-/1113420",
+      "title": "2027年の住宅ローンは変動金利を選んでもいい？　12月利上げで来春に押さえておくべき銀行、金利タイプの選び方を解説！",
+      "source": "diamond-fudosan.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "boj-rate-hike"
+      ],
+      "score": 85,
+      "why": "matched: 住宅ローン, 金利",
+      "read_min": 8,
+      "tldr": "日銀は 12 月 18 日に政策金利を 1.5% 程度へ引き上げた一方、長期金利の低下を受けて 10 年固定を下げる銀行も出ており、変動と固定の差が縮まりつつある。主要 12 行の 1 年間の金利推移をまとめた記事。",
+      "points": [
+        "主要 12 行の変動金利は 1 年で 0.5〜1.0 ポイント上昇。上げ幅最大は SBI 新生銀行の 1.00 ポイント",
+        "10 年固定は 12 月時点で 12 行中 11 行が年 3% 以上だが、10 行は年内の最高水準を下回った。三菱 UFJ 銀行は 12 月に 0.300 ポイント下げて 3.590%",
+        "フラット 35（買取型）は 1 年で 1.970% → 3.850% と 1.880 ポイント上昇"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-21-minkabu-nikkei-1218",
+      "url": "https://minkabu.jp/news/4688385",
+      "title": "日経平均 大引け｜続伸、AI・半導体関連が買われ6万円台回復（12月18日）",
+      "source": "minkabu.jp",
+      "source_group": "news",
+      "published_at": "2026-12-18T15:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 70,
+      "why": "前営業日の国内株式市況",
+      "read_min": 3,
+      "tldr": "18 日の日経平均は前日比 716 円高の 60,482 円で続伸し、8 日以来の 6 万円台を回復した（data/markets.json でも確認）。同日の米国株は S&P 500 が +1.46%、NASDAQ が +1.92%。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-morningstar-flows-nov",
+      "url": "https://global.morningstar.com/ja/funds/japan-asset-flows-updatenovember-2026",
+      "title": "【投信資金フロー動向】2026年11月",
+      "source": "morningstar.com",
+      "source_group": "news",
+      "published_at": null,
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "new-nisa"
+      ],
+      "score": 80,
+      "why": "matched: インデックス, nisa",
+      "read_min": 4,
+      "tldr": "11 月の国内公募追加型株式投信への純資金流入は推計約 1 兆 7,585 億円で、15 か月連続の 1 兆円超（検索結果の要約による）。流入の中心は引き続きインデックス・ファンド。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-diamond-yen-2027",
+      "url": "https://diamond.jp/articles/-/406252",
+      "title": "27年も「円買い復活」の可能性は低い、貿易・サービス・金融の3つの収支から円相場の行方を読み解く",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-21T04:18:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "interest-rates"
+      ],
+      "score": 75,
+      "why": "matched: 金利, 為替",
+      "read_min": 6,
+      "tldr": "貿易赤字の拡大しやすさ、旅行収支黒字の頭打ち、企業・家計の海外投資の継続を理由に、2027 年も円高への転換は期待しにくいとする為替見通し記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-diamond-megabank-2027",
+      "url": "https://diamond.jp/articles/-/404896",
+      "title": "【27年の銀行業界】最高益に沸くメガバンクに迫る資金調達の難局、金利上昇による増益効果に「陰り」",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-21T04:55:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "banks",
+        "interest-rates"
+      ],
+      "score": 60,
+      "why": "matched: 金利",
+      "read_min": 6,
+      "tldr": "メガバンク 3 社は金利上昇で中間期に過去最高益を更新したが、預金獲得競争で調達コストが膨らみ、利上げの増益効果に陰りが見え始めていると解説する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-coinpost-weekly-1218",
+      "url": "https://coinpost.jp/?p=752743",
+      "title": "週刊仮想通貨ニュース（12/18）｜量子対策・半減期後のBTC採掘コスト・国税庁の取引調査のまとめ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-20T09:25:23+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-tax"
+      ],
+      "score": 70,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "今週の暗号資産ニュースのまとめ。半減期前の価格パターン、公開鍵が露出したビットコインの減少、半減期後の採掘コストなどが関心を集めた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-diamond-bayview",
+      "url": "https://diamond.jp/articles/-/406311",
+      "title": "「今も個人投資家が犠牲に」日本の資産運用業界の構造的欠陥とは？ベイビューの八木社長に聞く",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-21T04:25:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "asset-management"
+      ],
+      "score": 50,
+      "why": "関心周辺（投資信託の運用会社）",
+      "read_min": 6,
+      "tldr": "独立系運用会社ベイビュー・アセット・マネジメントのトップに、日本の資産運用業界の構造的な問題などを聞いたインタビュー。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-yomiuri-yucho-limit",
+      "url": "https://www.yomiuri.co.jp/economy/20261219-GYT1T00316/",
+      "title": "ゆうちょ銀「限度額撤廃」巡り綱引き激化…利用者逸失利益は年485億円、民間金融機関は反発",
+      "source": "yomiuri.co.jp",
+      "source_group": "news",
+      "published_at": "2026-12-20T08:59:06+09:00",
+      "category": "macro",
+      "keywords": [
+        "banks",
+        "deposits"
+      ],
+      "score": 45,
+      "why": "関心周辺（預金・金利）",
+      "read_min": 4,
+      "tldr": "ゆうちょ銀行が通常貯金の預入限度額（1300 万円）の撤廃を政府に求めており、民間金融機関が反発している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-21-diamond-mansion-kanri",
+      "url": "https://diamond.jp/articles/-/406101",
+      "title": "「マンション管理委託費、2割値上げします」と管理会社に言われたら？値上げ幅最小で切り抜ける交渉術",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-21T04:10:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "condo"
+      ],
+      "score": 45,
+      "why": "関心周辺（不動産）",
+      "read_min": 6,
+      "tldr": "管理会社から管理委託費の値上げを通知された管理組合向けに、マンション管理士が撤退されずに値上げ幅を抑える交渉の仕方を解説する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@mark_k",
+      "url": "https://x.com/mark_k/status/2134189805395120497",
+      "text": "Transformer を発明した Google の研究者が公開をためらわなかったからこそ今の Anthropic がある、と同社の研究制限を批判。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-research"
+      ],
+      "posted_at": "2026-12-19T23:06:24+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "text": "『Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code』のスレッド。523 件のコメント",
+      "metrics": "▲ 1,761  ✉ 523",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-safety"
+      ],
+      "posted_at": "2026-12-20T03:29:30+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50976255",
+      "text": "『Block Anthropic traffic from your websites』のスレッド。510 件のコメント",
+      "metrics": "▲ 1,218  ✉ 510",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "anthropic"
+      ],
+      "posted_at": "2026-12-20T21:37:23+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@GrahamHelton3",
+      "url": "https://x.com/GrahamHelton3/status/2133634107728957557",
+      "text": "1Password の根本原因分析を高く評価し、偽の採用面接→課題のマルウェア→私物 PC で実行、という流れを要約。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "supply-chain"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@TheHackersNews",
+      "url": "https://x.com/TheHackersNews/status/2133812004527726856",
+      "text": "1Password の侵害は LinkedIn の偽面接が発端で、GitHub 認証情報の窃取と本番コードの改ざんにつながったが、暗号化された保管庫は盗まれていないと報じた。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "data-breach"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@nikkei",
+      "url": "https://x.com/nikkei/status/2133758655904313561",
+      "text": "日銀が政策金利を 1.5% に引き上げ決定、37 年ぶりの年 3 回利上げと速報。",
+      "metrics": null,
+      "heat": null,
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50974454",
+      "text": "『TypeScript's new Content Mapper API is a big deal』のスレッド。117 件のコメント",
+      "metrics": "▲ 465  ✉ 117",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "typescript"
+      ],
+      "posted_at": "2026-12-20T16:48:49+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-23",
+      "title": "米 11 月 PCE デフレーター発表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=752710",
+      "kind": "event",
+      "note": "暗号資産・米国株の材料として注目（CoinPost のアナリスト寄稿で日付を確認）",
+      "category": "macro"
+    }
+  ]
+}
