@@ -1,0 +1,815 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T05:50:00+09:00",
+  "stats": {
+    "collected": 236,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 49,
+      "tech_blog": 90,
+      "news": 91,
+      "official": 6
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "Anthropic の事前学習研究ブロックへの反発が 3 日目に。Opus 5.6 がトークナイザー作成を拒んだ共有チャット（HN 2,784 pt）や XSS 監査の中断が話題になり、Max 解約や Claude Code からの移行先を問うスレッドが上位を占めた。",
+      "keywords": [
+        "anthropic",
+        "claude",
+        "ai-research"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Mistral の CEO が「他人から学んだのに」と批判した一方、同社は科学者向け「Mistral Discovery」を発表。Kimi K3.2 Flash やエージェントのログを公開研究に提供する呼びかけも注目を集めた。",
+      "keywords": [
+        "mistral",
+        "open-weight",
+        "ai-research"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "三菱UFJ銀行が「広告を見ただけで iPhone が感染し不正送金の恐れ」と注意喚起。背景の攻撃ツール Coruna / DarkSword は古い iOS が対象で、更新が最大の対策。",
+      "keywords": [
+        "malware",
+        "apple",
+        "mobile-banking"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "ビットコインの実現時価総額は月間 6.2% 減と 2020 年以降最速の縮小。米現物 ETF は約 10 億ドルの純流出に転じ、野村傘下のレーザー・デジタルは取引の大半を停止したと報じられた。",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-etf",
+        "crypto-exchange"
+      ]
+    },
+    {
+      "category": "realestate",
+      "text": "日銀の 1.5% への利上げ後、住宅ローンは変動金利が上がる一方で固定金利を下げる銀行もあり、両者の差が縮小。日経平均は 22 日に 425 円安の 6 万 1013 円。",
+      "keywords": [
+        "mortgage-rates",
+        "boj-rate-hike",
+        "nikkei225"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-23-hn-tokenizer-refusal",
+      "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+      "title": "“I can't give you that tokenizer”",
+      "source": "claude.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T08:34:20+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude",
+        "tokenization",
+        "ai-research"
+      ],
+      "score": 100,
+      "why": "HN 2784 pt・関連スレッド（家系図調査のブロック 826 pt、数論・代数幾何のブロック 695 pt、Astra のコード拒否 337 pt）を統合",
+      "read_min": 8,
+      "tldr": "Opus 5.6 がトークナイザーの作成を断った共有チャットが HN で 2,784 pt を集めた。12 月 18 日に表明された事前学習研究のブロックが、パーサー用トークナイザーのような基本的な開発作業や数学・家系図調査にまで及んでいるという報告が相次いでいる。",
+      "points": [
+        "トップコメントは「ときどき作業を拒否する道具」は業務に使えないと指摘し、複数ベンダーのモデルやオープンモデルを併用してリスクを分散すべきという意見が多い",
+        "トークナイズ研究者のコメントでは、Claude のトークナイザーは BPE ではなく非公開で、API のトークン数から一部が逆解析されているにとどまる",
+        "同日、数論・代数幾何の研究がブロックされる（695 pt）、自分の家系図調査がブロックされる（826 pt）といった過剰ブロックの報告も上位に入った"
+      ],
+      "code": null,
+      "signal": "▲ 2784",
+      "pick": true
+    },
+    {
+      "id": "2026-12-23-hn-claude-xss-audit",
+      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+      "source": "comentr.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T15:05:14+09:00",
+      "category": "sec",
+      "keywords": [
+        "claude",
+        "ai-security",
+        "security-research"
+      ],
+      "score": 100,
+      "why": "HN 1587 pt",
+      "read_min": 5,
+      "tldr": "自分のサイトの XSS 監査を Claude に頼んだ利用者が、セキュリティ用途の利用申請（Defense Access）なしでは最後まで進められなかったと報告し、HN で 1,587 pt を集めた。",
+      "points": [
+        "コメントでは、Claude は脆弱なコードの指摘はするがエクスプロイトスクリプトは生成しない、という線引きが説明されている",
+        "投稿者は「バグをコードで証明→修正→テスト再実行」という敵対的テスト駆動のワークフローを使っており、証明コードが書けないと監査が止まる",
+        "申請フォームは企業の業務利用を前提にした文面だったが、個人として申請し、顔認証と本人確認を経て承認されたと報告している"
+      ],
+      "code": null,
+      "signal": "▲ 1587",
+      "pick": true
+    },
+    {
+      "id": "2026-12-23-hn-mistral-ceo-anthropic",
+      "url": "https://x.com/arthurmensch/status/2134902728568774739",
+      "title": "Not a great way for paying back what you learned from others",
+      "source": "x.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-21T18:32:34+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "mistral",
+        "ai-research",
+        "licensing"
+      ],
+      "score": 99,
+      "why": "HN 1365 pt・GIGAZINE の解説記事（はてブ 10）を統合",
+      "read_min": 3,
+      "tldr": "Mistral AI の Arthur Mensch CEO が、Claude による事前学習研究をブロックする Anthropic の方針を「他人から学んだことへの恩返しとしては良くない」と批判。DeepMind のチンチラ則論文を引き合いに出した投稿が HN で 1,365 pt を集めた。",
+      "points": [
+        "GIGAZINE によると、Anthropic は 12 月 18 日に Claude Opus 5.6 から事前学習研究をブロックすると決め、将来は強化学習も対象になる可能性がある。理由は危険な AI モデル構築の防止",
+        "日常的なコーディング、金融、レコメンド、不正検知などの機械学習は対象外とされている",
+        "Mistral 自身も過去に自社モデルで他社モデルを学習させることを禁じていたが、2023 年 12 月にその条項を削除している"
+      ],
+      "code": null,
+      "signal": "▲ 1365",
+      "pick": true
+    },
+    {
+      "id": "2026-12-23-hn-cancel-anthropic-max",
+      "url": "https://news.ycombinator.com/item?id=51002983",
+      "title": "I'm canceling my Anthropic Max subscription",
+      "source": "news.ycombinator.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T16:34:38+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude",
+        "coding-agent"
+      ],
+      "score": 97,
+      "why": "HN 1230 pt・関連スレッド（Claude Code からの移行先 1091 pt、仕事で Claude をやめるか 274 pt）を統合",
+      "read_min": 6,
+      "tldr": "数学・研究・生物・セキュリティへの制限を理由に Anthropic Max を解約するという Ask HN が 1,230 pt。Claude Code からの乗り換え先を尋ねるスレッド（1,091 pt）も上位に並び、移行先の議論が広がっている。",
+      "points": [
+        "コメントには、Opus 5.6 の安全策で未解決の数学問題が拒否されたり Opus 5.5 に格下げされたりするため Ultra アカウント 5 つを解約したという報告もある",
+        "移行先として Gemini・Antigravity・Codex・Kimi・GLM などが挙がり、llama.cpp・vLLM・Ollama・MLX によるローカル運用も議論されている",
+        "OpenRouter や Bedrock 経由で同等のモデルは使えても、Claude Code に匹敵するハーネスが必要という指摘もある"
+      ],
+      "code": null,
+      "signal": "▲ 1230",
+      "pick": true
+    },
+    {
+      "id": "2026-12-23-hn-opus-5-6-retention",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "title": "Opus 5.6 and Sonnet 5.6",
+      "source": "anthropic.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T04:36:02+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "privacy"
+      ],
+      "score": 98,
+      "why": "B! 57・HN 1276 pt・関連スレッド（データ保持が既定で必須 470 pt、Simon Willison の評価 695 pt）を統合",
+      "read_min": 5,
+      "tldr": "前日発表の Opus 5.6 / Sonnet 5.6 のスレッドが 2 日目も上位。changelog では Opus 5.6 はデータ保持が既定で必須とされ、ZDR（ゼロデータ保持）の組織は対象外なら保持を有効にするまでエラーになると案内されている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 57 · ▲ 1276",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-hn-deepseek-anthropic-regulation",
+      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+      "source": "mutable.cc",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T11:18:16+09:00",
+      "category": "ai",
+      "keywords": [
+        "deepseek",
+        "anthropic",
+        "ai-regulation",
+        "llm-cost"
+      ],
+      "score": 97,
+      "why": "HN 1167 pt",
+      "read_min": 6,
+      "tldr": "DeepSeek の低価格が Anthropic の規制への働きかけの背景にあるのではないか、と論じるブログ記事。605 件のコメントがつき、議員と Anthropic のつながりを調べた記事（273 pt）も上位に入った。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1167",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-hn-mistral-discovery",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "source": "mistral.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T00:58:09+09:00",
+      "category": "ai",
+      "keywords": [
+        "mistral",
+        "ai-research"
+      ],
+      "score": 93,
+      "why": "HN 881 pt",
+      "read_min": 5,
+      "tldr": "Mistral AI が科学者向けの AI 製品「Mistral Discovery」を発表。Anthropic の研究ブロックへの反発が続くなかでの発表として注目された。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 881",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-hn-kimi-k3-2-flash",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "title": "Kimi K3.2 Flash",
+      "source": "kimi.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T11:10:43+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "llm"
+      ],
+      "score": 93,
+      "why": "HN 874 pt",
+      "read_min": 4,
+      "tldr": "Moonshot AI の Kimi が新モデル「K3.2 Flash」を公開。Claude からの移行先候補の一つとして HN でも言及されている。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 874",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-hn-commontraces",
+      "url": "https://commontraces.org/",
+      "title": "Upload your agent logs to accelerate open-source LLM research",
+      "source": "commontraces.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T04:52:37+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-research",
+        "oss",
+        "coding-agent"
+      ],
+      "score": 93,
+      "why": "HN 925 pt・「解約せずにトレースを公開しよう」（811 pt）を統合",
+      "read_min": 3,
+      "tldr": "コーディングエージェントのログ（トレース）を集めてオープンな LLM 研究に提供する呼びかけ。関連して、サブスクリプションを解約するよりトレースを公開しようと訴える記事も 811 pt を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 925",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-hn-linux-apple-silicon",
+      "url": "https://aurorasilicon.org/",
+      "title": "Linux on Apple Silicon M1-M6",
+      "source": "aurorasilicon.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T22:38:26+09:00",
+      "category": "be",
+      "keywords": [
+        "linux",
+        "apple"
+      ],
+      "score": 87,
+      "why": "HN 580 pt",
+      "read_min": 4,
+      "tldr": "Apple Silicon（M1〜M6）で Linux を動かすプロジェクトのサイト。477 件のコメントがついた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 580",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-hn-antigravity-mobile",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "title": "Google Antigravity on Android and iOS",
+      "source": "antigravity.google",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T02:48:14+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "coding-agent",
+        "mobile-app"
+      ],
+      "score": 86,
+      "why": "HN 538 pt",
+      "read_min": 3,
+      "tldr": "Google のエージェント型開発環境 Antigravity が Android / iOS で使えるようになった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 538",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-github-git-2-98",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "title": "Highlights from Git 2.98",
+      "source": "github.blog",
+      "source_group": "news",
+      "published_at": "2026-12-22T02:30:16+09:00",
+      "category": "be",
+      "keywords": [
+        "git",
+        "oss"
+      ],
+      "score": 86,
+      "why": "HN 262 pt・GitHub 公式ブログ",
+      "read_min": 8,
+      "tldr": "Git 2.98 のハイライト。RSS の要約によると、大規模リポジトリへの push の高速化などが含まれる。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 262",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-smhn-mufg-iphone-malware",
+      "url": "https://smhn.info/202612-mufg-bank-iphone-ad-display-malware-warning",
+      "title": "広告を見ただけでiPhoneが感染。三菱UFJ銀行、口座から不正送金の可能性を注意喚起",
+      "source": "smhn.info",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-22T11:46:03+09:00",
+      "category": "sec",
+      "keywords": [
+        "malware",
+        "apple",
+        "mobile-banking",
+        "zero-day"
+      ],
+      "score": 85,
+      "why": "はてブ 347・piyolog のまとめ（はてブ 109）を統合",
+      "read_min": 8,
+      "tldr": "三菱UFJ銀行が 12 月 21 日、広告を表示しただけで iPhone が不正プログラムに感染し口座から不正送金される恐れがあると注意喚起。背景にある iPhone 向け攻撃ツール「Coruna」「DarkSword」を piyolog が整理している。",
+      "points": [
+        "Coruna は iOS 13.0〜17.2.1、DarkSword は iOS 18.4〜18.7 が対象。どちらも Apple が 2026 年 3 月までに修正版（iOS 15.8.7 / 16.7.15 / 18.7.7 など）を出している",
+        "感染経路は Instagram 広告の表示、期限切れドメインの古いタグの悪用、A/B テストサービス経由の正規サイト改ざんなど。アプリ内ブラウザでの閲覧も対象になりうる",
+        "キーチェーンの認証情報・Cookie・暗号資産ウォレットなどが盗まれる。対策は iOS の更新、更新できない端末はロックダウンモード、別端末からのパスワード変更"
+      ],
+      "code": null,
+      "signal": "B! 347",
+      "pick": true
+    },
+    {
+      "id": "2026-12-23-hatena-blog-breach-2nd",
+      "url": "https://hatena-announce.hatenastaff.com/entry/2026/12/22/173000",
+      "title": "「はてなブログ」の脆弱性を悪用した不正アクセスによる情報漏えいおよびアカウントの不正利用に関するお詫びとご報告（第二報）",
+      "source": "hatenastaff.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-22T17:42:52+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident"
+      ],
+      "score": 70,
+      "why": "はてブ 127・はてなの公式発表",
+      "read_min": 4,
+      "tldr": "はてなが、12 月 11 日に公表したはてなブログの脆弱性悪用による不正アクセスについて第二報を公表した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 127",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-hn-portugal-cgd-cyberattack",
+      "url": "https://www.cgd.pt/",
+      "title": "Portugal's largest bank shuts website and app after cyberattack",
+      "source": "cgd.pt",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T05:57:27+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "banks"
+      ],
+      "score": 74,
+      "why": "HN 228 pt",
+      "read_min": 2,
+      "tldr": "ポルトガル最大の銀行 CGD がサイバー攻撃を受け、Web サイトとアプリを停止したとして HN で話題に。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 228",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-coinpost-btc-realized-cap",
+      "url": "https://coinpost.jp/?p=753180",
+      "title": "ビットコインの資金流出、2020年以降で最大ペース＝グラスノード",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-22T22:30:12+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market",
+        "bitcoin-etf",
+        "on-chain"
+      ],
+      "score": 88,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "グラスノードによると、ビットコインの実現時価総額は月間 6.2% 減と 2020 年以降で最も速いペースで縮小。米現物 ETF は前週の純流入から約 10 億ドルの純流出に転じ、ネットワーク手数料も約 6 年 8 カ月ぶりの低水準になった。",
+      "points": [
+        "実現時価総額の減少率は前週の 4.9% から 6.2% に拡大。以前より安い価格で持ち主が替わっているとの分析",
+        "オプション建玉は約 65 万 6,700 BTC と 2023 年以降で最大、先物建玉も約 52 万 8,300 BTC に増加。プットの割高感は低下したが平常より高い",
+        "グラスノードは、需要が確定損失を吸収するには弱すぎるとみている。含み益状態の BTC は供給の 42.1%"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-23-coinpost-laser-digital",
+      "url": "https://coinpost.jp/?p=753096",
+      "title": "野村の仮想通貨子会社レーザー・デジタル、取引の大半を停止＝ブルームバーグ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-22T13:00:00+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-exchange",
+        "crypto-market",
+        "banks"
+      ],
+      "score": 72,
+      "why": "matched: 仮想通貨（大手証券グループの事業見直し）",
+      "read_min": 4,
+      "tldr": "ブルームバーグによると、野村 HD 傘下のレーザー・デジタルで取引業務の大半が止まっている。同社の不振も響いた欧州部門は 4 四半期連続の赤字で、野村は事業を全面的に見直したとされる。",
+      "points": [
+        "欧州部門の税引前損益は 2025 年 10〜12 月期から 4 四半期連続の赤字（106 億円→138 億円→117 億円→74 億円）。レーザー単体の損益は非開示",
+        "顧客向け仮想通貨ファンドの運用と関連企業への出資は継続。11 月には英マレックスへの売却検討も報じられたが最終決定はない",
+        "日本法人は 8 月に暗号資産交換業の登録を完了、米国では OCC が信託銀行設立を条件付きで予備承認している。野村は「通常の経営管理の一環」と説明"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-23-diamond-fudosan-mortgage-dec",
+      "url": "https://diamond-fudosan.jp/articles/-/1113420",
+      "title": "日銀利上げ後の住宅ローン金利：変動と固定の差が縮小",
+      "source": "diamond-fudosan.jp",
+      "source_group": "news",
+      "published_at": "2026-12-21T00:00:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "score": 85,
+      "why": "matched: 住宅ローン, 金利",
+      "read_min": 6,
+      "tldr": "日銀が 12 月 18 日に政策金利を 1.5% 程度へ引き上げた一方、長期金利の低下で固定金利を下げる銀行も出ており、変動と固定の差が縮まりつつある。主要 12 行の変動金利はこの 1 年で 0.5〜1.0 ポイント上昇した。",
+      "points": [
+        "変動金利の上昇幅は SBI 新生銀行の 1.00 ポイント（0.68%→1.68%）が最大。三井住友信託 0.97、りそな 0.61、みずほ 0.5 ポイント",
+        "10 年固定は 12 行中 11 行が 3% 以上（1 年前は 4 行が 1% 台）。フラット 35（買取型）は 1.970% から 3.850% へ 1.880 ポイント上昇",
+        "筆者は変動・固定の両方で本審査まで進め、金利タイプの変更期限と再審査の要否を確認しておくよう勧めている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-23-nikkei-fsa-firewall",
+      "url": "https://www.nikkei.com/article/DGXZQOUB1311Q0T11C26A2000000/",
+      "title": "銀行・証券「ファイアーウォール規制」緩和へ、一体営業を解禁 金融庁検討",
+      "source": "nikkei.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-22T11:38:34+09:00",
+      "category": "macro",
+      "keywords": [
+        "fsa",
+        "banks"
+      ],
+      "score": 75,
+      "why": "金融庁の制度見直し（報道）・はてブ 13",
+      "read_min": 4,
+      "tldr": "金融庁が、同じグループの銀行と証券会社による一体的な営業を解禁する検討に入ったと日経が報道。顧客企業の情報共有の制限を緩め、融資と新株・社債を組み合わせた提案をしやすくする。時期や条件は有料部分で確認できていない。",
+      "points": [],
+      "code": null,
+      "signal": "B! 13",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-kabutan-nikkei-1222",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612221180",
+      "title": "日経平均 22日終値は 425 円安の 6 万 1013 円（4 日ぶり反落）",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": "2026-12-22T15:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks",
+        "semiconductor"
+      ],
+      "score": 70,
+      "why": "matched: 株式（前営業日の終値）",
+      "read_min": 2,
+      "tldr": "12 月 22 日の日経平均は前日比 425.16 円安の 61,013.60 円で 4 日ぶりに反落。検索結果の要約では、米議会の半導体輸出規制強化の流れで半導体関連が売られたとされる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-diamond-fund-ranking",
+      "url": "https://diamond.jp/articles/-/406619",
+      "title": "投資信託「運用成績」ランキング【10年・5年・3年】長期では半導体、中期は銀行、短期は金鉱株ファンドが優勢",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-23T04:25:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "asset-management",
+        "new-nisa"
+      ],
+      "score": 70,
+      "why": "matched: nisa, 投資信託",
+      "read_min": 8,
+      "tldr": "期間別に投資信託の運用成績を比べたランキング記事。タイトルによると、長期は半導体、中期は銀行、短期は金鉱株のファンドが上位。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-diamond-50y-mortgage",
+      "url": "https://diamond.jp/articles/-/406517",
+      "title": "マンション価格7000万円から700万円も値下げ→「50年住宅ローンの総返済額」を見たら",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-22T17:00:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "condo"
+      ],
+      "score": 68,
+      "why": "matched: 金利, 住宅ローン",
+      "read_min": 6,
+      "tldr": "マンション価格に下落の兆しがある一方、日銀の利上げで住宅ローン金利が上がり、価格が下がっても返済負担が増えるケースを試算する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-coinpost-stablecoin-cap",
+      "url": "https://coinpost.jp/?p=753167",
+      "title": "ステーブルコイン時価総額、5月比で約4.8兆円減 流出続く＝アナリスト",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-22T22:00:13+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin",
+        "crypto-market"
+      ],
+      "score": 55,
+      "why": "matched: 仮想通貨",
+      "read_min": 3,
+      "tldr": "クリプトクアントのアナリストが、ステーブルコインの時価総額が約 2,800 億ドルから約 2,500 億ドルに縮小したと指摘した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-coinpost-pantera-fear",
+      "url": "https://coinpost.jp/?p=753159",
+      "title": "パンテラ、仮想通貨は「恐怖のピーク」に近いと分析 一段安の可能性も",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-22T16:00:36+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-market",
+        "post-quantum"
+      ],
+      "score": 55,
+      "why": "matched: 仮想通貨",
+      "read_min": 4,
+      "tldr": "パンテラ・キャピタルが投資家向けレターで、AI が暗号を破るとの懸念について市場は「恐怖のピーク」に近いとの見方を示した。価格がさらに悪化する可能性にも触れている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-coinpost-coinbase-pq",
+      "url": "https://coinpost.jp/?p=753033",
+      "title": "コインベース、保管ビットコインの9割以上が量子攻撃に耐性 残りも1月19日まで完了予定",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-22T11:30:21+09:00",
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "bitcoin",
+        "crypto-exchange"
+      ],
+      "score": 60,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "コインベースが保管するビットコインの 92% で量子攻撃への耐性を確保し、残りも 1 月 19 日までに完了する予定。ビットゴーも保管 BTC の 8 割超で対策済みとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-coinpost-bitmax-sell",
+      "url": "https://coinpost.jp/?p=753142",
+      "title": "韓国ビットマックス、保有ビットコイン全量売却へ USDTに転換",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-22T15:00:11+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-treasury",
+        "bitcoin"
+      ],
+      "score": 58,
+      "why": "matched: ビットコイン",
+      "read_min": 3,
+      "tldr": "韓国上場のビットマックスが保有する 551.5 BTC を全量売却して USDT に転換すると公示。売却予定額は約 42.4 億円で、取得原価の約半分にとどまる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-boj-cbdc-council",
+      "url": "http://www.boj.or.jp/paym/digital/dig261222a.pdf",
+      "title": "「第12回中央銀行デジタル通貨に関する連絡協議会」の開催について",
+      "source": "boj.or.jp",
+      "source_group": "official",
+      "published_at": "2026-12-22T12:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "cbdc",
+        "boj-policy"
+      ],
+      "score": 50,
+      "why": "日銀の公式発表",
+      "read_min": 2,
+      "tldr": "日本銀行が CBDC に関する民間事業者との連絡協議会の第 12 回開催を公表した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-boj-core-cpi",
+      "url": "http://www.boj.or.jp/research/research_data/cpi/index.htm",
+      "title": "消費者物価のコア指標",
+      "source": "boj.or.jp",
+      "source_group": "official",
+      "published_at": "2026-12-22T14:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "inflation",
+        "boj-statistics"
+      ],
+      "score": 50,
+      "why": "日銀の公式発表・はてブ 9",
+      "read_min": 2,
+      "tldr": "日本銀行が消費者物価のコア指標（刈込平均値・加重中央値・最頻値など）を更新した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 9",
+      "pick": false
+    },
+    {
+      "id": "2026-12-23-diamond-ai-bonds",
+      "url": "https://diamond.jp/articles/-/406615",
+      "title": "AI関連社債の「警告」、株式投資家に動揺広がる - WSJ PickUp",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-23T04:00:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "ai-economy",
+        "us-stocks"
+      ],
+      "score": 52,
+      "why": "matched: 米国株",
+      "read_min": 4,
+      "tldr": "AI 投資ブームを巡って社債市場が重要なシグナルを発しているとして、株式投資家が社債の動向に注目しているという WSJ の記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@GergelyOrosz",
+      "url": "https://x.com/GergelyOrosz/status/2135296311956054179",
+      "text": "Claude がソフトウェア開発で不安定だという話をよく聞くとし、LLM 周辺の基本的な作業やセキュリティ領域を隠れたガードレールが拒否する例として、Opus 5.6 がトークナイザーの作成を拒んだ開発者の事例を紹介。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude",
+        "tokenization"
+      ],
+      "posted_at": "2026-12-22T17:48:07+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@Yuchenj_UW",
+      "url": "https://x.com/Yuchenj_UW/status/2134118258559361398",
+      "text": "次の Opus からデータ・トークナイザー・アーキテクチャ・オプティマイザー・スケーリングの事前学習研究があらゆるモデルサイズでブロックされると要点を整理し、公開モデルでの GPU カーネル改善も抑えるとした点に注目。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-research"
+      ],
+      "posted_at": "2026-12-19T11:46:57+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@arthurmensch",
+      "url": "https://x.com/arthurmensch/status/2134902728568774739",
+      "text": "Mistral AI の CEO が、Anthropic の事前学習研究ブロックを「他人から学んだことへの恩返しとしては良くない」と批判。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "mistral"
+      ],
+      "posted_at": "2026-12-21T15:44:09+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=50999227",
+      "text": "『“I can't give you that tokenizer”』のスレッド。757 件のコメント。",
+      "metrics": "▲ 2,784  ✉ 757",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "tokenization"
+      ],
+      "posted_at": "2026-12-22T08:34:20+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51002442",
+      "text": "『Claude won't finish an XSS audit on my own website without “Defense Access”』のスレッド。477 件のコメント。",
+      "metrics": "▲ 1,587  ✉ 477",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "claude",
+        "ai-security"
+      ],
+      "posted_at": "2026-12-22T15:05:14+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51002983",
+      "text": "『I'm canceling my Anthropic Max subscription』のスレッド。338 件のコメント。",
+      "metrics": "▲ 1,230  ✉ 338",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "coding-agent"
+      ],
+      "posted_at": "2026-12-22T16:34:38+09:00"
+    }
+  ],
+  "releases": []
+}
