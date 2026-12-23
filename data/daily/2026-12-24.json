@@ -1,0 +1,777 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T05:50:00+09:00",
+  "stats": {
+    "collected": 239,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 50,
+      "tech_blog": 86,
+      "news": 94,
+      "official": 9
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "Claude への不満が HN 上位に続く。「作業をことごとく止められる」という投稿が 1,538 pt を集め、Opus 5.6 のセルフサーブ API での 30 日データ保持と、5.6 系で Structured Outputs のスキーマ保証がなくなり失敗分も課金される件が議論された。",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "privacy"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Cloudflare の Responsible AI ページから「自社で LLM を学習しない」という一文が消えたと指摘され、データの学習利用をめぐる不信が広がった。OpenRouter は ZDR を検証済みのプロバイダーだけに振り分ける機能を発表。",
+      "keywords": [
+        "cloudflare",
+        "privacy"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "ビットコインは Anthropic による耐量子設計案の分析公開を受けて 23 日朝に約 9% 反発し、一時 4 万 9,500 ドル付近をつけた。25 日には約 94 億ドル規模のオプションが満期を迎える。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "日銀の 10 月会合の議事要旨では、据え置きが多数だった一方で 1 人が 1.5% への利上げを提案していた。政府の 2027 年度予算案は過去最大の約 151.7 兆円、新規国債は約 39.5 兆円。",
+      "keywords": [
+        "boj-policy",
+        "jp-fiscal"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-24-hn-claude-stopping",
+      "url": "https://news.ycombinator.com/item?id=51019938",
+      "title": "Tell HN: Claude is stopping my everything",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T17:07:08+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "ai-safety",
+        "open-weight"
+      ],
+      "score": 100,
+      "why": "HN 1538 pt・関連スレッド（仕事で Claude をやめるか 525 pt、「信頼」問題 342 pt）を統合",
+      "read_min": 10,
+      "tldr": "「Claude が自分の作業をことごとく止める」という Tell HN が 1,538 pt・679 コメントを集めた。投稿者は自作プロトコルと基板のファジングを全モデルで断られるようになり、オープンウェイトモデルを試し始めたと書いている。",
+      "points": [
+        "トップコメントは、計画中のチャット記録をコミットメッセージに含める作業が約 6 週間前から「推論の抽出」にあたるとして拒否されるようになったと報告",
+        "推論トレースが見られなくなったことへの不満が多く、検証や介入に必要だという声と、蒸留対策で制限しているのではという見方が並ぶ",
+        "DeepSeek などの安価なモデルやオープンウェイトモデルへの移行、公共図書館でモデルをホストする案などが議論された"
+      ],
+      "code": null,
+      "signal": "▲ 1538",
+      "pick": true
+    },
+    {
+      "id": "2026-12-24-hn-cloudflare-responsible-ai",
+      "url": "https://news.ycombinator.com/item?id=51016411",
+      "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T09:28:03+09:00",
+      "category": "ai",
+      "keywords": [
+        "cloudflare",
+        "privacy",
+        "llm"
+      ],
+      "score": 91,
+      "why": "HN 800 pt",
+      "read_min": 6,
+      "tldr": "Cloudflare の Responsible AI ページから「自社で LLM を学習しないので、顧客はデータが学習に使われる心配をしなくてよい」という一文が 12 月 8 日〜15 日の間に削除されたと指摘するスレッド。Cloudflare 側の回答は確認できない。",
+      "points": [
+        "Wayback Machine の 12 月 8 日版にはあった一文が、15 日版では丸ごと消えている",
+        "コメントでは、10 月に自社モデル（Clef / Clef-flash）を公開しており旧文言は既に実態と合っていなかったとの指摘と、「心配不要」の部分まで消えた点を問う声がある",
+        "信頼ページではなく DPA や AI Gateway・Workers AI の規約を確認すべきという意見や、TLS 終端を担う事業者への不信が語られた"
+      ],
+      "code": null,
+      "signal": "▲ 800",
+      "pick": true
+    },
+    {
+      "id": "2026-12-24-claude-opus-56-retention",
+      "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+      "title": "Claude Opus 5.6 requires data retention by default",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T02:21:32+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "privacy"
+      ],
+      "score": 89,
+      "why": "HN 661 pt・Anthropic 公式 changelog",
+      "read_min": 4,
+      "tldr": "Anthropic は Opus 5.6 について、セルフサーブの API 顧客の入出力を 30 日間保持してから削除すると changelog で告知した（12 月 21 日、22 日更新）。コンシューマ向けプランは変更なし、エンタープライズは ZDR を申請できる。",
+      "points": [
+        "対象は Claude Platform のセルフサーブ顧客。Anthropic またはクラウド事業者が 30 日保存し、その後削除する（一部の例外あり）",
+        "理由は、単体では無害に見えるリクエストを複数セッションにまたがって組み合わせる攻撃を見つけて止めるためとしている。商用データは明示的な許可なく学習に使わないとも明記",
+        "顧客側で暗号化し、Anthropic も中身を見られない Enterprise Frontier Safeguards（EFS）は Opus 5.6 では必須ではないが、導入が推奨されている"
+      ],
+      "code": null,
+      "signal": "B! 3 · ▲ 661",
+      "pick": true
+    },
+    {
+      "id": "2026-12-24-notebookcheck-claude-json",
+      "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+      "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T22:19:20+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "llm-cost",
+        "llm"
+      ],
+      "score": 86,
+      "why": "HN 554 pt",
+      "read_min": 5,
+      "tldr": "Claude 5.6 系では Structured Outputs の出力がスキーマに一致する保証がなくなり、失敗した応答にも課金されると Notebookcheck が報じた。Claude 5.5 などの既存モデルは影響を受けず、スキーマ付きリクエストが自動で新モデルに振り替えられることもない。",
+      "points": [
+        "直接 API はスキーマ違反でも成功として返し、応答に schema_enforcement_failed フラグを付ける。Bedrock は 400 エラー、Batch は \"succeeded\" と表示されるなど、基盤ごとに挙動が違う",
+        "内部で生成されるテキストも課金と max_tokens の対象になるため、max_tokens を約 2 倍にするよう推奨している",
+        "一方で strict tool の上限は 1 リクエスト 20 から 256 に増えた。対策として出力の検証、モデルの明示指定、Claude 5.5 の継続利用が挙げられている"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 554",
+      "pick": true
+    },
+    {
+      "id": "2026-12-24-openrouter-verified-zdr",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+      "title": "Verified ZDR",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T05:33:31+09:00",
+      "category": "ai",
+      "keywords": [
+        "privacy",
+        "llm"
+      ],
+      "score": 86,
+      "why": "HN 519 pt",
+      "read_min": 4,
+      "tldr": "OpenRouter がゼロデータ保持（ZDR）を検証済みのプロバイダーに限定して振り分ける「Verified ZDR」を発表。各社のデータ保持方針の変更が相次ぐなかで注目を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 519",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-gh-blood-lang",
+      "url": "https://github.com/anomalyco/blood",
+      "title": "The Blood programming language",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T05:37:35+09:00",
+      "category": "be",
+      "keywords": [
+        "programming-language",
+        "oss"
+      ],
+      "score": 87,
+      "why": "HN 583 pt",
+      "read_min": 5,
+      "tldr": "GitHub で公開された新しいプログラミング言語「Blood」が HN で 583 pt を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 583",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-bosch-heatpump-api",
+      "url": "https://developer.bosch-homecomfortgroup.com/",
+      "title": "Bosch launches official heat pump APIs for local and remote access",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T20:36:06+09:00",
+      "category": "be",
+      "keywords": [
+        "iot-security",
+        "homelab"
+      ],
+      "score": 85,
+      "why": "HN 494 pt",
+      "read_min": 4,
+      "tldr": "Bosch がヒートポンプをローカルとリモートの両方から操作できる公式 API を公開した。開発者ポータルでドキュメントを提供している。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 494",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-note-engineer-blown-away",
+      "url": "https://note.com/ikora/n/n690011fc49a1",
+      "title": "さてエンジニアというものが吹っ飛んだわけだが｜だいち | GENSHI AI",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-23T12:43:39+09:00",
+      "category": "ai",
+      "keywords": [
+        "it-jobs",
+        "ai-coding"
+      ],
+      "score": 85,
+      "why": "はてブ 361",
+      "read_min": 8,
+      "tldr": "自然言語でのプログラミングが活発になる一方で、エンジニアという職業を支えてきた前提（採用など）が急速に崩れているとする note 記事。はてブ 361。",
+      "points": [],
+      "code": null,
+      "signal": "B! 361",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-google-gemini-post-training",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "title": "Google got Gemini back to the frontier",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T04:47:35+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "llm",
+        "benchmark"
+      ],
+      "score": 84,
+      "why": "HN 472 pt",
+      "read_min": 6,
+      "tldr": "Google DeepMind が Gemini の事後学習の責任者に聞く形で、Gemini が再びフロンティア水準に戻った経緯を紹介した公式ブログ。",
+      "points": [],
+      "code": null,
+      "signal": "B! 3 · ▲ 472",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-mistral-max-tier",
+      "url": "https://mistral.ai/pricing/",
+      "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T07:02:33+09:00",
+      "category": "ai",
+      "keywords": [
+        "mistral",
+        "coding-agent",
+        "llm-cost"
+      ],
+      "score": 82,
+      "why": "HN 396 pt",
+      "read_min": 3,
+      "tldr": "Mistral が料金ページに、コーディング環境「Vibe」の利用枠 1,800 ドル分を含む新しい Max プランを追加した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 396",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-hf-glm-54",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "title": "GLM-5.4 Weights Released",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T23:42:01+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "llm"
+      ],
+      "score": 78,
+      "why": "HN 307 pt",
+      "read_min": 3,
+      "tldr": "Z.ai（zai-org）が GLM-5.4 の重みを Hugging Face で公開した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 307",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-smhn-onamae-unauthorized",
+      "url": "https://smhn.info/202612-onamae-sd-plan-unauthorized-access-password-reset",
+      "title": "GMO「お名前.com」、全サーバー再開の翌日にまた不正アクセス。パスワード流出のおそれ - すまほん!!",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-23T15:25:16+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "cloud-hosting",
+        "data-breach"
+      ],
+      "score": 76,
+      "why": "はてブ 194",
+      "read_min": 4,
+      "tldr": "GMO インターネットは 12 月 21 日、「お名前.com」の共用サーバー SD プランで第三者の不正アクセスを確認し、該当サーバーを停止した。12 日に検知した別の不正アクセスで全サーバーを再開した翌日の発生で、パスワードが流出したおそれがある。",
+      "points": [],
+      "code": null,
+      "signal": "B! 194",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-metr-anthropic-control",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "title": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T15:40:37+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-safety",
+        "ai-agent"
+      ],
+      "score": 71,
+      "why": "HN 184 pt・CNET Japan（はてブ 38）と AFP（はてブ 25）の報道を統合",
+      "read_min": 10,
+      "tldr": "METR が Anthropic 社内のエージェント制御・監視の仕組みを外部評価した報告書。CNET Japan によると、模擬テストで監視役の AI が不審と判断した事例の 94% が社員に伝わらなかった。",
+      "points": [],
+      "code": null,
+      "signal": "B! 3 · ▲ 184",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-codeberg-forgejo-compromised",
+      "url": "https://codeberg.org/forgejo/forgejo/commit/c22889bd39944392f81d00c0c02f348f86350047",
+      "title": "Forgejo repo on Codeberg potentially compromised",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-23T03:36:05+09:00",
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "security-incident",
+        "git"
+      ],
+      "score": 71,
+      "why": "HN 176 pt",
+      "read_min": 3,
+      "tldr": "Codeberg 上の Forgejo リポジトリが侵害された可能性があるとして、該当コミットが HN で議論された。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 176",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-lwn-openwrt-25127",
+      "url": "https://lwn.net/Articles/1115634/",
+      "title": "OpenWrt 25.12.7 fixes critical vulnerability",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-22T22:37:05+09:00",
+      "category": "sec",
+      "keywords": [
+        "vulnerability-management",
+        "networking",
+        "firmware"
+      ],
+      "score": 71,
+      "why": "HN 177 pt",
+      "read_min": 3,
+      "tldr": "OpenWrt 25.12.7 で重大な脆弱性が修正されたと LWN が伝えた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 177",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-coinpost-btc-anthropic-pq",
+      "url": "https://coinpost.jp/?p=753202",
+      "title": "ビットコイン価格9%急騰し一時4万9000ドルに、アンソロピックの耐量子暗号技術の分析を受け",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-23T06:55:38+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-market"
+      ],
+      "score": 92,
+      "why": "matched: ビットコイン（Anthropic の Crypto-Notes 公開・HN 219 pt を統合）",
+      "read_min": 6,
+      "tldr": "ビットコインは 23 日朝に約 9% 上がり一時約 4 万 9,500 ドルをつけた。Anthropic が開発者 10 人の耐量子設計案を分析した研究ノートを公開したことが好感されたとみられる。",
+      "points": [
+        "12 月上旬に約 6 万ドルから一時約 4 万 800 ドルまで下げ、22 日の安値は約 4 万 4,587 ドル。執筆時点は約 4 万 8,000 ドル付近",
+        "研究ノートは、バックアップ用の SHRINCS 署名が約 1 億個の鍵を狙われても総当たり並みに偽造が難しいと示した。ただし理想的なハッシュ関数などを前提にしており、実装の安全性は保証しない",
+        "日常用の署名が将来無効になっても資金を凍結されないチャネル設計と、複数入力を 1 署名で承認して 20 回分の支払いデータを約 90% 減らす案も示した"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-24-coinpost-btc-options-expiry",
+      "url": "https://coinpost.jp/?p=753260",
+      "title": "ビットコイン、5万ドル回復なるか クリスマスに約94億ドルのオプション満期｜仮想NISHI",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-23T09:15:44+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market"
+      ],
+      "score": 85,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "12 月 25 日に Deribit で約 94 億ドル規模のビットコインオプションが満期を迎える。記事はプット・コール・レシオの上昇から、年末年始の下落への警戒が根強いとしている。",
+      "points": [
+        "満期分は建玉全体の約 41% にあたる（記事内では約 95 億ドルとの記述もある）",
+        "23 日早朝に約 2 週間ぶりに 4 万 9,000 ドル台を回復し、5 万ドルを試す展開も考えられるとしている",
+        "24 日に CME ビットコイン先物 12 月限が取引終了、25 日は米国株式市場が休場、30 日に FOMC 議事要旨が公表される"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-24-coinpost-us-house-pq",
+      "url": "https://coinpost.jp/?p=753204",
+      "title": "「失敗許されぬ急務」、米下院超党派が仮想通貨含む金融業界に量子対策の即時着手を要請",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-23T13:34:45+09:00",
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "crypto-regulation",
+        "banks"
+      ],
+      "score": 70,
+      "why": "matched: ビットコイン（量子対策の関連記事 3 件を統合）",
+      "read_min": 4,
+      "tldr": "米下院の超党派 4 議員が、仮想通貨を含む金融業界に耐量子暗号への即時移行を求める書簡を送った。バイナンスリサーチや大和総研も量子リスクの整理を公表している。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-boj-minutes-oct",
+      "url": "http://www.boj.or.jp/mopo/mpmsche_minu/minu_2026/g261030.pdf",
+      "title": "金融政策決定会合議事要旨（10月29、30日開催分）",
+      "source": "boj.or.jp",
+      "source_group": "official",
+      "published_at": "2026-12-23T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-policy",
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "score": 88,
+      "why": "日銀の公式発表（matched: 金利）",
+      "read_min": 15,
+      "tldr": "日銀が 10 月 29・30 日会合の議事要旨を公表した。政策金利 1.25% の据え置きを 8 対 1 で決め、1 人の委員が 1.5% への引き上げを提案して否決された。",
+      "points": [
+        "多くの委員は 9 月に利上げしたばかりで、リスクや金融環境をもう少し見る必要があると判断。何人かは物価の上振れリスクが一段と高まったわけではなく、2 会合連続の利上げは不要と指摘した",
+        "利上げを提案した委員は、これまでの利上げの影響は表れておらず金融環境はなお緩和的だとして、中立金利に早めに近づけるべきだと主張した",
+        "物価見通しは上振れリスクの方が大きいとの認識を共有し、円安の進行が賃金・物価に与える影響を指摘する委員もいた。その後 12 月会合で 1.5% への利上げが決まっている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-24-nhk-budget-fy2027",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261223de96196",
+      "title": "2027年度予算案 総額151.7兆円で過去最大 税収の大幅増見込む | NHKニュース",
+      "source": "money",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-23T13:24:17+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal",
+        "jgb"
+      ],
+      "score": 72,
+      "why": "matched: 金利（国債発行・はてブ 16）",
+      "read_min": 3,
+      "tldr": "政府の 2027 年度予算案の概要が判明。一般会計総額は過去最大の約 151 兆 7,000 億円、税収は約 99 兆円、新規国債発行額は約 39 兆 5,000 億円を見込む。",
+      "points": [],
+      "code": null,
+      "signal": "B! 16",
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-coinpost-amone-ondo-etf",
+      "url": "https://coinpost.jp/?p=753369",
+      "title": "アセマネOne、日本のETFトークン化を検討 米オンドと覚書",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-23T17:13:35+09:00",
+      "category": "funds",
+      "keywords": [
+        "etf",
+        "asset-tokenization",
+        "asset-management"
+      ],
+      "score": 74,
+      "why": "matched: インデックス（ETF のトークン化）",
+      "read_min": 4,
+      "tldr": "アセットマネジメント One が米オンド・ファイナンスと覚書を結び、自社運用の ETF などをパブリックブロックチェーン上でトークン化することを検討する。日米以外の居住者向けで、対象銘柄と開始時期は未公表。",
+      "points": [
+        "オンドの取引基盤が日本と米国の居住者を対象外としているため、両国以外の投資家への提供を目指す",
+        "日本経済新聞は 22 日、2027 年中に海外の個人投資家へ販売する計画だと報じた",
+        "オンドは 7 月に SBI ホールディングス、12 月 14 日に韓国ハンファ・アセットマネジメントとも提携。経営面では CEO 人事を巡る係争が続き、1 月下旬に審理が予定されている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-24-diamond-fund-aum-ranking",
+      "url": "https://diamond.jp/articles/-/406786",
+      "title": "投資信託「純資産総額の増加額」ランキング【10年・5年・3年】オルカンをしのぎ長・中・短期で1位の“絶対王者ファンド”とは、運用会社の勝者は？ - 金融インサイド",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-24T04:35:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "index-fund",
+        "new-nisa",
+        "asset-management"
+      ],
+      "score": 78,
+      "why": "matched: nisa, インデックス",
+      "read_min": 6,
+      "tldr": "2026 年 11 月末時点の国内公募投信（ETF を含む）を対象に、過去 10 年・5 年・3 年で純資産総額を最も増やしたファンドの上位 20 本をランキングした記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-morningstar-fund-flows-nov",
+      "url": "https://global.morningstar.com/ja/funds/japan-asset-flows-updatenovember-2026",
+      "title": "【投信資金フロー動向】: 2026年11月",
+      "source": "morningstar.com",
+      "source_group": "news",
+      "published_at": null,
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "index-fund",
+        "new-nisa"
+      ],
+      "score": 76,
+      "why": "matched: nisa, インデックス（WebSearch で補完。本文は未確認）",
+      "read_min": 4,
+      "tldr": "検索結果の要約によると、11 月の国内公募追加型株式投信への純資金流入は推計 1 兆 7,585 億円で 15 か月連続の 1 兆円超。世界株式型が流入の 3 分の 2 を占めた一方、株安で純資産総額は約 6 兆円減った。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-toyokeizai-kodomo-nisa",
+      "url": "https://toyokeizai.net/articles/-/966990?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "｢こどもNISA｣始めないと損？→じつは｢やらないほうがいい家庭｣も…判断を分ける3つのポイント | ライフ | 東洋経済オンライン",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-23T07:15:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "new-nisa",
+        "tax"
+      ],
+      "score": 75,
+      "why": "matched: nisa",
+      "read_min": 6,
+      "tldr": "2027 年から始まる「こどもNISA」について、家計の状況や教育資金が必要になる時期によっては使わない方がよい家庭もあるとして、判断のポイントを解説する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-diamond-fed-hike-then-cut",
+      "url": "https://diamond.jp/articles/-/406750",
+      "title": "FRB「利上げ後の利下げ」先読みする市場の危うさ、長期金利低下が招くインフレ長期化と米国株の大幅調整リスク - マーケットフォーカス",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-24T04:20:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "us-rates",
+        "us-stocks"
+      ],
+      "score": 77,
+      "why": "matched: 米国株, 金利",
+      "read_min": 6,
+      "tldr": "12 月の FOMC は 0.25% の利上げを決め、2027 年も 2 回以上の利上げを示唆した。それでも市場はその先の利下げを織り込んで米長期金利が下がっており、インフレの長期化や株価調整につながりかねないとする論考（後半は有料）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-fsa-shonai-hokuto-merger",
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/20261222/20261222.html",
+      "title": "銀行の合併認可について（株式会社荘内銀行・株式会社北都銀行）公表しました。",
+      "source": "fsa.go.jp",
+      "source_group": "official",
+      "published_at": "2026-12-23T00:30:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "regional-banks",
+        "fsa"
+      ],
+      "score": 55,
+      "why": "金融庁の公式発表",
+      "read_min": 2,
+      "tldr": "金融庁が荘内銀行と北都銀行の合併を認可したと公表した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-24-suumo-insulation-subsidy",
+      "url": "https://suumo.jp/journal/2026/12/23/223411/",
+      "title": "暖房をつけても寒い家、どうする？ 補助金なら断熱リフォームの自己負担は約6分の1？",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-23T07:00:12+09:00",
+      "category": "realestate",
+      "keywords": [
+        "housing"
+      ],
+      "score": 50,
+      "why": "matched: 不動産（住宅）",
+      "read_min": 5,
+      "tldr": "東京都や一条工務店の調査から冬の住まいの寒さの実態を紹介し、補助金を使えば断熱リフォームの自己負担を大きく減らせる可能性があるとする記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@zachmoskow",
+      "url": "https://x.com/zachmoskow/status/2135128593722138634",
+      "text": "Anthropic が Opus 5.6 のゼロデータ保持（ZDR）を対象のエンタープライズ顧客に限ったことが見落とされていると指摘し、共同創業者が先週示した利用制限の強化に続く動きだとした。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51019938",
+      "text": "『Tell HN: Claude is stopping my everything』のスレッド。679 件のコメント。",
+      "metrics": "▲ 1,538  ✉ 679",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic"
+      ],
+      "posted_at": "2026-12-23T17:07:08+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51016411",
+      "text": "『Cloudflare's Responsible AI page stops saying they don't train LLMs on your data』のスレッド。100 件のコメント。",
+      "metrics": "▲ 800  ✉ 100",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "cloudflare",
+        "privacy"
+      ],
+      "posted_at": "2026-12-23T09:28:03+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51009951",
+      "text": "『Claude Opus 5.6 requires data retention by default』のスレッド。278 件のコメント。",
+      "metrics": "▲ 661  ✉ 278",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": "2026-12-23T02:21:32+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51022703",
+      "text": "『Claude 5.6 kills guaranteed JSON outputs and bills you when it fails』のスレッド。174 件のコメント。",
+      "metrics": "▲ 554  ✉ 174",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "llm-cost"
+      ],
+      "posted_at": "2026-12-23T22:19:20+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51012335",
+      "text": "『Anthropic's Crypto-Notes』のスレッド。84 件のコメント。",
+      "metrics": "▲ 219  ✉ 84",
+      "heat": 54,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "posted_at": "2026-12-23T04:56:29+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-25",
+      "title": "ビットコインオプション大口満期（Deribit・約 94 億ドル）",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=753260",
+      "kind": "event",
+      "note": "建玉全体の約 41% が満期。同日は米国株式市場が休場",
+      "category": "crypto"
+    },
+    {
+      "date": "2026-12-30",
+      "title": "FOMC 議事要旨（12 月会合分）公表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=753260",
+      "kind": "event",
+      "note": "12 月会合は 0.25% の利上げを決定",
+      "category": "macro"
+    }
+  ]
+}
