@@ -1,0 +1,794 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T05:40:00+09:00",
+  "stats": {
+    "collected": 223,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 50,
+      "tech_blog": 79,
+      "news": 82,
+      "official": 12
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "アムステルダム地裁が仮処分でカメラ付き Meta グラスのオランダでの販売を即時禁止。録画データの AI 学習への利用も禁じ、GDPR 違反のリスクを理由に挙げた。",
+      "keywords": [
+        "meta",
+        "privacy",
+        "gdpr"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "ジェンセン・ファン氏が「Nvidia はフロンティア AI モデル企業になる」と表明。言語・ロボット・自動運転など 5 系統のオープンモデルを軸にする。4.8 GB に圧縮した 26B 推論モデル Neutrino-2 も話題に。",
+      "keywords": [
+        "nvidia",
+        "open-weight",
+        "local-llm"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "日銀が中銀マネーのオンチェーン決済に向けた論点整理を公表。3 メガバンクなどとの接続実験で決済を確認したが、方式と開始時期は未定。",
+      "keywords": [
+        "cbdc",
+        "tokenization"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "米 OCC がステーブルコイン発行者の運営資金要件（総費用 12 カ月分）の見直しへ。ロシアではスベルバンクがアプリで BTC・ETH の売買を全顧客に開放した。",
+      "keywords": [
+        "stablecoin",
+        "bitcoin"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "24 日の日経平均は 418 円高の 6 万 615 円と 3 日ぶり反発。クリスマスで薄商いとなり、プライムの売買代金は約 8 カ月半ぶりの低水準。",
+      "keywords": [
+        "nikkei225"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-25-eieio-shellvetica",
+      "url": "https://eieio.games/shellvetica/",
+      "title": "Shellvetica",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T02:13:48+09:00",
+      "category": "be",
+      "keywords": [
+        "unix",
+        "font-hacking"
+      ],
+      "score": 98,
+      "why": "HN 1286 pt",
+      "read_min": 4,
+      "tldr": "Shellvetica は TrueType のシェイピング機能だけで動く Unix 風 OS で、フォントファイルとして配布される。ページに JavaScript はなく、入力した文字列をフォントがコマンドとして解釈して結果のグリフを描く。",
+      "points": [
+        "`$` に続けてコマンドを打ち、改行の代わりに「スペース＋バックスラッシュ」で実行する。help・cut・grep・ed などに対応し、ファイルのパーミッションも再現している",
+        "エディタの制約から 20 行を超えるセッションではメモリ不足になることがあり、Safari や Windows では一部動かない場合があるとしている",
+        "グリフは Fragment Mono を使い、OFL ライセンスで配布。作者は eieio"
+      ],
+      "code": null,
+      "signal": "B! 9 · ▲ 1286",
+      "pick": true
+    },
+    {
+      "id": "2026-12-25-thefirewall-meta-glasses-ban",
+      "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
+      "title": "Judge bans Meta glasses in the Netherlands",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T20:35:41+09:00",
+      "category": "sec",
+      "keywords": [
+        "meta",
+        "privacy",
+        "gdpr",
+        "smart-glasses"
+      ],
+      "score": 97,
+      "why": "HN 1182 pt・同じ話題が 4 スレッドに掲載",
+      "read_min": 6,
+      "tldr": "アムステルダム地裁が仮処分で、カメラ付き Meta グラスのオランダ国内での販売を即時禁止した。録画・保存された映像や音声を AI 学習などにさらに処理することも禁じ、主な根拠は GDPR 違反のリスク。",
+      "points": [
+        "原告は Offlimits 財団・The Firewall 財団・オランダ消費者団体。眼鏡メーカーの EssilorLuxottica への請求は退け、責任は主に Meta にあると判断した",
+        "裁判所は、周囲の人の個人データが同意なく Meta のサーバーに送られ、Meta がその処理方法を説明できなかったと指摘した",
+        "従わない場合は 1 月 18 日から 1 日 10 万ユーロ（上限 1,000 万ユーロ）の制裁金。仮執行可能で、控訴しても効力は続く"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 1182",
+      "pick": true
+    },
+    {
+      "id": "2026-12-25-vectorwire-nvidia-frontier-model",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T20:33:09+09:00",
+      "category": "ai",
+      "keywords": [
+        "nvidia",
+        "open-weight",
+        "llm"
+      ],
+      "score": 94,
+      "why": "HN 935 pt",
+      "read_min": 6,
+      "tldr": "ジェンセン・ファン氏が CEO 復帰後初のインタビュー（No Priors）で、Nvidia はフロンティア AI モデル企業になると述べた。言語では基盤モデルを出してパートナーが特化させる戦略で、汎用の最先端は既存ラボが引き続きリードするとの見方も示した。",
+      "points": [
+        "オープンモデルは Nemotron（言語）・Cosmos（フィジカル AI）・GR00T（ロボット）・Alpamayo（自動運転）・BioNeMo（バイオ）の 5 系統で、言語以外はすでに最先端だと自認",
+        "ポストトレーニングのパートナーに Perplexity・Mistral・Cognition を挙げ、チップの「販売」から「レンタル」への移行にも触れた",
+        "記事は、最大顧客であるフロンティアラボと競合しうる点を指摘。主張の多くは単一ソース（ポッドキャスト）に基づくと注記している"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 935",
+      "pick": true
+    },
+    {
+      "id": "2026-12-25-fermion-neutrino-2",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T15:01:58+09:00",
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "open-weight",
+        "quantization"
+      ],
+      "score": 89,
+      "why": "HN 665 pt",
+      "read_min": 7,
+      "tldr": "Fermion Research が 26.4B パラメータのループ型推論モデル Neutrino-2 を公開した。独自の 2 bit 未満の形式で 4.8 GB（16 bit 比で約 1/11）に圧縮し、公式版の平均精度の 98.8% を保ったとしている。",
+      "points": [
+        "Thinking Machines Lab の Inkling-2-Mini がベース。KV キャッシュ圧縮で 131K トークンのコンテキストが合計 6.3 GB の RAM に収まるという",
+        "9 種のベンチマークで MATH-500 は同点、HumanEval+ などは公式版を上回る一方、GPQA-Diamond と IFEval では差が残る（いずれも提供元の自社測定）",
+        "ライセンスは独自の Fermion Community License 1.1 で、年間収益・調達額 100 万ドル以上の企業は商用ライセンスが必要。CLI は Apache-2.0"
+      ],
+      "code": {
+        "file": "shell",
+        "lang": "bash",
+        "text": "pip install -U fermion-research\nfermion chat neutrino-2                  # ターミナルでの対話\nfermion serve neutrino-2 --kv auto       # ポート 8000 で OpenAI 互換 API\nfermion studio neutrino-2                # ブラウザ UI（131K コンテキスト）"
+      },
+      "signal": "B! 1 · ▲ 665",
+      "pick": true
+    },
+    {
+      "id": "2026-12-25-micjm-opus-condescending",
+      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T08:53:32+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "benchmark"
+      ],
+      "score": 88,
+      "why": "HN 620 pt",
+      "read_min": 5,
+      "tldr": "Opus 5.6 が Opus 5.5 を抜いて「最も見下した態度をとるモデル」になったとするブログ記事。モデルの応答の口調を比べた個人の測定として議論を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 620",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-hn-openai-nerfing",
+      "url": "https://news.ycombinator.com/item?id=51027707",
+      "title": "Tell HN: OpenAI is nerfing their models too, even with Daybreak",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T04:26:21+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "llm"
+      ],
+      "score": 86,
+      "why": "HN 556 pt",
+      "read_min": 5,
+      "tldr": "「OpenAI も（Daybreak 環境であっても）モデルを弱体化させている」とする Tell HN。Claude の拒否増加をめぐる議論に続き、他社モデルの挙動変化を訴える投稿として反応を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 556",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-devin-neon-vs-opus",
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T08:51:07+09:00",
+      "category": "ai",
+      "keywords": [
+        "benchmark",
+        "coding-agent"
+      ],
+      "score": 85,
+      "why": "HN 499 pt",
+      "read_min": 5,
+      "tldr": "Devin のブログが Neon と Opus を比較し、ベンチマークでは分からない違いを測ったとする記事。コーディングエージェントでのモデル評価の方法として注目された。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 499",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-vectorware-rust-cuda",
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+      "title": "Beating optimized CUDA with ordinary Rust",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T01:29:20+09:00",
+      "category": "be",
+      "keywords": [
+        "rust",
+        "gpu-computing"
+      ],
+      "score": 82,
+      "why": "HN 412 pt",
+      "read_min": 5,
+      "tldr": "最適化された CUDA カーネルを「普通の Rust」で上回ったとする VectorWare の技術ブログ。GPU 向けコードを Rust で書く取り組みとして関心を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 3 · ▲ 412",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-impress-iphone-ad-infection",
+      "url": "https://k-tai.watch.impress.co.jp/docs/news/2167704.html",
+      "title": "iPhone「古いiOSでは広告表示だけで感染する」恐れあり、その手法を整理する",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-24T16:45:23+09:00",
+      "category": "sec",
+      "keywords": [
+        "apple",
+        "zero-day",
+        "mobile-banking"
+      ],
+      "score": 81,
+      "why": "はてブ 261・関連記事（SMBC の iOS 18 未満サポート終了と Coruna）を統合",
+      "read_min": 5,
+      "tldr": "古い iOS では広告を表示するだけで感染する恐れがあるとして、その攻撃手法を整理したケータイ Watch の記事。三井住友銀行が攻撃ツール Coruna を背景にアプリの対象を iOS 18 以上へ引き上げた件も話題になった。",
+      "points": [],
+      "code": null,
+      "signal": "B! 261",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-levtech-crystaldisk",
+      "url": "https://levtech.jp/media/detail_999/",
+      "title": "「有償化は考えてない」はずの世界標準ソフト「CrystalDisk」作者が会社を作った理由 - レバテックLAB",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-24T10:22:33+09:00",
+      "category": "be",
+      "keywords": [
+        "oss",
+        "licensing"
+      ],
+      "score": 80,
+      "why": "はてブ 247",
+      "read_min": 5,
+      "tldr": "「有償化は考えていない」としてきた定番ソフト「CrystalDisk」シリーズの作者が会社を設立した理由を聞いたレバテック LAB のインタビュー。",
+      "points": [],
+      "code": null,
+      "signal": "B! 247",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-semafor-open-source-ai-lobby",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T04:17:45+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-regulation",
+        "open-weight"
+      ],
+      "score": 80,
+      "why": "HN 343 pt",
+      "read_min": 5,
+      "tldr": "オープンソース AI の支持者がワシントンでの政策論争に向けて組織化を進めていると Semafor が報じた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 343",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-reddit-codex-music-ban",
+      "url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
+      "title": "OpenAI has banned composing music in Codex",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T21:47:51+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "codex"
+      ],
+      "score": 79,
+      "why": "HN 331 pt・関連スレッド（192 pt）と ChatGPT/Codex の音声生成発表を統合",
+      "read_min": 5,
+      "tldr": "Codex でコードを使った作曲が禁止されたという報告が Reddit で広がった。同日、OpenAI は ChatGPT と Codex に音声生成専用モデルを導入し、効果音や BGM を作れるようにしたと発表している。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 331",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-hn-vultr-outage",
+      "url": "https://news.ycombinator.com/item?id=51031812",
+      "title": "Warn HN: Vultr server down for 3 days, support unreachable",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T10:38:28+09:00",
+      "category": "cloud",
+      "keywords": [
+        "system-outage",
+        "cloud-hosting"
+      ],
+      "score": 74,
+      "why": "HN 218 pt",
+      "read_min": 5,
+      "tldr": "Vultr のサーバーが 3 日間ダウンし、サポートにも連絡がつかないとする Warn HN。投稿者の個別事例で、同社の公式発表は確認していない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 218",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-rust-1-101",
+      "url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+      "title": "Rust 1.101",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-24T23:10:34+09:00",
+      "category": "be",
+      "keywords": [
+        "rust",
+        "programming-language"
+      ],
+      "score": 69,
+      "why": "HN 160 pt・Rust 公式ブログ",
+      "read_min": 5,
+      "tldr": "Rust 1.101 のリリースが公式ブログで告知された。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 160",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-impress-dospara-breach",
+      "url": "https://www.watch.impress.co.jp/docs/news/2167689.html",
+      "title": "ドスパラ、727万人超の情報漏えいのおそれ じゃんぱらも78万件",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-24T14:37:45+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach",
+        "security-incident"
+      ],
+      "score": 51,
+      "why": "はてブ 34",
+      "read_min": 5,
+      "tldr": "ドスパラで 727 万人超の情報漏えいのおそれがあると発表された。中古ショップのじゃんぱらでも 78 万件が対象になる可能性がある。",
+      "points": [],
+      "code": null,
+      "signal": "B! 34",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-coinpost-boj-dlt-sandbox",
+      "url": "https://coinpost.jp/?p=753571",
+      "title": "日銀、中銀マネーのオンチェーン決済を検証 3メガ銀らと接続実験",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-24T17:14:35+09:00",
+      "category": "macro",
+      "keywords": [
+        "cbdc",
+        "tokenization",
+        "on-chain"
+      ],
+      "score": 86,
+      "why": "日銀の公式発表（DLT 連携サンドボックス・CBDC 連絡協議会）",
+      "read_min": 6,
+      "tldr": "日銀が中央銀行マネーをブロックチェーン上の決済に使うための論点整理を公表した。3 メガバンクや野村證券などとダミーのトークン化中銀マネーで接続実験を行い、想定した 2 場面で決済できることを確認したとしている。",
+      "points": [
+        "方式は「日銀が DLT 基盤でトークン化中銀マネーを提供」と「既存の決済システムを外部 DLT に接続」の 2 つを整理。前者は 24 時間決済向き、後者は流動性が分散しにくい",
+        "どちらを採るかや開始時期は示さず、対応できる先から段階的に接続を広げる考え",
+        "個人向けデジタル円は実験システムの設計段階。CBDC フォーラムの部会は 2027 年 1 月と春に会合を予定"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-25-coinpost-occ-stablecoin",
+      "url": "https://coinpost.jp/?p=753524",
+      "title": "米通貨監督庁、ステーブルコイン運営資金要件の見直しを検討 個別調整も",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-24T21:00:40+09:00",
+      "category": "crypto",
+      "keywords": [
+        "stablecoin",
+        "crypto-regulation"
+      ],
+      "score": 80,
+      "why": "matched: 認可",
+      "read_min": 5,
+      "tldr": "米通貨監督庁（OCC）が、ステーブルコイン発行者に「総費用 12 カ月分」の流動性資産を求める運営資金要件を見直す方針を示した。規則改正で対応し、発行許可の申請者からの個別の変更要請も受け付ける。",
+      "points": [
+        "この資金は償還準備とは別で、業務中断時の事業継続を支える安全網。どの費用を「総費用」に含めるかが争点",
+        "業界団体 CCI は、マーケティングや販売、第三者への収益分配の費用を算定対象から外すよう求めていた",
+        "ジーニアス法と最終規則は 2027 年 1 月 18 日施行予定。見直しの期限や具体的な内容は未定"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-25-coinpost-sberbank-crypto",
+      "url": "https://coinpost.jp/?p=753602",
+      "title": "ロシア最大手銀スベルバンク、アプリでビットコインとイーサリアムの売買開始",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-24T23:00:26+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "ethereum",
+        "banks"
+      ],
+      "score": 78,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "ロシア最大手のスベルバンクが、銀行アプリでビットコインとイーサリアムの売買を全顧客に開放した。取引はルーブル建てで、ウォレット開設の申請は 4 万件を超えた。",
+      "points": [
+        "適格投資家でない個人は仲介業者 1 社あたり年 30 万ルーブルまで。取引前に 8 問中 7 問以上の正解が要るテストがある",
+        "USDT の取引と外部ウォレットとの入出金は 2027 年初めに対応予定",
+        "2026 年 9 月施行の法律で個人の参入が認められ、VTB やモスクワ取引所なども取扱いを始めている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-25-coinpost-iosco-quantum",
+      "url": "https://coinpost.jp/?p=753535",
+      "title": "証券規制の国際機関IOSCO、量子対策の加速を市場に要請",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-24T16:00:24+09:00",
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "crypto-regulation",
+        "bitcoin"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン・関連記事（金融庁研究会、BTC の量子対策）を統合",
+      "read_min": 5,
+      "tldr": "証券監督者国際機構（IOSCO）が市場参加者に耐量子暗号への移行を急ぐよう求めた。金融庁の研究会でも、ブロックチェーンの量子対策は署名の移行だけでは済まないとの説明があった。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-coinpost-ukraine-crypto-tax",
+      "url": "https://coinpost.jp/?p=753512",
+      "title": "ウクライナ大統領、仮想通貨の規制・課税法に署名 利益に原則23％",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-24T12:30:48+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-tax",
+        "crypto-regulation"
+      ],
+      "score": 55,
+      "why": "仮想通貨の制度",
+      "read_min": 5,
+      "tldr": "ウクライナで仮想通貨の規制・課税法が成立した。主な規定は 2027 年 7 月施行予定で、個人の利益には原則 23% が課税される。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-coinpost-boostry-tokenization",
+      "url": "https://coinpost.jp/?p=753471",
+      "title": "野村傘下BOOSTRY、国内の国債・株トークン化は2029年以降本格化と想定",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-24T11:20:22+09:00",
+      "category": "funds",
+      "keywords": [
+        "asset-tokenization",
+        "tokenization"
+      ],
+      "score": 58,
+      "why": "トークン化（ETF・国債）の関心",
+      "read_min": 5,
+      "tldr": "野村傘下の BOOSTRY が「オンチェーン金融ガイドブック」を公表し、国内の国債や上場株のトークン化は 2029 年以降に本格化すると想定した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-diamond-univ-endowment",
+      "url": "https://diamond.jp/articles/-/406902",
+      "title": "大学10兆円マネー争奪戦！京大・筑波・上智が相次ぎCIOを設置し資産運用を積極化、野村・アセマネOne・SMBCが競う運用機能の受託サービス「OCIO」の勝算 - 金融インサイド",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-25T04:15:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "asset-management"
+      ],
+      "score": 50,
+      "why": "資産運用業界の動き",
+      "read_min": 5,
+      "tldr": "文部科学省などのガイドブック公表を機に、大学が預金・債券中心の運用から脱却しつつあり、CIO の設置や運用の外部委託が広がっているとダイヤモンドが報じた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-nikkei-tax-revenue",
+      "url": "https://www.nikkei.com/article/DGXZQOUA239ZA0T21C26A2000000/",
+      "title": "国の税収、2027年度は100兆円に迫る インフレと企業業績が貢献 - 日本経済新聞",
+      "source": "money",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-24T02:00:38+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal",
+        "tax"
+      ],
+      "score": 60,
+      "why": "税収・財政",
+      "read_min": 5,
+      "tldr": "2027 年度の国の一般会計税収が過去最高の 100 兆円に迫る見通しと日経が報じた。国債発行額を 40 兆円以内に抑えられたのは税収増が大きいという。",
+      "points": [],
+      "code": null,
+      "signal": "B! 6",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-boj-sppi-nov",
+      "url": "http://www.boj.or.jp/statistics/pi/cspi_release/sppi2611.pdf",
+      "title": "企業向けサービス価格指数（11月）",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-24T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-statistics",
+        "inflation"
+      ],
+      "score": 55,
+      "why": "日銀の公式統計",
+      "read_min": 5,
+      "tldr": "日銀が 11 月の企業向けサービス価格指数を公表した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-boj-bond-market-meeting",
+      "url": "http://www.boj.or.jp/paym/bond/mbond_list/mbond261224.pdf",
+      "title": "「債券市場参加者会合」第25回議事要旨等（2026年12月7、8日）",
+      "source": "money",
+      "source_group": "official",
+      "published_at": "2026-12-24T16:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "jgb",
+        "boj-policy"
+      ],
+      "score": 55,
+      "why": "matched: 金利・日銀の公式資料",
+      "read_min": 5,
+      "tldr": "日銀が 12 月 7、8 日に開いた「債券市場参加者会合」（第 25 回）の議事要旨などを公表した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1",
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-diamond-us-debt-40t",
+      "url": "https://diamond.jp/articles/-/406638",
+      "title": "米連邦政府の債務が40兆ドルを突破、それでも米著名投資家が「世界的な債務危機」を恐れない理由 - Diamond マーケットラボ",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-25T04:10:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "us-fiscal",
+        "interest-rates"
+      ],
+      "score": 52,
+      "why": "matched: 金利",
+      "read_min": 5,
+      "tldr": "米連邦政府の債務が 40 兆ドルを超えた。ケン・フィッシャー氏が政府・家計・企業の債務と税収・利払い費の関係から論じる寄稿。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-diamond-chugoku-bank-filing",
+      "url": "https://diamond.jp/articles/-/406895",
+      "title": "中国銀行がトマト銀行株の大量保有報告書を異例の「219日遅れ」で提出した理由、別の地銀でも判明した“提出漏れ疑惑”と金融庁の見解は？ - 金融インサイド",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-25T04:52:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "regional-banks",
+        "fsa"
+      ],
+      "score": 48,
+      "why": "金融庁の制度運用",
+      "read_min": 5,
+      "tldr": "中国銀行がトマト銀行株の大量保有報告書を法定期限から 219 日遅れで提出した。5 月施行の制度改正が背景で、他の地銀などにも提出漏れが疑われる例があるとダイヤモンドが報じた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-diamond-zenecon-2027",
+      "url": "https://diamond.jp/articles/-/404905",
+      "title": "【27年のゼネコン業界】選別受注が進む一方、再開発停滞リスクくすぶる…建築費高騰でデベロッパーの開発意欲に陰り - 総予測2027",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2026-12-25T04:40:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-prices",
+        "interest-rates"
+      ],
+      "score": 45,
+      "why": "matched: 金利",
+      "read_min": 5,
+      "tldr": "2027 年のゼネコン業界の見通し。選別受注が進む一方、建築費高騰でデベロッパーの開発意欲に陰りが見え、再開発停滞のリスクがあるとする。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-25-kabutan-nikkei-close",
+      "url": "https://kabutan.jp/news/marketnews/?b=n202612240864",
+      "title": "日経平均24日大引け＝3日ぶり反発、418円高の6万615円",
+      "source": "kabutan.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "jp-stocks"
+      ],
+      "score": 70,
+      "why": "matched: 日本株の市況",
+      "read_min": 2,
+      "tldr": "24 日の日経平均は 418 円高の 6 万 615 円で 3 日ぶりに反発した。米中貿易休戦の延長などが支えとなったが、クリスマスで海外勢が少なく、プライムの売買代金は約 8 カ月半ぶりの低水準だった。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51036170",
+      "text": "『Jensen Huang says Nvidia will now be a frontier AI model company』のスレッド。565 件のコメント。",
+      "metrics": "▲ 935  ✉ 565",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "nvidia",
+        "open-weight"
+      ],
+      "posted_at": "2026-12-24T20:33:09+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51036098",
+      "text": "『Dutch court orders Meta to halt sales of smart glasses in the Netherlands』のスレッド。911 件のコメント。",
+      "metrics": "▲ 462  ✉ 911",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "meta",
+        "privacy"
+      ],
+      "posted_at": "2026-12-24T20:23:22+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51033885",
+      "text": "『Neutrino-2: Frontier 26B Reasoning in 4.8 GB』のスレッド。303 件のコメント。",
+      "metrics": "▲ 665  ✉ 303",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "open-weight"
+      ],
+      "posted_at": "2026-12-24T15:01:58+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51025885",
+      "text": "『Shellvetica』のスレッド。163 件のコメント。",
+      "metrics": "▲ 1,286  ✉ 163",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "unix",
+        "font-hacking"
+      ],
+      "posted_at": "2026-12-24T02:13:48+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@wallstengine",
+      "url": "https://x.com/wallstengine/status/2135080818318151970",
+      "text": "ファン氏が社員向けの年末書簡で Nvidia の将来に「オールイン」だと述べ、オープンソース AI への関与を改めて強調したと伝えた。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "nvidia",
+        "open-weight"
+      ],
+      "posted_at": null
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-30",
+      "title": "FOMC 議事要旨（12 月会合分）公表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=753260",
+      "kind": "event",
+      "note": "12 月会合は 0.25% の利上げを決定",
+      "category": "macro"
+    }
+  ]
+}
