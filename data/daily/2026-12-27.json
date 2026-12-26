@@ -1,0 +1,744 @@
+{
+ "date": "2026-12-27",
+ "generated_at": "2026-12-27T05:40:00+09:00",
+ "stats": {
+  "collected": 192,
+  "sources_ok": 25,
+  "sources_total": 26,
+  "by_group": {
+   "hackernews": 50,
+   "tech_blog": 58,
+   "official": 15,
+   "news": 69
+  },
+  "failed_sources": [
+   "coindesk_jp"
+  ]
+ },
+ "digest": [
+  {
+   "category": "ai",
+   "text": "AI コーディングエージェントで従来の開発ツールは役目を終えるという記事と、「皆が作るが誰も使わない」という Tell HN がともに HN で 800 pt 前後を集め、AI 時代のソフトウェアの価値をめぐる議論が続いた。",
+   "keywords": [
+    "ai-coding",
+    "coding-agent"
+   ]
+  },
+  {
+   "category": "sec",
+   "text": "NixOS ユーザーが、Nix の更新サービスを装ったユーザー単位 systemd のバックドア（ligolo-ng 改造版とみられる）を発見。侵入経路は未特定。",
+   "keywords": [
+    "malware",
+    "linux"
+   ]
+  },
+  {
+   "category": "crypto",
+   "text": "政府が 2027 年度税制改正大綱を閣議決定し、暗号資産 ETF を NISA 成長投資枠から除外する方針を明記した。高市首相は政府システムの耐量子暗号への移行を 2031 年までに進めるよう指示。",
+   "keywords": [
+    "crypto-etf",
+    "new-nisa",
+    "post-quantum"
+   ]
+  },
+  {
+   "category": "crypto",
+   "text": "コインベースが 12 月 25 日の約 8,000 万ドル相当の流出疑惑で、不具合を突かれた自社資金の盗難を認めた。顧客資産への影響はないとしている。",
+   "keywords": [
+    "exchange-hack"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "2026-12-27-hcc-end-of-era",
+   "url": "https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era",
+   "title": "End of an Era",
+   "source": "highcaffeinecontent.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-26T06:29:57+09:00",
+   "category": "ai",
+   "keywords": [
+    "ai-coding",
+    "coding-agent",
+    "apple"
+   ],
+   "score": 93,
+   "why": "HN 889 pt",
+   "read_min": 8,
+   "tldr": "iOS 開発者のブログ記事。2026 年に AI コーディングエージェントが急速に進歩し、エミュレータやゲーム移植のような大規模プロジェクトも作れるようになったとして、従来の開発ツールやプラットフォームの囲い込みは役目を終えつつあると論じる。HN では 700 件超のコメントがつく議論になった。",
+   "points": [
+    "エージェント開発は「便利な加速装置」から主役へ変わり、かつて長年のリバースエンジニアリングが必要だった iOS / Windows Phone エミュレータやゲーム移植が作れたと紹介",
+    "Xcode のような従来型 IDE、ゲームエンジン、簡易 UI フレームワークは存在意義を失いつつあり、アプリは AI エージェントから操作できる作りであるべきだと主張",
+    "iPadOS は macOS 寄りに移るべきだとし、オープンソースや公開での共有には逆風、センスと観客を持つ創作の価値が上がると予想"
+   ],
+   "code": null,
+   "signal": "▲ 889",
+   "pick": true
+  },
+  {
+   "id": "2026-12-27-hn-everyone-building",
+   "url": "https://news.ycombinator.com/item?id=51061881",
+   "title": "Tell HN: Everyone is building something and no one is using anything",
+   "source": "news.ycombinator.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-27T00:10:46+09:00",
+   "category": "ai",
+   "keywords": [
+    "ai-coding",
+    "ai-slop",
+    "oss"
+   ],
+   "score": 91,
+   "why": "HN 801 pt",
+   "read_min": 6,
+   "tldr": "「誰もが何かを作っているのに、誰も何も使っていない」という Tell HN の投稿。毎日大量のプロジェクトが公開される一方で利用者がいない、ソフトウェアの需給のズレを指摘している。",
+   "points": [
+    "投稿者は、ニッチなコミュニティで皆が自分用ツールを作り、その相手も自分のものを作っているため、誰も作業の方向を決めていないと主張",
+    "コメントでは、蓄音機の初期に「テスト 123」と録音していたのと同じ珍しさの段階で、質の高い作品はこれから出てくるという見方が目立つ",
+    "自分専用のメモアプリなど「パーソナルソフトウェアの時代」を肯定する声がある一方、作るコストが下がって価値も下がり、低品質な成果物があふれているという懐疑論も多い"
+   ],
+   "code": null,
+   "signal": "▲ 801",
+   "pick": true
+  },
+  {
+   "id": "2026-12-27-grugbrain-dev",
+   "url": "https://grugbrain.dev/",
+   "title": "The Grug Brained Developer (2022)",
+   "source": "grugbrain.dev",
+   "source_group": "hackernews",
+   "published_at": "2026-12-25T22:35:44+09:00",
+   "category": "be",
+   "keywords": [
+    "software-design",
+    "testing"
+   ],
+   "score": 90,
+   "why": "HN 728 pt",
+   "read_min": 15,
+   "tldr": "2022 年のエッセイ「The Grug Brained Developer」が HN で再び話題に。わざと素朴な口調で、複雑さこそコードベース最大の敵だとし、設計・テスト・リファクタリングの経験則をまとめている。",
+   "points": [
+    "不要な機能や抽象化には「ノー」と言うのが最良の武器。全部が無理なら 80/20 の実用的な解で応える",
+    "早すぎる分割を避け、まず動くプロトタイプを作り、狭いインターフェースの自然な切れ目が見えてから構造を整える",
+    "単体テストと E2E の中間にある統合テストを重視し、モックは最小限、バグを直す前に回帰テストを書く"
+   ],
+   "code": {
+    "file": "grug.js",
+    "lang": "javascript",
+    "text": "// grug が避けたい書き方：条件を 1 行に詰め込む\nif(contact && !contact.isActive() && (contact.inGroup(FAMILY) || contact.inGroup(FRIENDS))) {\n  // ...\n}\n// → 名前付きの中間変数に分けるとデバッグしやすい"
+   },
+   "signal": "B! 12 · ▲ 728",
+   "pick": true
+  },
+  {
+   "id": "2026-12-27-nixos-backdoor",
+   "url": "https://discourse.nixos.org/t/found-a-backdoor-on-my-nixos-laptop-disguised-as-a-nix-update-service/80793",
+   "title": "Found a backdoor on my NixOS laptop",
+   "source": "discourse.nixos.org",
+   "source_group": "hackernews",
+   "published_at": "2026-12-25T23:59:10+09:00",
+   "category": "sec",
+   "keywords": [
+    "malware",
+    "linux",
+    "supply-chain"
+   ],
+   "score": 88,
+   "why": "HN 623 pt",
+   "read_min": 10,
+   "tldr": "NixOS ユーザーが、Nix の更新サービスを装ったバックドアを自分のノート PC で見つけたと Discourse に報告した。ユーザー単位の systemd サービスとタイマーで常駐し、外部の C2 と通信していた。侵入経路は特定されていない。",
+   "points": [
+    "~/.local/share/nix/nix-update に 12 MB の Go バイナリと、同名のユーザー単位 systemd サービス・タイマーがあり、home-manager の管理外だった。リバーストンネルツール ligolo-ng を改造・難読化したものとみられる",
+    "C2 は PyTorch の CDN を装ったドメインで、ClamAV は検知しなかった。ユーザー単位の fwupd.service も悪性で、10 月 22 日ごろから活動していた形跡がある",
+    "サードパーティの AI プロキシ、flake の入力、NUR などが疑われたが未確認。投稿者は鍵をすべてローテーションし auditd を有効化した。コメントでは再インストールと環境分離を勧める声が多い"
+   ],
+   "code": {
+    "file": "suspicious-files.txt",
+    "lang": "text",
+    "text": "~/.local/share/nix/nix-update          # 12 MB の Go バイナリ（ligolo-ng 改造版とみられる）\n~/.config/systemd/user/nix-update.service\n~/.config/systemd/user/nix-update.timer\n~/.config/systemd/user/fwupd.service    # これも偽装された悪性ユニット"
+   },
+   "signal": "▲ 623",
+   "pick": true
+  },
+  {
+   "id": "2026-12-27-forbes-gates-ai-jobs",
+   "url": "https://forbesjapan.com/articles/detail/109990",
+   "title": "ビル・ゲイツが警鐘「AIで仕事は永久に失われる」 リスキリングが無意味になる時代の生存戦略 | Forbes JAPAN 公式サイト（フォーブス ジャパン）",
+   "source": "hatena/it",
+   "source_group": "tech_blog",
+   "published_at": "2026-12-26T16:39:03+09:00",
+   "category": "ai",
+   "keywords": [
+    "ai-economy",
+    "it-jobs"
+   ],
+   "score": 85,
+   "why": "はてブ 343",
+   "read_min": 6,
+   "tldr": "Forbes JAPAN の記事。AI スキルの習得や認定資格の取得といったリスキリングを実践しても仕事が失われうるという問題を、ビル・ゲイツの警鐘を軸に論じている。",
+   "points": [],
+   "code": null,
+   "signal": "B! 343",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-epoch-laptop-open-models",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+   "source": "epoch.ai",
+   "source_group": "hackernews",
+   "published_at": "2026-12-27T01:19:19+09:00",
+   "category": "ai",
+   "keywords": [
+    "open-weight",
+    "local-llm",
+    "benchmark"
+   ],
+   "score": 84,
+   "why": "HN 460 pt",
+   "read_min": 4,
+   "tldr": "Epoch AI のデータ分析。フロンティア AI の性能は、ノート PC で動く規模のオープンモデルにおよそ 11 か月遅れで届いているとする。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 460",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-x-opus56-guardrails",
+   "url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+   "title": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+   "source": "twitter.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-26T04:58:31+09:00",
+   "category": "ai",
+   "keywords": [
+    "claude",
+    "anthropic",
+    "ai-safety"
+   ],
+   "score": 84,
+   "why": "HN 450 pt",
+   "read_min": 3,
+   "tldr": "Opus 5.6 がルールやガードレールに過敏になっているという指摘に、Anthropic の社員が反応した X の投稿が HN で議論になった。前日にあった、学習データを黙って変更した件の続き。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 450",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-reddit-opus56-check",
+   "url": "https://www.reddit.com/r/claude/comments/1ytw0ew/warning_if_you_have_been_using_opus_56_check_your/",
+   "title": "If using Opus 5.6, check your projects and skills with a different provider",
+   "source": "reddit.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-27T00:33:02+09:00",
+   "category": "ai",
+   "keywords": [
+    "claude",
+    "coding-agent"
+   ],
+   "score": 81,
+   "why": "HN 373 pt",
+   "read_min": 3,
+   "tldr": "Opus 5.6 を使っていたなら、プロジェクトやスキルの内容を別のプロバイダのモデルでも確認したほうがよいと呼びかける Reddit の投稿。HN でも話題になった。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 373",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-note-engineer-boredom",
+   "url": "https://note.com/universax/n/n24a54bb0d268",
+   "title": "エンジニアという仕事を緩やかに消滅させ、「暇と退屈」を再獲得していくための個人と組織の覚書｜Yohei Kajiwara",
+   "source": "hatena/it",
+   "source_group": "tech_blog",
+   "published_at": "2026-12-25T21:08:04+09:00",
+   "category": "ai",
+   "keywords": [
+    "ai-coding",
+    "it-jobs"
+   ],
+   "score": 84,
+   "why": "はてブ 331",
+   "read_min": 10,
+   "tldr": "AI がコードレビューや設計まで担うようになった 2026 年末に、エンジニアという仕事をゆるやかに消滅させ、「暇と退屈」を取り戻す道筋を個人と組織の両面から考えた note の記事。",
+   "points": [],
+   "code": null,
+   "signal": "B! 331",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-inference-coop",
+   "url": "https://docs.inference.coop/",
+   "title": "Inference Cooperative",
+   "source": "docs.inference.coop",
+   "source_group": "hackernews",
+   "published_at": "2026-12-26T00:49:54+09:00",
+   "category": "ai",
+   "keywords": [
+    "llm-cost",
+    "open-weight"
+   ],
+   "score": 83,
+   "why": "HN 421 pt",
+   "read_min": 5,
+   "tldr": "協同組合の形で LLM の推論基盤を運営する構想「Inference Cooperative」のドキュメント。HN で 140 件超のコメントがついた。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 421",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-zenn-digital-design-claude",
+   "url": "https://zenn.dev/gixo/articles/ai-digital-design-system",
+   "title": "デジタル庁デザインシステムを Claude に渡したら、色を名前で話せるようになった",
+   "source": "hatena/it",
+   "source_group": "tech_blog",
+   "published_at": "2026-12-26T02:30:31+09:00",
+   "category": "ai",
+   "keywords": [
+    "claude",
+    "agent-skills"
+   ],
+   "score": 81,
+   "why": "はてブ 265",
+   "read_min": 8,
+   "tldr": "デジタル庁デザインシステム（v2.18.3）を Claude に渡し、色を名前で指定してやり取りできるようにした試み。「もう少し濃く」のような曖昧な指示を減らす工夫を紹介している。",
+   "points": [],
+   "code": null,
+   "signal": "B! 265",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-hn-anthropic-rl-traces",
+   "url": "https://news.ycombinator.com/item?id=51050528",
+   "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+   "source": "news.ycombinator.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-26T00:34:21+09:00",
+   "category": "ai",
+   "keywords": [
+    "anthropic",
+    "privacy",
+    "claude"
+   ],
+   "score": 80,
+   "why": "HN 343 pt",
+   "read_min": 5,
+   "tldr": "学習への利用をオプトアウトした Claude の利用ログを、Anthropic が RL 環境づくりに使っているのかを問う Ask HN。230 件超のコメントがついた。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 343",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-x-georgia-datacenter",
+   "url": "https://twitter.com/Ansleysgarden/status/2135831753877016946",
+   "title": "Lost our home in Georgia to eminent domain for a data center",
+   "source": "twitter.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-26T22:05:59+09:00",
+   "category": "cloud",
+   "keywords": [
+    "data-center"
+   ],
+   "score": 78,
+   "why": "HN 292 pt",
+   "read_min": 3,
+   "tldr": "米ジョージア州で、データセンター建設のための土地収用で家を失ったという X の投稿。HN で 300 件超のコメントがつく議論になった。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 292",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-hn-bitbucket-deleted",
+   "url": "https://news.ycombinator.com/item?id=51048950",
+   "title": "Tell HN: Bitbucket deleted my years old repositories without warning",
+   "source": "news.ycombinator.com",
+   "source_group": "hackernews",
+   "published_at": "2026-12-25T21:47:03+09:00",
+   "category": "cloud",
+   "keywords": [
+    "git",
+    "cloud-hosting"
+   ],
+   "score": 71,
+   "why": "HN 183 pt",
+   "read_min": 3,
+   "tldr": "何年も前のリポジトリを Bitbucket が予告なく削除したという Tell HN の報告。",
+   "points": [],
+   "code": null,
+   "signal": "▲ 183",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-coinpost-crypto-etf-nisa",
+   "url": "https://coinpost.jp/?p=753902",
+   "title": "政府、暗号資産ETFをNISA成長投資枠から除外する税制改正大綱を閣議決定",
+   "source": "CoinPost",
+   "source_group": "news",
+   "published_at": "2026-12-26T06:15:40+09:00",
+   "category": "crypto",
+   "keywords": [
+    "crypto-etf",
+    "new-nisa",
+    "crypto-tax"
+   ],
+   "score": 92,
+   "why": "matched: nisa, ビットコイン",
+   "read_min": 4,
+   "tldr": "政府は 12 月 25 日、暗号資産 ETF を NISA の成長投資枠から除外する 2027 年度税制改正大綱を閣議決定した。関連法案は 2027 年の通常国会で成立させる必要がある。",
+   "points": [
+    "国内では暗号資産 ETF がまだ認められておらず、投資信託法施行令の改正が前提。金融庁は価格変動の大きさなどから、初心者も多い NISA での扱いには慎重な検討が必要としている",
+    "信託型ステーブルコインは受益者別（委託者別）調書の提出が不要に。2027 年 1 月 1 日以後に提出事由が生じる調書から適用",
+    "海外金融機関が受け取る証拠金利子の非課税特例に、登録済みの暗号資産デリバティブ取引を追加し、期限を 2030 年 3 月 31 日まで 3 年延長"
+   ],
+   "code": null,
+   "signal": null,
+   "pick": true
+  },
+  {
+   "id": "2026-12-27-coinpost-pqc-govt",
+   "url": "https://coinpost.jp/?p=753897",
+   "title": "高市首相、優先度の高い政府システムに2031年までの量子コンピュータ対策を指示",
+   "source": "CoinPost",
+   "source_group": "news",
+   "published_at": "2026-12-26T05:55:19+09:00",
+   "category": "macro",
+   "keywords": [
+    "post-quantum",
+    "government",
+    "cryptography"
+   ],
+   "score": 80,
+   "why": "matched: ビットコイン（量子リスク）",
+   "read_min": 4,
+   "tldr": "高市首相は 12 月 25 日、優先度の高い政府情報システムの暗号を 2031 年までに耐量子計算機暗号（PQC）へ移行するよう指示した。政府システム全体は原則 2035 年までの移行を目指す。",
+   "points": [
+    "2026 年度中（2027 年 3 月末まで）に工程表を策定し、防衛省・総務省など機密性の高いシステムから導入する",
+    "デジタル庁もタスクフォースを設け、マイナンバーカードを対象に含めた。2029 年以降導入予定の次期カードへの対応も協議する",
+    "RSA や楕円曲線暗号が将来破られる懸念が背景。指示に先立つ報道を受け、25 日の東京市場では PQC 関連株が買われ複数銘柄がストップ高に"
+   ],
+   "code": null,
+   "signal": null,
+   "pick": true
+  },
+  {
+   "id": "2026-12-27-coinpost-sbi-jym",
+   "url": "https://coinpost.jp/?p=753901",
+   "title": "SBI、海外投資家が24時間取引できる円建てMMFをブロックチェーン上で提供へ",
+   "source": "CoinPost",
+   "source_group": "news",
+   "published_at": "2026-12-26T07:15:33+09:00",
+   "category": "funds",
+   "keywords": [
+    "asset-tokenization",
+    "stablecoin",
+    "asset-management"
+   ],
+   "score": 76,
+   "why": "matched: 金利（MMF）",
+   "read_min": 4,
+   "tldr": "SBI グローバルアセットマネジメントは、円建て MMF をトークン化した「JYM」を 2027 年 1 月 15 日からシンガポールで提供する予定と発表した。海外の適格投資家が 24 時間 365 日取引できる。",
+   "points": [
+    "MAS 規制下の DigiFT で取引でき、米国人と EEA 居住者は対象外。日本国内の投資家への勧誘を目的とした発表ではない",
+    "裏付けは 2027 年 1 月 13 日設定予定のケイマン籍ファンド「SBI 円建て MMF」で、円建て短期金融商品に投資する。元本保証はない",
+    "決済は USDC を使い、円建てステーブルコイン JPYSC の採用も検討。円建て MMF をパブリックチェーンで提供するのは世界初としている"
+   ],
+   "code": null,
+   "signal": null,
+   "pick": true
+  },
+  {
+   "id": "2026-12-27-coinpost-coinbase-theft",
+   "url": "https://coinpost.jp/?p=753893",
+   "title": "コインベース、130億円相当のハッキング疑惑で自社資金の盗難認める",
+   "source": "CoinPost",
+   "source_group": "news",
+   "published_at": "2026-12-25T22:20:55+09:00",
+   "category": "crypto",
+   "keywords": [
+    "exchange-hack",
+    "crypto-exchange"
+   ],
+   "score": 74,
+   "why": "matched: ビットコイン（取引所セキュリティ）",
+   "read_min": 4,
+   "tldr": "12 月 25 日に約 8,000 万ドル相当の暗号資産がコインベースから引き出されたハッキング疑惑で、同社は不具合を悪用された自社資金の盗難を認めた。被害は「少額」とし、顧客資産への影響はないと説明している。",
+   "points": [
+    "原因はプラットフォームの不具合の悪用で、修正済みとしている。具体的な被害額は公表していない",
+    "オンチェーン分析では、引き出された資金が約 3 万 8,000 ETH（約 6,100 万ドル相当）や 1,870 万 DAI に交換されたとされ、8,600 万ドル超とする集計もある。同社が認めた盗難と同じ資金かは未確認",
+    "システムやアカウントへの侵入はなく、事業運営にも影響はないとし、関与者の追跡と資金回収を進めている"
+   ],
+   "code": null,
+   "signal": null,
+   "pick": true
+  },
+  {
+   "id": "2026-12-27-coinpost-btc-quantum-addr",
+   "url": "https://coinpost.jp/?p=753923",
+   "title": "将来の量子攻撃リスクがあるビットコイン、27％が289アドレスに集中",
+   "source": "CoinPost",
+   "source_group": "news",
+   "published_at": "2026-12-26T16:00:31+09:00",
+   "category": "crypto",
+   "keywords": [
+    "bitcoin",
+    "post-quantum"
+   ],
+   "score": 72,
+   "why": "matched: ビットコイン",
+   "read_min": 4,
+   "tldr": "将来の量子攻撃にさらされうるビットコイン約 562 万 BTC のうち、27.2%（約 153 万 BTC）が 289 のアドレスに集中しているとの調査を伝える記事。新しいアドレスへ移せばリスクのある量を減らせるとしている。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-coinpost-top100-2026",
+   "url": "https://coinpost.jp/?p=753914",
+   "title": "仮想通貨上位100銘柄、1年で上昇は12銘柄のみ 淘汰進む＝レポート",
+   "source": "CoinPost",
+   "source_group": "news",
+   "published_at": "2026-12-26T11:25:35+09:00",
+   "category": "crypto",
+   "keywords": [
+    "crypto-market",
+    "bitcoin"
+   ],
+   "score": 62,
+   "why": "matched: ビットコイン",
+   "read_min": 4,
+   "tldr": "Four Pillars のレポートによると、時価総額上位 100 銘柄のうち 1 年で値上がりしたのは 12 銘柄だけ。成長が投機的取引と金融インフラに集中し、収益重視が進んだと振り返っている。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-coinpost-enish-treasury",
+   "url": "https://coinpost.jp/?p=753888",
+   "title": "enish、暗号資産トレジャリー事業を終了へ 量子懸念と資金確保で",
+   "source": "CoinPost",
+   "source_group": "news",
+   "published_at": "2026-12-25T18:34:18+09:00",
+   "category": "crypto",
+   "keywords": [
+    "bitcoin-treasury",
+    "post-quantum"
+   ],
+   "score": 58,
+   "why": "matched: ビットコイン（トレジャリー）",
+   "read_min": 4,
+   "tldr": "enish は暗号資産を保有・運用するトレジャリー事業を 12 月末で終了すると発表した。暗号技術の安全性への懸念と手元資金の確保が理由で、4 億円の取得計画をやめてゲーム事業に充てる。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-coinpost-zaif-delist",
+   "url": "https://coinpost.jp/?p=753882",
+   "title": "Zaif、モナコインなど4銘柄を取扱廃止へ",
+   "source": "CoinPost",
+   "source_group": "news",
+   "published_at": "2026-12-25T18:21:21+09:00",
+   "category": "crypto",
+   "keywords": [
+    "crypto-exchange"
+   ],
+   "score": 50,
+   "why": "matched: 暗号資産取引所",
+   "read_min": 4,
+   "tldr": "Zaif はモナコイン（MONA）など 4 銘柄の取扱いを 2027 年 2 月 3 日に終了する。板取引は 1 月 22 日に終わる。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-fsa-tsumitate-list",
+   "url": "https://www.fsa.go.jp/policy/nisa2/products/index.html",
+   "title": "その他,つみたて投資枠対象商品届出一覧及びつみたて投資枠対象商品の概要を更新しました。",
+   "source": "金融庁",
+   "source_group": "official",
+   "published_at": "2026-12-26T02:00:00+09:00",
+   "category": "funds",
+   "keywords": [
+    "new-nisa",
+    "index-fund",
+    "fsa"
+   ],
+   "score": 78,
+   "why": "matched: nisa, インデックス（金融庁の公式発表）",
+   "read_min": 4,
+   "tldr": "金融庁がつみたて投資枠の対象商品の届出一覧と概要を更新した。",
+   "points": [],
+   "code": null,
+   "signal": "B! 14",
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-fsa-gsib-dsib",
+   "url": "https://www.fsa.go.jp/news/r8/ginkou/20261225.html",
+   "title": "G-SIB及びD-SIBの資本賦課水準の変更について公表しました。",
+   "source": "金融庁",
+   "source_group": "official",
+   "published_at": "2026-12-26T00:00:00+09:00",
+   "category": "macro",
+   "keywords": [
+    "banks",
+    "fsa",
+    "financial-stability"
+   ],
+   "score": 52,
+   "why": "金融庁の公式発表",
+   "read_min": 4,
+   "tldr": "金融庁が G-SIB と D-SIB に求める資本賦課の水準の変更を公表した。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-investing-hormuz-mines",
+   "url": "https://jp.investing.com/news/economy-news/article-1799075",
+   "title": "ホルムズ海峡付近で機雷に触れ4隻のタンカーが炎上",
+   "source": "investing.com",
+   "source_group": "news",
+   "published_at": "2026-12-26T19:26:49+09:00",
+   "category": "macro",
+   "keywords": [
+    "geopolitics"
+   ],
+   "score": 48,
+   "why": "関連: 原油・為替（地政学）",
+   "read_min": 4,
+   "tldr": "ホルムズ海峡付近でタンカー 4 隻が機雷に触れて炎上したと伝える記事（見出しのみ確認）。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  },
+  {
+   "id": "2026-12-27-diamond-mortgage-jan",
+   "url": "https://diamond-fudosan.jp/articles/-/1113430",
+   "title": "フラット35は0.3%引き下げ予想! 2027年1月の住宅ローン、変動金利・10年固定金利はどうなる?",
+   "source": "diamond-fudosan.jp",
+   "source_group": "news",
+   "published_at": "2026-12-23T00:00:00+09:00",
+   "category": "realestate",
+   "keywords": [
+    "mortgage-rates",
+    "boj-rate-hike"
+   ],
+   "score": 82,
+   "why": "matched: 住宅ローン, 金利",
+   "read_min": 6,
+   "tldr": "ダイヤモンド不動産研究所は、2027 年 1 月のフラット 35（21〜35 年）を前月から 0.3% 低い 3.550% と予想。すでに 1 月の金利を発表したネット銀行 2 行は、変動金利を引き上げ、10 年固定金利を引き下げたとしている（検索結果の要約から確認できた範囲）。",
+   "points": [],
+   "code": null,
+   "signal": null,
+   "pick": false
+  }
+ ],
+ "social": [
+  {
+   "network": "hn",
+   "author": null,
+   "url": "https://news.ycombinator.com/item?id=51054158",
+   "text": "『End of an Era』のスレッド。742 件のコメント",
+   "metrics": "▲ 889  ✉ 742",
+   "heat": 100,
+   "category": "ai",
+   "keywords": [
+    "ai-coding",
+    "coding-agent"
+   ],
+   "posted_at": "2026-12-26T06:29:57+09:00"
+  },
+  {
+   "network": "hn",
+   "author": null,
+   "url": "https://news.ycombinator.com/item?id=51061881",
+   "text": "『Tell HN: Everyone is building something and no one is using anything』のスレッド。577 件のコメント",
+   "metrics": "▲ 801  ✉ 577",
+   "heat": 100,
+   "category": "ai",
+   "keywords": [
+    "ai-coding",
+    "ai-slop"
+   ],
+   "posted_at": "2026-12-27T00:10:46+09:00"
+  },
+  {
+   "network": "hn",
+   "author": null,
+   "url": "https://news.ycombinator.com/item?id=51049398",
+   "text": "『The Grug Brained Developer (2022)』のスレッド。223 件のコメント",
+   "metrics": "▲ 728  ✉ 223",
+   "heat": 100,
+   "category": "be",
+   "keywords": [
+    "software-design"
+   ],
+   "posted_at": "2026-12-25T22:35:44+09:00"
+  },
+  {
+   "network": "hn",
+   "author": null,
+   "url": "https://news.ycombinator.com/item?id=51050196",
+   "text": "『Found a backdoor on my NixOS laptop』のスレッド。503 件のコメント",
+   "metrics": "▲ 623  ✉ 503",
+   "heat": 100,
+   "category": "sec",
+   "keywords": [
+    "malware",
+    "linux"
+   ],
+   "posted_at": "2026-12-25T23:59:10+09:00"
+  },
+  {
+   "network": "hn",
+   "author": null,
+   "url": "https://news.ycombinator.com/item?id=51062875",
+   "text": "『Frontier AI arrives in laptop-sized open models approximately 11 months later』のスレッド。179 件のコメント",
+   "metrics": "▲ 460  ✉ 179",
+   "heat": 100,
+   "category": "ai",
+   "keywords": [
+    "open-weight",
+    "local-llm"
+   ],
+   "posted_at": "2026-12-27T01:19:19+09:00"
+  },
+  {
+   "network": "hn",
+   "author": null,
+   "url": "https://news.ycombinator.com/item?id=51053188",
+   "text": "『Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails』のスレッド。286 件のコメント",
+   "metrics": "▲ 450  ✉ 286",
+   "heat": 100,
+   "category": "ai",
+   "keywords": [
+    "claude",
+    "ai-safety"
+   ],
+   "posted_at": "2026-12-26T04:58:31+09:00"
+  }
+ ],
+ "releases": [
+  {
+   "date": "2026-12-30",
+   "title": "FOMC 議事要旨（12 月会合分）公表",
+   "repo": null,
+   "url": "https://coinpost.jp/?p=753260",
+   "kind": "event",
+   "note": "12 月会合は 0.25% の利上げを決定（前日の日次ファイルから継続）",
+   "category": "macro"
+  }
+ ]
+}
