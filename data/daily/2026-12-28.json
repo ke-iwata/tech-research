@@ -1,0 +1,705 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T05:50:00+09:00",
+  "stats": {
+    "collected": 166,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 46,
+      "tech_blog": 63,
+      "news": 57
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "作り直された Claude Projects をローカル CLI からの移行先として紹介する Zenn 記事がはてブ 546 を集めた。エンジニアの仕事は、手元のエージェント操作からクラウドのエージェント群を案件単位で管理することへ移りつつあるという議論。",
+      "keywords": [
+        "claude",
+        "coding-agent"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "AI と仕事をめぐる話題が続いた。山口周氏の「AI を導入しても生産性は上がらない」がはてブ 352、AI に職を奪われる意味の「ギュラれる」が今年の言葉に選ばれた記事が HN 436 pt。",
+      "keywords": [
+        "ai-adoption",
+        "it-jobs"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "SHA-512 への新しい衝突攻撃の論文が IACR ePrint に載り HN 441 pt（影響範囲は未確認）。Proxmox VE のコンソール経由で root になれる脆弱性や、Blackboard のセキュリティインシデントによる全世界停止も報じられた。",
+      "keywords": [
+        "cryptography",
+        "security-incident"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "日銀は 12 月会合で政策金利を 1.50% に引き上げた。市場は 2027 年 3 月の追加利上げを見込んでおり、金融緩和の度合いと中立金利の評価が 2027 年の論点になる。",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "BTC は Anthropic の耐量子化研究の公表で暗号解読への懸念が和らぎ、800 万円台を回復した。年末は 5 万ドルの節目と、31 日未明公表の FOMC 議事要旨が焦点。",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-28-zenn-claude-projects",
+      "url": "https://zenn.dev/karamage/articles/0ef44d8437e7b7",
+      "title": "さよならローカルCLI、Claude Projectsへようこそ",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-26T17:42:17+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "coding-agent",
+        "ai-agent"
+      ],
+      "score": 91,
+      "why": "はてブ 546",
+      "read_min": 10,
+      "tldr": "作り直された Claude Projects をローカル CLI からの移行先として紹介する記事。コーディネーターが案件を要件に分け、隔離されたクラウドスレッドを並列で動かす。エンジニアの仕事は、手元でエージェントを 1 つずつ操作することから、案件単位でクラウドのエージェント群を管理することへ移りつつあると論じる。関連して、Slack と Notion の役割が変わりそうだという試用記（note、はてブ 59）も話題になった。",
+      "points": [
+        "コーディネーターはリポジトリを持たずに調整だけを担い、ゴールを要件に分けて複数のクラウドスレッドに割り振る",
+        "手順ではなく「ゴール・判断原則・検証条件」を渡す前提。CLAUDE.md や docs/ の設計文書、テストや型検査で自己検証する仕組み（Quality Gate）を整えておく",
+        "人は判断待ち（Waiting on you）への対応とレビューに集中し、仕上げのような局所的な作業だけローカル CLI に戻す使い分けが現実的だとする"
+      ],
+      "code": {
+        "file": "(ディレクトリ構成)",
+        "lang": "text",
+        "text": "my-project/\n├── CLAUDE.md            # ビルド・テスト手順やコーディング規約\n├── docs/"
+      },
+      "signal": "B! 546",
+      "pick": true
+    },
+    {
+      "id": "2026-12-28-mit-floral-patterns",
+      "url": "https://www.media.mit.edu/projects/non-overlapping-floral-patterns/overview/",
+      "title": "Filling arbitrary shapes with non-overlapping procedural floral patterns",
+      "source": "media.mit.edu",
+      "source_group": "hackernews",
+      "published_at": "2026-12-27T05:01:22+09:00",
+      "category": "be",
+      "keywords": [
+        "procedural-generation",
+        "font-hacking"
+      ],
+      "score": 86,
+      "why": "HN 529 pt",
+      "read_min": 6,
+      "tldr": "MIT Media Lab のプロジェクト。任意の形を、重ならない手続き生成の花模様（つる・葉・花・つぼみ）で埋めるアルゴリズムを公開した。フォントを装飾付きのカラー書体に変換する用途を主な対象にしている。",
+      "points": [
+        "ポアソンディスクサンプリングとボロノイ図で要素の領域を決め、Voronoi-of-Voronoi と力学的な Lloyd 緩和でセルの角をならす",
+        "つるはスパニングフォレストとして配置し、スプラインで滑らかにする。OTF の COLR テーブルを使い、入力フォントを装飾カラー書体に変換できる",
+        "作者自身の創作向け言語 Dither で書いたデモのソースと、オンラインのフォント変換ツールを公開。1 bit 動画「Bad Apple」の全フレームでも試している"
+      ],
+      "code": null,
+      "signal": "▲ 529",
+      "pick": true
+    },
+    {
+      "id": "2026-12-28-note-yamaguchi-ai-productivity",
+      "url": "https://note.com/shu_yamaguchi/n/n8af5bcd56855",
+      "title": "僕が「AIを導入しても生産性は上がりませんよ」と断言するわけ｜山口周",
+      "source": "note.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-27T14:32:27+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-adoption",
+        "ai-economy"
+      ],
+      "score": 85,
+      "why": "はてブ 352",
+      "read_min": 8,
+      "tldr": "山口周氏が「AI を導入しても労働生産性は上がらない」と主張する note。計算資源が爆発的に増えた半世紀に先進国の生産性上昇率はむしろ下がり続けており、AI の価値は浮いた時間を何に使うかという構想力で決まると論じる。",
+      "points": [
+        "1970 年代以降、計算資源は大きく増えたが、G7 の労働生産性上昇率は 10 年ごとに低下してきた。日本だけでなく先進国共通の現象だとする",
+        "資料作成が速くなっても読んで判断する側の時間は増えないため、効率化で浮いた時間は意義の薄い仕事で埋まりやすい",
+        "希少なのは問題を解く力から「解く価値のある問題を見つけ、事業にする力」に移ったと結論づける"
+      ],
+      "code": null,
+      "signal": "B! 352",
+      "pick": true
+    },
+    {
+      "id": "2026-12-28-substack-bitter-lesson-biology",
+      "url": "https://aaronfeller.substack.com/p/the-bitter-lesson-of-biology",
+      "title": "The bitter lesson of biology: Compute doesn’t always win",
+      "source": "aaronfeller.substack.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-26T23:51:39+09:00",
+      "category": "ai",
+      "keywords": [
+        "medical-ai",
+        "ai-research"
+      ],
+      "score": 84,
+      "why": "HN 458 pt",
+      "read_min": 9,
+      "tldr": "計算資源を増やせばドメイン知識に勝てるという「Bitter Lesson」は生物学には当てはまりにくい、と論じるエッセイ。生物学にはきれいなルールも豊富なデータも安い正解データもないため、AI が 10 年で病気の大半を治すといった主張は過大だとする。HN では 470 件超のコメントがついた。",
+      "points": [
+        "ヒトのタンパク質コード遺伝子 約 2 万のうち、研究が集中しているのは約 2,000 にとどまり、基礎的な地図がまだ埋まっていない",
+        "実験データはノイズが多く高価。前臨床で有望ながん治療薬がヒトで成功するのは 8% 未満で、細胞透過性や生体内の毒性は実測するしかない",
+        "シミュレータの出力で学習したモデルはその近似を再現するだけ。スケールが効いたのは AlphaFold 3 などデータが既にそろっていた領域に限られる"
+      ],
+      "code": null,
+      "signal": "▲ 458",
+      "pick": true
+    },
+    {
+      "id": "2026-12-28-iacr-sha512-collision",
+      "url": "https://eprint.iacr.org/2026/3595",
+      "title": "New Collision Attacks on SHA-512",
+      "source": "eprint.iacr.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-27T20:10:56+09:00",
+      "category": "sec",
+      "keywords": [
+        "cryptography",
+        "security-research"
+      ],
+      "score": 83,
+      "why": "HN 441 pt",
+      "read_min": 5,
+      "tldr": "IACR ePrint に SHA-512 への新しい衝突攻撃の論文が掲載され、HN で 441 pt を集めた。本文は取得できず、攻撃できたラウンド数や完全版の SHA-512 への影響は確認できていない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 441",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-nippon-gyurareru",
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "source": "nippon.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-27T18:16:39+09:00",
+      "category": "ai",
+      "keywords": [
+        "it-jobs",
+        "ai-economy"
+      ],
+      "score": 83,
+      "why": "HN 436 pt",
+      "read_min": 4,
+      "tldr": "AI に仕事を奪われることを指す「ギュラれる」が日本の今年の言葉に選ばれたという nippon.com の記事。HN でも 200 件超のコメントがつく議論になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 436",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-asahi-linux-7-4",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "title": "Asahi Linux Progress Linux 7.4",
+      "source": "asahilinux.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-27T19:13:54+09:00",
+      "category": "be",
+      "keywords": [
+        "linux",
+        "apple",
+        "arm"
+      ],
+      "score": 81,
+      "why": "HN 370 pt",
+      "read_min": 8,
+      "tldr": "Apple Silicon Mac で Linux を動かす Asahi Linux の、Linux 7.4 時点の進捗報告。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 370",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-namios-nix-alternative",
+      "url": "https://namios.dev/#",
+      "title": "Simpler, Faster, Alternative to Nix",
+      "source": "namios.dev",
+      "source_group": "hackernews",
+      "published_at": "2026-12-26T22:08:10+09:00",
+      "category": "be",
+      "keywords": [
+        "package-manager",
+        "linux"
+      ],
+      "score": 81,
+      "why": "HN 360 pt",
+      "read_min": 5,
+      "tldr": "Nix よりシンプルで速いとうたう代替ツール namios の紹介ページ。HN で約 200 件のコメントがついた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 360",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-hn-stop-reading-code",
+      "url": "https://news.ycombinator.com/item?id=51063238",
+      "title": "Ask HN: What is with the whole stop reading code posts?",
+      "source": "news.ycombinator.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-27T01:42:17+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "coding-agent"
+      ],
+      "score": 80,
+      "why": "HN 339 pt",
+      "read_min": 5,
+      "tldr": "「コードを読むのをやめた」という投稿が相次ぐことに疑問を投げかけた Ask HN。300 件超のコメントがつき、AI が書いたコードをレビューすべきかどうかで議論になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 339",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-togetter-muse",
+      "url": "https://togetter.com/li/2790548",
+      "title": "「みんなMuseやってる…ジェミニとかチャッピーとなんか違うの？」に対して他のAIと使い比べたヒトから使用感がいろいろ集まる…「とにかく可愛い」の声も",
+      "source": "togetter.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-27T17:02:05+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "ai-adoption"
+      ],
+      "score": 79,
+      "why": "はてブ 239",
+      "read_min": 4,
+      "tldr": "対話 AI「Muse」は Gemini や ChatGPT と何が違うのか、という問いに、使い比べた人の感想が集まった Togetter まとめ。",
+      "points": [],
+      "code": null,
+      "signal": "B! 239",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-zenn-ping-setuid",
+      "url": "https://zenn.dev/kariya_mitsuru/articles/7c3e9a51d0b264",
+      "title": "ping はもう setuid されていないし、raw socket も使ってない",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-27T16:43:48+09:00",
+      "category": "be",
+      "keywords": [
+        "linux",
+        "networking"
+      ],
+      "score": 78,
+      "why": "はてブ 112",
+      "read_min": 10,
+      "tldr": "AlmaLinux の ping には setuid も CAP_NET_RAW も付いていないことに気づいた筆者が、今の ping が raw socket なしで ICMP を送る仕組みを調べた記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 112",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-epoch-nvidia-euv",
+      "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "source": "epoch.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-27T22:29:24+09:00",
+      "category": "ai",
+      "keywords": [
+        "nvidia",
+        "semiconductor"
+      ],
+      "score": 76,
+      "why": "HN 262 pt",
+      "read_min": 4,
+      "tldr": "Epoch AI の推計で、NVIDIA の AI チップが世界の EUV 露光装置の生産能力の 6〜9% を使っている。2023 年の約 1% から大きく増えた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 262",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-stepsecurity-proxmox-cve",
+      "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+      "title": "Proxmox VE flaw lets container console users run commands as root on the host",
+      "source": "stepsecurity.io",
+      "source_group": "hackernews",
+      "published_at": "2026-12-27T02:35:31+09:00",
+      "category": "sec",
+      "keywords": [
+        "homelab",
+        "vulnerability-management"
+      ],
+      "score": 73,
+      "why": "HN 214 pt",
+      "read_min": 6,
+      "tldr": "Proxmox VE の脆弱性 CVE-2026-157312（spiceterm コンソール）の解説。コンテナのコンソールを使えるユーザーが、ホスト上で root としてコマンドを実行できるという。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 214",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-blackboard-outage",
+      "url": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
+      "title": "Global Blackboard service outage due to security incident",
+      "source": "status.blackboard.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-27T01:09:16+09:00",
+      "category": "sec",
+      "keywords": [
+        "system-outage",
+        "security-incident"
+      ],
+      "score": 65,
+      "why": "HN 111 pt",
+      "read_min": 2,
+      "tldr": "学習管理システム Blackboard が、セキュリティインシデントを理由に全世界でサービスを停止したとステータスページで告知した。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 111",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-cnet-fujicco-breach",
+      "url": "https://japan.cnet.com/article/35257063/",
+      "title": "フジッコ、個人情報約243万件流出 カード情報150件も流出のおそれ",
+      "source": "japan.cnet.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-27T17:11:58+09:00",
+      "category": "sec",
+      "keywords": [
+        "data-breach"
+      ],
+      "score": 55,
+      "why": "大規模な個人情報漏えい（約 243 万件）",
+      "read_min": 3,
+      "tldr": "フジッコが 12 月 25 日、通販サイトへの不正アクセスで個人情報 約 243 万件が流出したとみられると発表した。クレジットカード情報 150 件も不正に参照された記録があり、流出したおそれがある。通販サイトと基幹業務でデータベースを共用していた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-coinpost-btc-weekly",
+      "url": "https://coinpost.jp/?p=753858",
+      "title": "ビットコイン、暗号解読懸念後退で800万円台 年末の5万ドル突破が焦点｜bitbankアナリスト寄稿",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-27T11:30:15+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-market"
+      ],
+      "score": 90,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "bitbank のアナリストによる週間相場解説。BTC は 12 月 22 日に 720 万円台まで下げた後、暗号解読への懸念が後退して反発し、25 日に 800 万円台を回復した。年末にかけては 5 万ドル（約 810 万円）を明確に上抜けるかと、FOMC 議事要旨が焦点だとしている。",
+      "points": [
+        "23 日に Anthropic がビットコインの耐量子化に関する研究を公表。今月上旬の急落要因だった暗号解読への懸念が後退し、ショートの買い戻しも加わった",
+        "米中貿易休戦の延長と原油安が米株を支えた。米国の現物ビットコイン ETF には 23 日から 2 営業日続けて純流入",
+        "5 万ドル超えの先は 5.5 万ドル（約 891 万円）、6 万ドル（約 972 万円）が意識されるとの見方。31 日未明に FOMC 議事要旨が公表される"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-28-diamond-boj-neutral-rate",
+      "url": "https://diamond.jp/articles/-/406754",
+      "title": "日銀は27年のいつまで「金融緩和」を続けるのか？中立金利を推計する金融環境の“評価”は課題山積 - 日銀 早耳深掘",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2026-12-28T04:25:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-rate-hike",
+        "interest-rates",
+        "boj-policy"
+      ],
+      "score": 88,
+      "why": "matched: 金利",
+      "read_min": 6,
+      "tldr": "日銀は 12 月 18 日の決定会合で政策金利を 0.25% 引き上げて 1.50% にした（賛成 7・反対 2）。市場では 2027 年 3 月の追加利上げが見込まれており、2027 年中に中立金利の推計レンジに届く見通し。金融緩和の度合いをどう判断するかが 2027 年の論点だとする記事（後半は有料で未読）。",
+      "points": [
+        "今年 3 回目の利上げで、政策金利は 31 年ぶりの水準。市場は予想どおりと受け止めた",
+        "植田総裁は中東情勢・AI 投資の動向・為替の 3 つを挙げ、物価の上振れリスクを重く見て利上げを続ける考えを示した",
+        "いつまで「金融は緩和的」と言えるか、その判断基準が会見でも問われた。中立金利の推計と金融環境の評価が課題（推計の詳細は有料部分）"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-28-toyokeizai-micron",
+      "url": "https://toyokeizai.net/articles/-/968115",
+      "title": "粗利益率87%の半導体大手マイクロン･テクノロジー､逆風下でも｢2028年まで需要逼迫｣ 新工場も貢献へ",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-27T11:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "semiconductor",
+        "earnings"
+      ],
+      "score": 75,
+      "why": "matched: 米国株",
+      "read_min": 5,
+      "tldr": "マイクロンの 2026 年 9〜11 月期は売上高 636 億ドル（前年比 366% 増）、非 GAAP 粗利益率 87.0% で、どちらも 7 四半期連続で過去最高を更新した。12 月〜2 月期の売上高は 680 億ドルを見込む（記事後半は有料で未読）。",
+      "points": [
+        "1 株利益は 39.93 ドル。粗利益率は会社予想を 0.75 ポイント上回った。360 億ドルの自社株買い枠を追加し、上期の設備投資見込みは約 250 億ドルから約 240 億ドルに下げた",
+        "DRAM は引き続き非常に逼迫。NAND はビット出荷が前四半期比で 1 桁台前半の減少で、輸出規制や消費者向けの弱さが逆風",
+        "ビット成長の大半は微細化によるもので、新工場の寄与は 2028 年以降とされる"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-28-toyokeizai-hayakawa-2027",
+      "url": "https://toyokeizai.net/articles/-/967694",
+      "title": "【経済倶楽部･講演録動画】元日本銀行理事の早川英男氏｢2027年の経済展望-『金利ある世界』の行方-｣",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-27T12:10:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "boj-policy",
+        "inflation"
+      ],
+      "score": 70,
+      "why": "matched: 金利",
+      "read_min": 3,
+      "tldr": "元日銀理事の早川英男氏が「金利ある世界」をテーマに 2027 年の経済を展望した講演の動画。デフレからインフレへの転換、世界経済、日銀の金融政策を扱う。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-coinpost-weekly-1225",
+      "url": "https://coinpost.jp/?p=753682",
+      "title": "週刊仮想通貨ニュース（12/25）｜量子脅威・BTC含み損額・10万ETH移動・ZEC急騰のまとめ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-27T09:25:10+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-market"
+      ],
+      "score": 68,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "CoinPost の週間まとめ。ビットコイン保有者の含み損の分析や、Anthropic によるビットコインの耐量子対策案の分析公開が関心を集めた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-morningstar-flows-nov",
+      "url": "https://global.morningstar.com/ja/funds/japan-asset-flows-updatenovember-2026",
+      "title": "【投信資金フロー動向】: 2026年11月",
+      "source": "global.morningstar.com",
+      "source_group": "news",
+      "published_at": null,
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "index-fund",
+        "new-nisa"
+      ],
+      "score": 80,
+      "why": "matched: インデックス",
+      "read_min": 4,
+      "tldr": "Morningstar の集計で、11 月の国内公募追加型株式投信への純流入は約 1 兆 7,585 億円（推計）。15 か月連続で 1 兆円を超え、インデックス型は 1 兆 1,339 億円が流入した。純資産総額は株安で約 6 兆円減って 202.6 兆円。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-monex-jreit-2026",
+      "url": "https://media.monex.co.jp/articles/-/30776",
+      "title": "2026年のJ-REIT価格の振り返り",
+      "source": "media.monex.co.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "realestate",
+      "keywords": [
+        "j-reit",
+        "interest-rates"
+      ],
+      "score": 78,
+      "why": "matched: j-reit, 金利",
+      "read_min": 5,
+      "tldr": "2026 年の J-REIT を振り返るマネックスの記事。東証 REIT 指数は 12 月 8 日に年初来安値 1,613 をつけた後、23 日には 1,735 まで戻した。2027 年の予想レンジは 1,550〜1,900 としている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-nikkei-inbound-ma",
+      "url": "https://www.nikkei.com/article/DGXZQOUB16C2X0W6A211C2000000/",
+      "title": "外資の日本企業買収が過去最高8兆円 投資マネー、中国敬遠の受け皿 - 日本経済新聞",
+      "source": "nikkei.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-26T18:46:14+09:00",
+      "category": "stocks",
+      "keywords": [
+        "jp-stocks",
+        "m-and-a"
+      ],
+      "score": 60,
+      "why": "反応: はてブ 15",
+      "read_min": 3,
+      "tldr": "外資による日本企業の M&A が 2026 年は前年比 34% 増の 8 兆 1,000 億円で、8 年ぶりに過去最高になった。件数も 20% 増の 445 件。ファンドの買収が目立ち、米中対立で中国に向かいにくい投資マネーが日本に流れているとする。",
+      "points": [],
+      "code": null,
+      "signal": "B! 15",
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-toyokeizai-gold-2027",
+      "url": "https://toyokeizai.net/articles/-/968668",
+      "title": "2027年の金価格予想 来年4800ドル？【池水雄一氏が解説】",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-27T12:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "gold"
+      ],
+      "score": 55,
+      "why": "金価格の見通し",
+      "read_min": 3,
+      "tldr": "日本貴金属マーケット協会の池水雄一氏が、2027 年の金価格の見通しを解説する動画（見出しは「4800 ドル？」）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-28-investing-piper-housing",
+      "url": "https://jp.investing.com/news/stock-market-news/article-1799116",
+      "title": "パイパー・サンドラー、2027年に住宅市場が反発する可能性を指摘",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-28T01:35:15+09:00",
+      "category": "realestate",
+      "keywords": [
+        "housing",
+        "us-stocks"
+      ],
+      "score": 52,
+      "why": "不動産市場の見通し",
+      "read_min": 2,
+      "tldr": "パイパー・サンドラーが、2027 年に米住宅市場が反発する可能性を指摘したという記事（見出しのみ確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51061657",
+      "text": "『The bitter lesson of biology: Compute doesn’t always win』のスレッド。472 件のコメント",
+      "metrics": "▲ 458  ✉ 472",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "medical-ai",
+        "ai-research"
+      ],
+      "posted_at": "2026-12-26T23:51:39+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51072633",
+      "text": "『New Collision Attacks on SHA-512』のスレッド。145 件のコメント",
+      "metrics": "▲ 441  ✉ 145",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "cryptography"
+      ],
+      "posted_at": "2026-12-27T20:10:56+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51072023",
+      "text": "『Japan's word of the year is 'gyurareru', a term for losing your job to AI』のスレッド。228 件のコメント",
+      "metrics": "▲ 436  ✉ 228",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "it-jobs",
+        "ai-economy"
+      ],
+      "posted_at": "2026-12-27T18:16:39+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51072336",
+      "text": "『Asahi Linux Progress Linux 7.4』のスレッド。151 件のコメント",
+      "metrics": "▲ 370  ✉ 151",
+      "heat": 92,
+      "category": "be",
+      "keywords": [
+        "linux",
+        "apple"
+      ],
+      "posted_at": "2026-12-27T19:13:54+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51065904",
+      "text": "『Filling arbitrary shapes with non-overlapping procedural floral patterns』のスレッド。44 件のコメント",
+      "metrics": "▲ 529  ✉ 44",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "procedural-generation"
+      ],
+      "posted_at": "2026-12-27T05:01:22+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-30",
+      "title": "FOMC 議事要旨（12 月会合分）公表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=753858",
+      "kind": "event",
+      "note": "米東部時間 12 月 30 日（日本時間 31 日未明）に公表予定",
+      "category": "macro"
+    }
+  ]
+}
