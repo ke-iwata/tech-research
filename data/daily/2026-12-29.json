@@ -1,0 +1,762 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T06:00:00+09:00",
+  "stats": {
+    "collected": 202,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 49,
+      "tech_blog": 77,
+      "official": 6,
+      "news": 70
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "Claude Desktop に端末情報を集める暗号化モジュール（Umber Finch）が同梱されていたとの解析が HN 2,500 pt 超の騒ぎに。Anthropic 社員とされる人物はアカウント転売対策のテストで既に無効化したと説明。AI 企業の用途制限を批判しオープンウェイトを擁護するエッセイも 1,600 pt を集めた。",
+      "keywords": [
+        "claude",
+        "privacy",
+        "open-weight"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "Ansible Galaxy の本番基盤が 12 月 7 日にゼロデイで侵害されていたと判明し、Galaxy は停止中。12 月 7 日以降に取得したコレクションの検証が呼びかけられている。",
+      "keywords": [
+        "supply-chain",
+        "security-incident"
+      ]
+    },
+    {
+      "category": "macro",
+      "text": "日銀が 12 月会合の「主な意見」を公表。円安による物価上振れを懸念して利上げを支持する意見と、不確実性を理由に据え置きを求める意見が併記された。",
+      "keywords": [
+        "boj-policy",
+        "boj-rate-hike"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "28 日の日経平均は 297 円安の 59,947 円で続落し 6 万円を割り込んだ。半導体関連が売られる一方 TOPIX は上昇。",
+      "keywords": [
+        "nikkei225",
+        "semiconductor"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "野村がスイスの暗号資産子会社レーザー・デジタルを英マレックスへ売却する方針と報道（公式発表は未確認）。",
+      "keywords": [
+        "crypto-exchange",
+        "m-and-a"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-29-hn-claude-umber-finch",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T11:32:15+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "privacy",
+        "desktop-app"
+      ],
+      "score": 100,
+      "why": "HN 2508 pt・関連投稿多数",
+      "read_min": 8,
+      "tldr": "Claude Desktop に暗号化されたデバイス検査モジュール（umber-finch.bin）が同梱され、サーバー側で鍵が配られると端末情報を収集して送信する仕組みだったと解析者が報告し、「トロイ」との表現で HN 最大級の議論に。Anthropic 社員とされる人物は、アカウントの大量作成や転売を検出するための一部アカウント向けテストで、チャットは読んでおらず既に無効化したと説明した。",
+      "points": [
+        "解析によると約 255 KB の暗号化ファイルで、ローカルに復号鍵はなく、有効化された場合のみサーバーから鍵が届き、暗号化されたレポートが返送される",
+        "X 上の解析報告では Windows 版で 153 回のシステム照会・136 項目のレポート（マシン識別子、ハードウェア、ネットワーク設定など）とされるが、項目数は二次情報",
+        "HN では「トロイ」という呼び方の妥当性、事前に中身を検証できない不透明さ、EU の GDPR・ePrivacy との関係、テレメトリ無効化の環境変数などが議論された"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 2508",
+      "pick": true
+    },
+    {
+      "id": "2026-12-29-hn-im-exhausted",
+      "url": "https://news.ycombinator.com/item?id=51083345",
+      "title": "I'm Exhausted",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T16:38:47+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-economy",
+        "it-jobs",
+        "ai-coding"
+      ],
+      "score": 100,
+      "why": "HN 1945 pt・804 コメント",
+      "read_min": 5,
+      "tldr": "15 年目のソフトウェアエンジニアが、AI が日常の判断や仕事のペースを塗り替えたことへの疲弊を綴った Ask HN 系の投稿。開発の楽しさの喪失や生産量への圧力、雇用不安をめぐって 800 件超のコメントが付いた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1945",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-joshstrange-pulling-up-ladder",
+      "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+      "title": "Pulling up the ladder, locking down the future",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T00:02:38+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-regulation",
+        "anthropic",
+        "openai"
+      ],
+      "score": 100,
+      "why": "HN 1626 pt",
+      "read_min": 8,
+      "tldr": "フロンティア AI 企業が「安全」を理由に競合モデルの学習やバグ探索などの用途を制限し、緩い版は信頼されたパートナーと社内にだけ提供していると批判するエッセイ。知識と力を一部の企業・政府に集中させる動きだとして、オープンウェイトのモデルこそが自由を守る道だと主張する。",
+      "points": [
+        "用途制限（競合モデルの学習禁止など）と「信頼された」相手だけへの緩い版の提供が進んでいると指摘",
+        "「知識は危険」という枠組みは反競争的で、情報の選択的な編集にもつながりうると論じる",
+        "監視カメラ網などの例を挙げ、管理された AI は異論の検出にも使えるとして、オープンウェイトの存続が重要だとする"
+      ],
+      "code": null,
+      "signal": "▲ 1626",
+      "pick": true
+    },
+    {
+      "id": "2026-12-29-hn-anthropic-researcher-bans",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "title": "Anthropic is stealing researchers' work and banning their accounts?",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T21:36:17+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude",
+        "ai-safety"
+      ],
+      "score": 99,
+      "why": "HN 1420 pt",
+      "read_min": 5,
+      "tldr": "Anthropic が研究者の成果を取り込みつつアカウントを停止しているのでは、という X 投稿が HN で 1,400 pt を超えた。投稿の主張自体は未検証で、同日の Claude Desktop のデバイス検査モジュールの件と合わせて同社への不信感が議論された。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1420",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-chunkofcoal-gpu-json",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "title": "JSON Huang: an algorithm for parsing JSON on GPUs Part 1: maps, monoids, and prefix scans",
+      "source": "hatena/it",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-28T11:53:33+09:00",
+      "category": "be",
+      "keywords": [
+        "gpu-computing",
+        "rust"
+      ],
+      "score": 98,
+      "why": "HN 646 pt",
+      "read_min": 15,
+      "tldr": "GPU で JSON を解析するアルゴリズムの解説第 1 回。各バイトの「文字列の外・中・エスケープ直後」という状態遷移を関数として扱い、関数合成がモノイドになることを利用して並列のプレフィックススキャンで文字列領域を求める。",
+      "points": [
+        "各バイトを 3 状態上の遷移関数に写すことで、前のバイトに依存する処理を投機的に独立計算できる",
+        "関数合成は結合的で単位元を持つため、Brent–Kung 型の効率的なプレフィックススキャンで累積効果を求められる",
+        "最後に「外」から始めた結果を読むと各バイトの文字列状態が得られる。実装は作者の pleasant ライブラリ"
+      ],
+      "code": {
+        "file": "pipeline.rs",
+        "lang": "rust",
+        "text": "let string_state = input\n    .iter()\n    .map(transition)\n    .exclusive_prefix_scan(ComposeTransitions)\n    .map(|prefix| prefix.from_outside);"
+      },
+      "signal": "B! 4 · ▲ 646",
+      "pick": true
+    },
+    {
+      "id": "2026-12-29-m4max-linux-battery",
+      "url": "https://axxzywastaken.github.io/aurora-feed/",
+      "title": "M4 Max on Linux: up to 2.8× the battery life",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T09:56:44+09:00",
+      "category": "be",
+      "keywords": [
+        "linux",
+        "apple"
+      ],
+      "score": 90,
+      "why": "HN 730 pt",
+      "read_min": 5,
+      "tldr": "M4 Max 搭載 Mac で Linux を動かすとバッテリー持続時間が最大 2.8 倍になったとする報告。前日に話題になった Asahi Linux の進捗報告と合わせて、Apple Silicon 上の Linux 対応が議論された。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 730",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-hn-claude-lethal-authority",
+      "url": "https://twitter.com/nicodalporto/status/2137242152950452287",
+      "title": "Anthropic engineer: \"Claude should be allowed to kill in some circumstances\"",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T08:05:55+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "ai-safety",
+        "claude"
+      ],
+      "score": 87,
+      "why": "HN 564 pt・同趣旨の投稿が計 4 件",
+      "read_min": 5,
+      "tldr": "Anthropic の社員が「Claude は状況によっては殺傷を許されるべき」と述べたとする X 投稿が HN で話題に。同趣旨の投稿が複数立ち、関連投稿が隠されているとの指摘も含めて議論になった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 564",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-openssh-10-7",
+      "url": "https://www.openssh.org/releasenotes.html",
+      "title": "OpenSSH 10.7",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T22:41:43+09:00",
+      "category": "sec",
+      "keywords": [
+        "openssh",
+        "oss"
+      ],
+      "score": 83,
+      "why": "HN 422 pt・はてブ 11",
+      "read_min": 5,
+      "tldr": "OpenSSH 10.7 がリリースされた。リリースノートへのリンクが HN で 400 pt を超えて議論された（変更点の詳細は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 11 · ▲ 422",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-lava-ansible-galaxy",
+      "url": "https://lava.security/blog/ansible-galaxy-compromise",
+      "title": "Major breach of Ansible's official registry",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T02:00:54+09:00",
+      "category": "sec",
+      "keywords": [
+        "supply-chain",
+        "security-incident",
+        "package-manager"
+      ],
+      "score": 75,
+      "why": "HN 237 pt（障害スレッドも 237 pt）",
+      "read_min": 6,
+      "tldr": "Ansible の公式レジストリ Ansible Galaxy の本番基盤が 12 月 7 日にゼロデイ脆弱性で侵害されていたと、発見したセキュリティ企業が公表した。12 月 28 日に Ansible コミュニティがセキュリティインシデントを認め、調査中は Galaxy を停止している。",
+      "points": [
+        "攻撃は 12 月 7 日、発見と Red Hat への報告は 12 月 26 日。信頼されたコレクションに悪意ある更新を入れられた可能性がある",
+        "脆弱性の詳細や影響を受けたコレクションは調整中のため未公表",
+        "12 月 7 日以降に CI やミラー経由で取得したコレクションを洗い出し、SHA-256 や署名で検証、説明のつかない差分があれば実行環境の認証情報をローテーションするよう勧めている"
+      ],
+      "code": null,
+      "signal": "▲ 237",
+      "pick": true
+    },
+    {
+      "id": "2026-12-29-ccc-starlink-terminal",
+      "url": "https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/",
+      "title": "A SpaceX Odyssey: Hacking the Starlink User Terminal",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T22:07:00+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-research",
+        "firmware"
+      ],
+      "score": 74,
+      "why": "HN 218 pt",
+      "read_min": 5,
+      "tldr": "第 40 回 Chaos Communication Congress（40C3）で、Starlink のユーザー端末のハッキングをテーマにした講演が行われ、HN で話題になった。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 218",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-arizona-univ-incident",
+      "url": "https://it.arizona.edu/incident",
+      "title": "University of Arizona Systems Down After Cybersecurity Incident",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T12:45:35+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "system-outage"
+      ],
+      "score": 74,
+      "why": "HN 219 pt",
+      "read_min": 5,
+      "tldr": "米アリゾナ大学がサイバーセキュリティインシデントによりシステムが停止していると告知した。原因や影響範囲は告知ページ時点で詳しく示されていない。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 219",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-deepmind-gemini-cryptanalysis",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "title": "Dedicated Cryptanalysis Safeguards for Gemini",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T00:01:07+09:00",
+      "category": "ai",
+      "keywords": [
+        "google",
+        "cryptography",
+        "ai-safety",
+        "bitcoin"
+      ],
+      "score": 71,
+      "why": "HN 182 pt・CoinPost も報道",
+      "read_min": 5,
+      "tldr": "Google DeepMind が Gemini の暗号解読用途に専用の安全策を導入したと発表した。CoinPost は、Anthropic・OpenAI に続く措置で米 AI 大手 3 社の対応が出そろい、ビットコインにも使われる楕円曲線暗号をめぐる経緯があると報じている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 182",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-tnw-hinton-open-weights",
+      "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban",
+      "title": "Geoffrey Hinton wants open weights banned",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T01:47:41+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-regulation"
+      ],
+      "score": 68,
+      "why": "HN 148 pt",
+      "read_min": 5,
+      "tldr": "ジェフリー・ヒントン氏がオープンウェイトモデルの禁止を求めたとする報道。同日のオープンウェイト擁護のエッセイとあわせて議論を呼んだ。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 148",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-fastapi-mcp",
+      "url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "title": "FastAPI now supports MCP (powered by FastMCP)",
+      "source": "hackernews",
+      "source_group": "hackernews",
+      "published_at": "2026-12-28T21:43:26+09:00",
+      "category": "ai",
+      "keywords": [
+        "mcp-server",
+        "ai-agent"
+      ],
+      "score": 68,
+      "why": "HN 146 pt",
+      "read_min": 5,
+      "tldr": "FastAPI のドキュメントに MCP 対応のチュートリアルが追加され、FastMCP を基盤に FastAPI アプリを MCP サーバーとして公開できるようになった。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 146",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-impress-llm-jp-4-2",
+      "url": "https://pc.watch.impress.co.jp/docs/news/2168552.html",
+      "title": "国産LLM「LLM-jp-4.2」登場。8Bで前世代33Bの総合スコア超え",
+      "source": "hatena/it",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-28T15:01:57+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "open-weight"
+      ],
+      "score": 52,
+      "why": "はてブ 35",
+      "read_min": 5,
+      "tldr": "国産 LLM「LLM-jp-4.2」が公開され、8B モデルで前世代の 33B モデルの総合スコアを上回ったと報じられた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 35",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-boj-opinions-dec",
+      "url": "https://www.boj.or.jp/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+      "title": "金融政策決定会合における主な意見（12月17、18日開催分）",
+      "source": "日本銀行",
+      "source_group": "official",
+      "published_at": "2026-12-28T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-policy",
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "score": 95,
+      "why": "日銀の公式発表 / matched: 日銀, 金利",
+      "read_min": 10,
+      "tldr": "日銀が 12 月 17・18 日の金融政策決定会合（政策金利を 1.5% 程度へ引き上げ）の「主な意見」を公表した。中東情勢やメモリ価格上昇を物価上振れ要因に挙げ、円安による物価上振れを懸念する意見がある一方、据え置きを主張する意見も記載された。",
+      "points": [
+        "利上げ支持側は「物価はオントラック・金融環境は依然緩和的」として 0.25% の利上げが適切とし、今後も緩和度合いを調整していくべきとの意見",
+        "据え置き側は過去の利上げの影響の見極めや、米国の AI インフラ投資停滞懸念・株価下落など不確実性の高まりを理由に挙げた",
+        "来春の消費税減税が予想物価上昇率に与える影響を確認する必要性や、「1.5% より先」の利上げでも金融環境の緩和度合いを評価していくとの意見も"
+      ],
+      "code": null,
+      "signal": "B! 1",
+      "pick": true
+    },
+    {
+      "id": "2026-12-29-zaikei-nikkei-1228",
+      "url": "https://www.zaikei.co.jp/article/20261228/884709.html",
+      "title": "日経平均は続落、半導体関連株が重しもTOPIXは上昇",
+      "source": "zaikei.co.jp",
+      "source_group": "news",
+      "published_at": "2026-12-28T15:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "topix",
+        "semiconductor"
+      ],
+      "score": 85,
+      "why": "matched: 日経平均, 株式",
+      "read_min": 4,
+      "tldr": "12 月 28 日の日経平均は前週末比 297.77 円安の 59,947.27 円で続落し、終値で 6 万円を割り込んだ。米国の半導体輸出規制強化法案をめぐる不透明感から半導体製造装置・メモリー関連が売られた一方、TOPIX は上昇した。",
+      "points": [
+        "朝方は一時プラス圏に浮上したが、時間外の米株価指数先物の軟化もあり売りが優勢に。年末で参加者が少なく方向感に乏しい展開",
+        "業種別では海運・銀行・非鉄金属が上昇、サービス・情報通信などが下落。値上がり銘柄は約 6 割",
+        "東証プライムの売買代金は 5 兆 1,176 億円と低調。配当狙いの買いが下支えになったとされる"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-29-coinpost-nomura-laser-digital",
+      "url": "https://coinpost.jp/?p=753978",
+      "title": "野村、仮想通貨子会社レーザー・デジタルを英社に売却へ＝日経",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-28T15:36:26+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-exchange",
+        "m-and-a"
+      ],
+      "score": 82,
+      "why": "matched: 暗号資産 / 国内大手の事業再編",
+      "read_min": 5,
+      "tldr": "日経の報道として、野村ホールディングスがスイスの暗号資産子会社レーザー・デジタルを英マレックス・グループに売却する方針と伝えた。自己資本規制の負担や競争激化、ビットコイン価格の下落で採算が合わないと判断したとされ、記事時点で両社の公式発表は確認されていない。",
+      "points": [
+        "買い手は英マレックスで全株式を取得、売却後も協業で暗号資産関連事業は続ける方向と報じられた",
+        "売却協議は 11 月に表面化し、12 月には取引業務の大半が停止したとされる。国内登録（8 月）から約 4 か月での方針転換",
+        "国内では野村アセットマネジメントが暗号資産 ETF を検討、大和証券グループが 2027 年度の交換業登録を目指すなど動きが分かれる"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-29-diamond-watanabe-qt",
+      "url": "https://diamond.jp/articles/-/406974",
+      "title": "日銀の利上げだけでは金融正常化は終わらない、異次元緩和“負の遺産”と「量的引き締め」を急ぐべき理由 - 渡辺努 物価の教室",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-12-29T04:10:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-policy",
+        "jgb",
+        "interest-rates"
+      ],
+      "score": 70,
+      "why": "matched: 金利, 日銀",
+      "read_min": 5,
+      "tldr": "日銀は利上げで正常化を進めているが、異次元緩和の「負の遺産」の処理は道半ばだとして、利上げと並行して量的引き締め（QT）を急ぐべきだと論じる解説記事（ダイヤモンド、有料部分あり）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-fsa-banking-act-ordinance",
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/20261228-2/20261228.html",
+      "title": "「銀行法施行規則の一部を改正する内閣府令（案）」等について公表しました。",
+      "source": "金融庁",
+      "source_group": "official",
+      "published_at": "2026-12-29T02:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fsa",
+        "banks"
+      ],
+      "score": 60,
+      "why": "金融庁の公式発表",
+      "read_min": 5,
+      "tldr": "金融庁が「銀行法施行規則の一部を改正する内閣府令（案）」などを公表した（内容は未読）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-investing-ny-fx-1228",
+      "url": "https://jp.investing.com/news/forex-news/article-1799662",
+      "title": "NY外為：ドル一段高、米10年債利回りは5％台",
+      "source": "investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-29T03:30:05+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "us-rates"
+      ],
+      "score": 68,
+      "why": "matched: 為替, 金利",
+      "read_min": 5,
+      "tldr": "NY 外為市場でドルが一段高となり、米 10 年債利回りは 5% 台で推移したと伝える市況記事（見出しと要約のみ確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-nhk-food-price-hikes",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261228de99079",
+      "title": "2026年の食料品値上げは2年連続2万品目超に 減税前に値上げも | NHKニュース",
+      "source": "hatena/経済",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-28T19:53:19+09:00",
+      "category": "macro",
+      "keywords": [
+        "inflation"
+      ],
+      "score": 55,
+      "why": "matched: 物価",
+      "read_min": 5,
+      "tldr": "民間調査会社の集計で、2026 年の食料品の値上げは中東情勢による原材料高などを背景に 2 年連続で 2 万品目を超える水準となった（NHK）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 7",
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-investing-cuba-market",
+      "url": "https://jp.investing.com/news/stock-market-news/article-1799666",
+      "title": "キューバへの米軍攻撃による市場の動揺、紛争拡大なければ収束へ――deVereグループCEO",
+      "source": "investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-29T03:39:09+09:00",
+      "category": "macro",
+      "keywords": [
+        "geopolitics",
+        "us-stocks"
+      ],
+      "score": 50,
+      "why": "matched: 米国株",
+      "read_min": 5,
+      "tldr": "米軍のキューバ攻撃による市場の動揺について、紛争が拡大しなければ収束に向かうとの見方を運用会社 CEO が示したとする記事（見出しのみ確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-coinpost-metaplanet-7832btc",
+      "url": "https://coinpost.jp/?p=753973",
+      "title": "メタプラネット関連ウォレットに7832BTC流入 購入は未確認＝分析",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-28T15:30:49+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-treasury"
+      ],
+      "score": 65,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "メタプラネット関連とされるウォレットが 2 日間で 7,832 BTC を受け取ったとオンチェーン分析で報じられた。送金元の一部はコインベース・プライムで、新規購入かどうかは確認されていない。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-coinpost-adam-back-pq",
+      "url": "https://coinpost.jp/?p=753949",
+      "title": "アダム・バック、ビットコインの耐量子移行で折衷案 現行署名も選択可に",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-28T15:00:07+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 62,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "アダム・バック氏が、ビットコインの耐量子署名への自動切り替えを利用者が任意で選べる案などを示した。現行の署名も選べる折衷案として議論されている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-29-coinpost-btc-bear-425d",
+      "url": "https://coinpost.jp/?p=753931",
+      "title": "ビットコイン弱気相場、最高値から425日で過去最長に＝アナリスト",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-28T08:03:53+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market"
+      ],
+      "score": 60,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "アナリストによると、ビットコインの弱気相場は 2025 年 10 月の最高値から 12 月 5 日の安値まで 425 日と過去最長になり、従来の 406 日を上回った。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@v_shakthi",
+      "url": "https://x.com/v_shakthi/status/2137430629465956832",
+      "text": "Claude Desktop を解析した研究者が Umber Finch というデバイス検査モジュールを発見。Windows 版のオフライン試験で 153 回のシステム照会、136 項目のレポートを生成したと紹介。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@WildVariable01",
+      "url": "https://x.com/WildVariable01/status/2137028909870858703",
+      "text": "Umber Finch が収集・確認する項目（言語・タイムゾーン、MachineGuid などの端末固有 ID ほか）を中国語で列挙し、Anthropic を強く批判。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51080837",
+      "text": "『Anthropic engineer confirms putting a trojan in Claude Desktop』のスレッド。691 件のコメント",
+      "metrics": "▲ 2508  ✉ 691",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": "2026-12-28T11:32:15+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51083345",
+      "text": "『I'm Exhausted』のスレッド。804 件のコメント",
+      "metrics": "▲ 1945  ✉ 804",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "ai-economy",
+        "it-jobs"
+      ],
+      "posted_at": "2026-12-28T16:38:47+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51074546",
+      "text": "『Pulling up the ladder, locking down the future』のスレッド。674 件のコメント",
+      "metrics": "▲ 1626  ✉ 674",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-regulation"
+      ],
+      "posted_at": "2026-12-28T00:02:38+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51075712",
+      "text": "『JSON Huang: an algorithm for parsing JSON on GPUs Part 1: maps, monoids, and prefix scans』のスレッド。110 件のコメント",
+      "metrics": "▲ 646  ✉ 110",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "gpu-computing"
+      ],
+      "posted_at": "2026-12-28T11:53:33+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51090466",
+      "text": "『Major breach of Ansible's official registry』のスレッド。60 件のコメント",
+      "metrics": "▲ 237  ✉ 60",
+      "heat": 59,
+      "category": "sec",
+      "keywords": [
+        "supply-chain"
+      ],
+      "posted_at": "2026-12-29T02:00:54+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2026-12-30",
+      "title": "FOMC 議事要旨（12 月会合分）公表",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=753858",
+      "kind": "event",
+      "note": "米東部時間 12 月 30 日（日本時間 31 日未明）に公表予定",
+      "category": "macro"
+    }
+  ]
+}
