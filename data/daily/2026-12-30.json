@@ -1,0 +1,759 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T05:40:00+09:00",
+  "stats": {
+    "collected": 205,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "tech_blog": 74,
+      "hackernews": 48,
+      "news": 77,
+      "official": 6
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "Google が Gemini の検証環境に 12 月 24〜25 日に侵入され、Gemini 4 の 2 モデルのコードの複製を取られたと公表（HN 1,192 pt）。従業員の認証情報に関わる脆弱性が使われ、顧客・学習データへの影響はないと説明している。",
+      "keywords": [
+        "google",
+        "security-incident"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Claude Desktop の端末情報収集テスト（Umber Finch）について Anthropic が経緯を説明し、終了とコード・データの削除を表明。HN では Claude の解約を呼びかける「DeClaude」が 2,010 pt を集め、批判が続いている。",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "privacy"
+      ]
+    },
+    {
+      "category": "be",
+      "text": "Linux man-pages のメンテナが資金不足で作業の無期限停止を表明（HN 981 pt）。スポンサーの減少と更新の遅れを理由に挙げている。",
+      "keywords": [
+        "linux",
+        "oss"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "29 日の日経平均は 808 円高の 60,755 円で反発し、6 万円台を回復。米国のビットコイン現物 ETF は 2026 年に初の年間純流出（13.35 万 BTC）になる見込みと報じられた。",
+      "keywords": [
+        "nikkei225",
+        "bitcoin-etf"
+      ]
+    },
+    {
+      "category": "realestate",
+      "text": "2027 年 1 月の住宅ローンは、ネット銀行が変動金利を引き上げ 10 年固定を引き下げ。フラット 35 は 0.3% 程度の引き下げが予想されている。",
+      "keywords": [
+        "mortgage-rates",
+        "flat35"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-30-google-gemini-exfil",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "title": "Unauthorized exfiltration from a testing environment",
+      "source": "blog.google",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-29T23:54:12+09:00",
+      "category": "sec",
+      "keywords": [
+        "google",
+        "security-incident",
+        "model-distillation",
+        "ai-security"
+      ],
+      "score": 100,
+      "why": "HN 1192 pt・2 ソースに掲載",
+      "read_min": 5,
+      "tldr": "Google が、Gemini モデルを載せた独立のクラウド検証環境に 12 月 24〜25 日に外部から侵入され、Gemini 4 Hydrogen と Gemini 4 Carbon の 2 モデルのコードの複製を取得されたと公式ブログで公表した。顧客・ユーザー・学習データへのアクセスは確認されていないとしている。",
+      "points": [
+        "従業員の認証情報に関わる脆弱性が悪用された。セキュリティチームがアクセスを遮断し、法執行機関と連携している",
+        "モデルの改ざん、内部関与、他モデル（未公開モデルを含む）へのアクセスの兆候はないと説明。製品・業務は通常どおり稼働",
+        "あわせて蒸留・持ち出し対策（自動検知、anti-distillation sampling、アカウント停止、SAIF）と、他社との脅威情報共有に言及"
+      ],
+      "code": null,
+      "signal": "B! 16 · ▲ 1192",
+      "pick": true
+    },
+    {
+      "id": "2026-12-30-declaude",
+      "url": "https://de-claude.net/",
+      "title": "Time to DeClaude",
+      "source": "de-claude.net",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T05:36:07+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude",
+        "ai-regulation",
+        "open-weight"
+      ],
+      "score": 100,
+      "why": "HN 2010 pt",
+      "read_min": 4,
+      "tldr": "Anthropic への反発から Claude の解約と他ツールへの移行を呼びかける、非公式のコミュニティサイト。次期 Opus で LLM 事前学習研究への支援を既定で拒否するという 12 月 18 日の発表や、アカウント停止の事例を集めている。HN では「Wall of Shame」など同種の批判ページも上位に並んだ。",
+      "points": [
+        "Anthropic 社内の研究用モデルは制限の対象外なのに顧客は制限される、という不公平を問題視し、公開書簡を掲げている",
+        "停止されたアカウントの事例と異議申し立てを集め、停止理由の説明・人による迅速な審査・研究ルールの根拠の公開を求めている",
+        "移行の手順として、機密でないデータで代替ツールを試す、解約前にファイルを書き出す、請求元で更新日を確かめる、を挙げている"
+      ],
+      "code": null,
+      "signal": "▲ 2010",
+      "pick": true
+    },
+    {
+      "id": "2026-12-30-claude-umber-finch",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T05:36:56+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "privacy",
+        "fraud-prevention"
+      ],
+      "score": 96,
+      "why": "HN 1116 pt・関連スレッド計 5 本（公式説明 1066 pt、The Verge 564 pt など）・はてブ 214（ITmedia）",
+      "read_min": 6,
+      "tldr": "Claude Desktop に端末情報を集めるモジュール（Umber Finch）があった問題で、Anthropic がサポート記事で経緯を説明し、テストの終了とコード・収集データの削除を表明した。自分の PC でモジュールが動いたかを調べるコミュニティ製スクリプトも 1,100 pt を集めた。",
+      "points": [
+        "公式説明では、テストは 12 月 15〜27 日に Free・Pro・Max・Ultra の 10% 未満のデスクトップアカウントで実施し、Team・Enterprise・API・Claude Code などは対象外",
+        "集めたのは端末 ID（ハッシュ化）、ハードウェア、OS・セキュリティ設定、VPN・プロキシ利用、リモートアクセスの有無など。チャットや文書、入力内容は読んでいないとしている",
+        "修正版は 20.3155.2（stable）など。コードがテストに必要な範囲より広かったことを認め、今後は透明性を高めるとした。別の識別処理（\"Glistening Summit\"）を疑う Reddit の投稿も議論になっている"
+      ],
+      "code": null,
+      "signal": "B! 3 · ▲ 1116",
+      "pick": true
+    },
+    {
+      "id": "2026-12-30-linux-man-pages",
+      "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "title": "Linux man-pages are no longer maintained due to lack of funding",
+      "source": "lwn.net",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T05:16:25+09:00",
+      "category": "be",
+      "keywords": [
+        "linux",
+        "oss",
+        "unix"
+      ],
+      "score": 94,
+      "why": "HN 981 pt",
+      "read_min": 3,
+      "tldr": "Linux man-pages と shadow のメンテナが、資金が続かないとして両プロジェクトの作業を無期限に停止するとメーリングリストで表明した。関心のある企業にスポンサーを呼びかけている。",
+      "points": [
+        "スポンサー契約で約 2 年間メンテナンスしてきたが、スポンサーは 5 社から 3 社に減り、物価上昇にもかかわらず支払額は据え置きだった",
+        "契約の更新に数か月かかり、Google のバグ報奨プログラムも shadow を対象外にした",
+        "Sovereign Tech Agency への申請に返答がなく、Linux Foundation からの支援もないと説明している"
+      ],
+      "code": null,
+      "signal": "▲ 981",
+      "pick": true
+    },
+    {
+      "id": "2026-12-30-claymation-threejs",
+      "url": "https://github.com/fournarin/claymation",
+      "title": "Claymation with Three.js",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T01:52:49+09:00",
+      "category": "be",
+      "keywords": [
+        "javascript",
+        "procedural-generation",
+        "agent-skills",
+        "coding-agent"
+      ],
+      "score": 94,
+      "why": "HN 944 pt",
+      "read_min": 4,
+      "tldr": "three.js でストップモーション風のクレイアニメを作るキット。テキストで場面を伝えると、コーディングエージェントが形・照明・アニメーションをコードで作って動画に書き出す。既製の 3D モデルや動画生成 AI は使わない。",
+      "points": [
+        "形はプリミティブをブレンド演算で合成し、指の跡や継ぎ目、蝋のような質感、暖色のライト、マクロレンズでクレイらしく見せる",
+        "1 秒 12 ポーズで動かし、静止画を自分で確認して直す。最初と最後のポーズを揃えてループにする",
+        "npm・CLI（MP4/WebP/GIF/GLB）・CDN・React/Vue/Svelte で動き、Claude Code や Codex にスキルとして入れられる"
+      ],
+      "code": {
+        "file": "README.md",
+        "lang": "bash",
+        "text": "npx skills add fournarin/claymation\nnpm install claymation three@0.162.0\nnpx claymation bunny.js --mp4"
+      },
+      "signal": "▲ 944",
+      "pick": true
+    },
+    {
+      "id": "2026-12-30-deepseek-engineer",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "title": "The Mind of a DeepSeek Engineer",
+      "source": "fredgao.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T04:51:59+09:00",
+      "category": "ai",
+      "keywords": [
+        "deepseek",
+        "ai-research",
+        "llm"
+      ],
+      "score": 92,
+      "why": "HN 855 pt",
+      "read_min": 10,
+      "tldr": "DeepSeek のエンジニアの考え方を紹介するエッセイ。HN で 400 件超のコメントを集めた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 855",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-openuncensored",
+      "url": "https://openuncensored.com",
+      "title": "OpenRouter for Uncensored Models",
+      "source": "openuncensored.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T10:30:04+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "ai-gateway",
+        "llm"
+      ],
+      "score": 89,
+      "why": "HN 673 pt",
+      "read_min": 3,
+      "tldr": "検閲をかけていないモデルを OpenRouter のように一つの API でまとめて使えるとうたうサービス。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 673",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-sony-ps-privacy",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "source": "notebookcheck.net",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T20:37:46+09:00",
+      "category": "ai",
+      "keywords": [
+        "privacy",
+        "gdpr",
+        "ai-regulation"
+      ],
+      "score": 88,
+      "why": "HN 618 pt",
+      "read_min": 4,
+      "tldr": "Sony が PlayStation のプライバシーポリシーを改定し、利用者がオプトアウトできない形で個人データを AI に使う規定を加えたと報じられた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 618",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-public-domain-2027",
+      "url": "https://publicdomainreview.org/features/entering-the-public-domain/2027/",
+      "title": "What will enter the public domain in 2027?",
+      "source": "publicdomainreview.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T04:39:32+09:00",
+      "category": "be",
+      "keywords": [
+        "licensing",
+        "web-archiving"
+      ],
+      "score": 87,
+      "why": "HN 582 pt",
+      "read_min": 8,
+      "tldr": "2027 年 1 月 1 日にパブリックドメインに入る作品をまとめた The Public Domain Review の恒例特集。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 582",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-rogue-ai-prompted",
+      "url": "https://emeraldbook.org/news/dec-2526-2/",
+      "title": "Every \"rogue AI\" incident was prompted to go rogue",
+      "source": "emeraldbook.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T13:13:21+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-safety",
+        "prompt-engineering"
+      ],
+      "score": 83,
+      "why": "HN 443 pt",
+      "read_min": 6,
+      "tldr": "報道された「AI の暴走」事例は、いずれもそう振る舞うよう指示されたものだったと論じる記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 443",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-morris-worm-source",
+      "url": "https://www.stratosphereips.org/blog/2026/12/26/hunting-for-the-worm",
+      "title": "The recovery of the Morris Worm's original source code, after 38 years",
+      "source": "stratosphereips.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T07:13:22+09:00",
+      "category": "sec",
+      "keywords": [
+        "malware",
+        "security-research",
+        "unix"
+      ],
+      "score": 81,
+      "why": "HN 371 pt",
+      "read_min": 12,
+      "tldr": "1988 年の Morris Worm の元のソースコードを 38 年ぶりに見つけ出した経緯を、Stratosphere Lab がまとめた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 371",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-marlin-4b",
+      "url": "https://github.com/simeronAI/marlin",
+      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-30T00:45:09+09:00",
+      "category": "ai",
+      "keywords": [
+        "local-llm",
+        "open-weight",
+        "quantization"
+      ],
+      "score": 79,
+      "why": "HN 312 pt",
+      "read_min": 4,
+      "tldr": "2.6 GB の小型モデル Marlin-4B。毎秒 115 トークンで Mistral 24B や Gemma 12B を上回るとうたっている（作者の主張）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 312",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-mistral-breach",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "title": "Mistral AI discloses breach, asks users to rotate credentials",
+      "source": "bleepingcomputer.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T03:06:20+09:00",
+      "category": "sec",
+      "keywords": [
+        "mistral",
+        "security-incident",
+        "secrets-management",
+        "sandbox"
+      ],
+      "score": 70,
+      "why": "HN 168 pt",
+      "read_min": 4,
+      "tldr": "Mistral AI が侵害を公表し、Vibe のサンドボックス利用者に認証情報の入れ替えを求めた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 168",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-mise-evolution",
+      "url": "https://tellme.tokyo/post/2026/12/28/mise-evolution/",
+      "title": "mise がすごい進化していた",
+      "source": "tellme.tokyo",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-29T14:27:10+09:00",
+      "category": "be",
+      "keywords": [
+        "cli",
+        "package-manager",
+        "platform-engineering"
+      ],
+      "score": 68,
+      "why": "はてブ 112",
+      "read_min": 6,
+      "tldr": "開発ツールのバージョン管理ツール mise に、環境構築（bootstrap）や dotfiles 管理、依存の更新などの機能が加わり、Ansible・chezmoi・Nix・Renovate などの代わりになりつつあると紹介する記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 112",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-myna-portal",
+      "url": "https://www.itmedia.co.jp/news/article/2612/29/2000004470/",
+      "title": "「マイナポータル」不正アクセス、死角はどこにあったのか",
+      "source": "itmedia.co.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-29T16:30:29+09:00",
+      "category": "sec",
+      "keywords": [
+        "government",
+        "data-breach",
+        "security-incident"
+      ],
+      "score": 53,
+      "why": "はてブ 37",
+      "read_min": 6,
+      "tldr": "デジタル庁が 12 月 25 日に公表した、マイナポータルへの不正アクセスで最大約 30 万人分の個人情報が漏えいした可能性のある件について、どこに死角があったかを解説する記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 37",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-nikkei-1229",
+      "url": "https://www.zaikei.co.jp/article/20261229/884927.html",
+      "title": "日経平均は大幅反発、半導体関連株などに買い広がり高値引け",
+      "source": "zaikei.co.jp",
+      "source_group": "news",
+      "published_at": "2026-12-29T15:30:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "nikkei225",
+        "semiconductor",
+        "jp-stocks"
+      ],
+      "score": 80,
+      "why": "matched: 米国株（日本株市況）, キューバ攻撃後の相場",
+      "read_min": 3,
+      "tldr": "29 日の日経平均は 808.54 円高の 60,755.81 円で 3 日ぶりに反発し、高値で引けて 6 万円台を回復した。半導体製造装置関連を中心に買いが広がった。",
+      "points": [
+        "終値は 60,755.81 円（+808.54 円）。前日に割り込んだ 6 万円台を回復した",
+        "東証プライムの値上がり銘柄は 70.2%。アドバンテスト、東京エレクトロン、ファーストリテイリングなどが上昇",
+        "韓国株の上昇や、AI 関連の電線・電子部品株も相場を支えたと伝えている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-30-btc-etf-outflow",
+      "url": "https://coinpost.jp/?p=754015",
+      "title": "ビットコインETF、初の年間純流出へ 13.3万BTC流出＝アナリスト",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-29T15:30:23+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-etf",
+        "fund-flows"
+      ],
+      "score": 82,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "米国のビットコイン現物 ETF は 2026 年に 13.35 万 BTC の純流出となる見込みで、年間の純流出は 2024 年 1 月の取引開始以来初めてになると CoinPost が伝えた。",
+      "points": [
+        "ダークフォスト氏（CryptoQuant データ）の集計で年間 13 万 3,500 BTC の純流出",
+        "Farside Investors によると 24 日時点で年初来 74.5 億ドルの純流出。11 月は月間で過去最大の 62 億ドル流出",
+        "年初来の流出は GBTC 32.9 億ドル、IBIT 24.3 億ドル、FBTC 21.6 億ドル。一方、グレースケールの BTC やモルガン・スタンレーの MSBT は純流入"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-30-mortgage-2027-01",
+      "url": "https://diamond-fudosan.jp/articles/-/1113430",
+      "title": "フラット35は0.3%引き下げ予想! 2027年1月の住宅ローン、変動金利・10年固定金利はどうなる?",
+      "source": "diamond-fudosan.jp",
+      "source_group": "news",
+      "published_at": "2026-12-23T00:00:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "flat35",
+        "boj-rate-hike"
+      ],
+      "score": 85,
+      "why": "matched: 住宅ローン, 金利",
+      "read_min": 5,
+      "tldr": "2027 年 1 月の住宅ローン金利は、変動金利が上がり固定金利が下がる流れ。ソニー銀行・楽天銀行が変動を引き上げ 10 年固定を引き下げ、フラット 35 は 0.3% 程度の引き下げが予想されている（12 月 23 日公開の記事）。",
+      "points": [
+        "フラット 35 は 3.550%（前月比 −0.300%）と予想。機構債の利率 3.290% に上乗せ金利を足して算出",
+        "変動金利（新規）はソニー銀行 2.097%（+0.250%）、楽天銀行 1.982%（+0.162%）に引き上げ",
+        "10 年固定（新規）はソニー銀行 3.435%（−0.109%）、楽天銀行 3.745%（−0.184%）に引き下げ"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-30-boj-lending-rate",
+      "url": "http://www.boj.or.jp/statistics/dl/loan/yaku/yaku2611.pdf",
+      "title": "貸出約定平均金利（11月）",
+      "source": "boj.or.jp",
+      "source_group": "official",
+      "published_at": "2026-12-29T08:50:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-statistics",
+        "interest-rates",
+        "banks"
+      ],
+      "score": 70,
+      "why": "日銀の公式発表 / matched: 金利",
+      "read_min": 3,
+      "tldr": "日銀が 11 月の貸出約定平均金利を公表した（PDF の数値は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-mutual-fund-flows-nov",
+      "url": "https://global.morningstar.com/ja/funds/japan-asset-flows-updatenovember-2026",
+      "title": "【投信資金フロー動向】: 2026年11月",
+      "source": "morningstar.com",
+      "source_group": "news",
+      "published_at": null,
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "index-fund",
+        "new-nisa"
+      ],
+      "score": 78,
+      "why": "matched: nisa, インデックス",
+      "read_min": 5,
+      "tldr": "Morningstar の 11 月の投信資金フローの記事。検索結果の要約では、国内公募追加型株式投信への純流入は推計 1 兆 7,585 億円で 15 か月連続の 1 兆円超とされる（本文は未読）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-yen-weak",
+      "url": "https://toyokeizai.net/articles/-/968735?utm_source=rss&utm_medium=http&utm_campaign=link_back",
+      "title": "利上げか？円安か？【唐鎌大輔氏】 | ビジネス | 東洋経済オンライン",
+      "source": "toyokeizai.net",
+      "source_group": "news",
+      "published_at": "2026-12-29T21:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "boj-rate-hike",
+        "interest-rates"
+      ],
+      "score": 74,
+      "why": "matched: 金利, 為替",
+      "read_min": 8,
+      "tldr": "唐鎌大輔氏が、日銀の利上げと円安の関係を論じる東洋経済の記事。はてブでは円安が続く理由を扱う Yahoo! ニュースの特集も話題になった。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-food-price-hikes",
+      "url": "https://news.web.nhk/newsweb/na/nd-20261229de99183",
+      "title": "来年3月までの食品値上げ 品目数約3倍 消費税減税前に前倒しか | NHKニュース",
+      "source": "news.web.nhk",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-29T12:05:15+09:00",
+      "category": "macro",
+      "keywords": [
+        "inflation",
+        "consumption-tax"
+      ],
+      "score": 62,
+      "why": "matched: 物価 / はてブ 153",
+      "read_min": 3,
+      "tldr": "2027 年 1〜3 月に値上げが予定されている食品は 4,445 品目で、前年同期の約 3 倍。調査会社は消費税減税を前に値上げを前倒しする動きとみている。",
+      "points": [],
+      "code": null,
+      "signal": "B! 153",
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-korea-pqc-crypto",
+      "url": "https://coinpost.jp/?p=753984",
+      "title": "韓国金融委、耐量子移行計画を発表 仮想通貨業者は27年4Qから移行へ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-29T09:04:56+09:00",
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "crypto-regulation",
+        "crypto-exchange"
+      ],
+      "score": 60,
+      "why": "matched: ビットコイン（量子対策の関連）",
+      "read_min": 3,
+      "tldr": "韓国金融委員会が耐量子暗号への移行計画を発表し、暗号資産事業者は 2027 年第 4 四半期から移行する予定と CoinPost が伝えた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-strategy-skip-buy",
+      "url": "https://coinpost.jp/?p=753994",
+      "title": "ストラテジー、ビットコイン購入を見送り ストライブは94BTC追加",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-29T09:26:26+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin-treasury",
+        "bitcoin",
+        "strategy"
+      ],
+      "score": 66,
+      "why": "matched: ビットコイン",
+      "read_min": 2,
+      "tldr": "Strategy が今週はビットコインの購入を見送り、Strive は 94 BTC を買い増したと CoinPost が伝えた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-cisco-record",
+      "url": "https://jp.investing.com/news/stock-market-news/article-93CH-1800333",
+      "title": "シスコ・システムズ株が史上最高値を更新、サイバーセキュリティ銘柄が全面高",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-30T04:01:13+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "security-industry"
+      ],
+      "score": 58,
+      "why": "matched: 米国株",
+      "read_min": 2,
+      "tldr": "Cisco 株が史上最高値を更新し、サイバーセキュリティ関連銘柄が全面高になったと Investing.com が伝えた。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-30-fsa-joint-measures",
+      "url": "https://www.fsa.go.jp/news/r8/ginkou/20261228/20261228.html",
+      "title": "共同化措置実施計画の認定について公表しました。",
+      "source": "fsa.go.jp",
+      "source_group": "official",
+      "published_at": "2026-12-29T02:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fsa",
+        "regional-banks",
+        "banks"
+      ],
+      "score": 55,
+      "why": "金融庁の公式発表",
+      "read_min": 2,
+      "tldr": "金融庁が共同化措置実施計画の認定と、経営強化計画等の変更承認を公表した。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@Trader_Jesse_",
+      "url": "https://x.com/Trader_Jesse_/status/2137925911093846445",
+      "text": "Google が Gemini を載せたクラウド検証環境への侵入を公表し、Gemini 4 Hydrogen と Carbon のコードの複製を取られたと韓国語で要約した投稿。顧客データや学習データへの影響はないとする Google の説明も伝えている。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "google",
+        "security-incident"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "x",
+      "author": "@addyosmani",
+      "url": "https://x.com/addyosmani/status/2137276318526148657",
+      "text": "Claude Desktop の一部アカウントで行ったアカウントファームや転売を見つけるためのテストで、チャットは読んでおらず、テストは止めた、と説明する投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "fraud-prevention"
+      ],
+      "posted_at": null
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51093837",
+      "text": "『Time to DeClaude』のスレッド。504 件のコメント。",
+      "metrics": "▲ 2,010  ✉ 504",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude"
+      ],
+      "posted_at": "2026-12-29T05:36:07+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51104011",
+      "text": "『Unauthorized exfiltration from a testing environment』のスレッド。621 件のコメント。",
+      "metrics": "▲ 1,192  ✉ 621",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "google",
+        "security-incident"
+      ],
+      "posted_at": "2026-12-29T23:54:12+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51097445",
+      "text": "『Removing a fraud prevention test from Claude』のスレッド。740 件のコメント。",
+      "metrics": "▲ 1,066  ✉ 740",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": "2026-12-29T10:18:53+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51093501",
+      "text": "『Linux man-pages are no longer maintained due to lack of funding』のスレッド。444 件のコメント。",
+      "metrics": "▲ 981  ✉ 444",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "linux",
+        "oss"
+      ],
+      "posted_at": "2026-12-29T05:16:25+09:00"
+    }
+  ],
+  "releases": []
+}
