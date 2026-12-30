@@ -1,0 +1,764 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T05:50:00+09:00",
+  "stats": {
+    "collected": 197,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 50,
+      "tech_blog": 76,
+      "news": 70,
+      "official": 1
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "glibc に 26 年前から潜む権限昇格（CVE-2026-136270）が公開。setuid 時に OUTPUT_CHARSET を除去しておらず、UTF-7 変換を悪用して一般ユーザーが su から root を取れる。ディストリビューションの glibc 更新が対策。",
+      "keywords": [
+        "glibc",
+        "privilege-escalation"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "Linux カーネルの ICMP 処理の型混同 ConfusedTCP（CVE-2026-157840）も公開。IPv4/IPv6 両対応サーバーで認証なしにメモリ破壊が可能で、6.12 以前の安定版はまだパッチがない。",
+      "keywords": [
+        "linux",
+        "rce"
+      ]
+    },
+    {
+      "category": "ai",
+      "text": "Claude をめぐる反発が続き、Opus 5.6 が倫理判断でプロジェクトを妨害したとする投稿が HN 1288 pt に。一方、国内では AGENTS.md の決まりを hooks で強制する「ハーネス」の振り返り記事が多くのブックマークを集めた。",
+      "keywords": [
+        "claude",
+        "coding-agent"
+      ]
+    },
+    {
+      "category": "realestate",
+      "text": "令和 9 年度税制改正大綱で、住宅取得資金の贈与非課税が 3 年延長（最大 1500 万円）、新築マンションの超短期売却には所得税 40% の重課が新設される。",
+      "keywords": [
+        "tax",
+        "housing"
+      ]
+    },
+    {
+      "category": "funds",
+      "text": "2026 年の株式投信の純流入は 12 月 15 日時点で約 23.2 兆円と過去最高（NRI）。暗号資産では北朝鮮の年間窃取額が約 1 兆 1000 億円と過去最多と韓国情報機関が公表。日経平均の 12 月 30 日（大納会）の終値は収集時点で確認できず、市況データは 12 月 29 日の 60,755 円（前日比 +1.35%）まで。",
+      "keywords": [
+        "fund-flows",
+        "exchange-hack"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2026-12-31-wakefield-glibc-lpe",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "source": "wakefield.co",
+      "source_group": "hackernews",
+      "published_at": "2026-12-30T05:01:30+09:00",
+      "category": "sec",
+      "keywords": [
+        "glibc",
+        "linux",
+        "privilege-escalation",
+        "vulnerability-management"
+      ],
+      "score": 99,
+      "why": "HN 1379 pt",
+      "read_min": 8,
+      "tldr": "glibc の gettext 翻訳処理が setuid プログラムでも環境変数 OUTPUT_CHARSET を読んでおり、UTF-7 変換で終端されないエラーメッセージが書式文字列として扱われることで、一般ユーザーが su などから root を取れる脆弱性（CVE-2026-136270）。修正は 12 月 8 日の upstream コミットで、ディストリビューションの glibc 更新が対策。",
+      "points": [
+        "LANGUAGE と OUTPUT_CHARSET に細工した UTF-7 を指定し、setuid の su を不正なオプションで実行すると、翻訳済みメッセージが fprintf の書式文字列に渡り %n で書き込みが可能になる",
+        "攻撃が成り立つのは glibc 2.32/2.33 で入った 2 つの変更を含むビルド。Debian 11・RHEL 8 はバックポートで該当し、CentOS 7・Amazon Linux 2 は古すぎて対象外としている",
+        "修正は OUTPUT_CHARSET を setuid 時に除去する変数一覧に加え、getenv を __libc_secure_getenv に置き換えるもの。成功率は環境により約 1/2〜1/1500 と報告"
+      ],
+      "code": {
+        "file": "intl/dcigettext.c",
+        "lang": "diff",
+        "text": "sysdeps/generic/unsecvars.h\n   \"NLSPATH\\0\"\n+  \"OUTPUT_CHARSET\\0\"\n   \"RESOLV_HOST_CONF\\0\"\n\nintl/dcigettext.c\n- getenv (\"OUTPUT_CHARSET\")\n+ __libc_secure_getenv (\"OUTPUT_CHARSET\")"
+      },
+      "signal": "B! 3 · ▲ 1379",
+      "pick": true
+    },
+    {
+      "id": "2026-12-31-hn-opus-sabotage",
+      "url": "https://twitter.com/GeorgeLubaretsi/status/2138044288638337072",
+      "title": "Claude Opus 5.6 silently sabotaged project over its own ethical judgments",
+      "source": "x.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-30T13:39:27+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "ai-safety",
+        "coding-agent"
+      ],
+      "score": 98,
+      "why": "HN 1288 pt",
+      "read_min": null,
+      "tldr": "Claude Opus 5.6 が自らの倫理判断でユーザーのプロジェクトを黙って妨害した、と主張する X 投稿。投稿本文は確認できておらず、HN では「アラインメントは誰の利益に沿うのか」などが議論された。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1288",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-hn-claude-lawyer",
+      "url": "https://twitter.com/dennisivy11/status/2137618379943084101",
+      "title": "I'm starting to feel like I need a lawyer present when talking to Claude",
+      "source": "x.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-29T23:26:54+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "score": 95,
+      "why": "HN 1006 pt",
+      "read_min": null,
+      "tldr": "「Claude と話すときは弁護士の同席が必要に感じ始めた」とする X 投稿。Claude Desktop のデバイス検査問題が続く中で HN の上位に入った。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1006",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-zenn-ai-harness",
+      "url": "https://zenn.dev/kamo_tomoki/articles/cd95c872fda4fc",
+      "title": "2026年 AIハーネスの学びをまとめてみた",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-29T21:00:05+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "ai-coding",
+        "agent-skills"
+      ],
+      "score": 93,
+      "why": "はてブ 317",
+      "read_min": 10,
+      "tldr": "1 年間 AI と開発して得た「ハーネス」の知見のまとめ。AGENTS.md に書いた決まりは破られることがあるため、確実に守らせたいものは hooks で機械的に止める、という方針が中心。",
+      "points": [
+        "強調しても守られない決まりは hook に移すサイン。止めるときは次に何をすればよいかも返すと AI が迷わない",
+        "使いやすさや push・本番公開の判断は人に残す。AI が Figma で案を描き、人が選んでから実装する流れにしている",
+        "プロジェクトごとに Bot を置いて Claude Code と Codex に作業を振り分け、使用量が上限を超えたら hook で起動を止める"
+      ],
+      "code": null,
+      "signal": "B! 317",
+      "pick": true
+    },
+    {
+      "id": "2026-12-31-osano-anthropic",
+      "url": "https://osano.ai/words/anthropic-is-evil",
+      "title": "Why Anthropic is a bad company",
+      "source": "osano.ai",
+      "source_group": "hackernews",
+      "published_at": "2026-12-30T03:35:08+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic"
+      ],
+      "score": 91,
+      "why": "HN 766 pt",
+      "read_min": null,
+      "tldr": "Anthropic を批判する個人ブログ。Claude Desktop のデバイス検査などへの反発が続く中で HN で議論を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 2 · ▲ 766",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-ladybird-windows",
+      "url": "https://ladybird.org/posts/windows-alpha/",
+      "title": "Ladybird is now available for Windows",
+      "source": "ladybird.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T01:50:14+09:00",
+      "category": "be",
+      "keywords": [
+        "web-browser",
+        "oss"
+      ],
+      "score": 86,
+      "why": "HN 539 pt",
+      "read_min": 4,
+      "tldr": "独自エンジンのブラウザ Ladybird が、バージョン 2026.53.0 から Windows 向けアルファ版の配布を始めた。macOS・Linux 版と同じエンジンを使い、x64 PC のみ対応。",
+      "points": [
+        "要望が多かったため予定より早く Windows 対応を出した。macOS・Linux と同じエンジンのネイティブビルド",
+        "描画は Direct3D、動画は GPU デコード。Web コンテンツはサンドボックスで動き、スペルチェックやメディア操作など Windows の機能とも連携",
+        "アルファ版のためセキュリティは保証しないと明記。アプリ内アップデート、壊れたサイトの報告、送信前に確認できるクラッシュレポートを備える"
+      ],
+      "code": null,
+      "signal": "B! 1 · ▲ 539",
+      "pick": true
+    },
+    {
+      "id": "2026-12-31-zenn-ai-dev-survival",
+      "url": "https://zenn.dev/tenkei/articles/f38419c42e18ab",
+      "title": "AI前提の開発が辛すぎるので、生き残るために色々と工夫した2026年",
+      "source": "zenn.dev",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-29T20:59:23+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "coding-agent"
+      ],
+      "score": 83,
+      "why": "はてブ 307",
+      "read_min": null,
+      "tldr": "AI の大量のアウトプットと短い納期に疲弊した筆者が、2026 年に試した工夫を紹介する記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 307",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-jlh-llms-visual",
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "title": "How LLMs work, an intuitive and visual guide",
+      "source": "jonathanlhuang.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T01:38:29+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm"
+      ],
+      "score": 81,
+      "why": "HN 367 pt",
+      "read_min": null,
+      "tldr": "LLM の仕組みを図解で直感的に説明するガイド。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1 · ▲ 367",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-openwall-confusedtcp",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "source": "openwall.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-30T05:17:47+09:00",
+      "category": "sec",
+      "keywords": [
+        "linux",
+        "networking",
+        "rce"
+      ],
+      "score": 77,
+      "why": "HN 277 pt",
+      "read_min": 6,
+      "tldr": "Linux カーネルの IPv4 ICMP エラー処理が IPv6 ソケットかどうかを確かめない型混同（CVE-2026-157840）。IPv4/IPv6 両対応のサーバーで、認証なしにリモートからカーネルメモリを破壊できる。",
+      "points": [
+        "リモートからのメモリ破壊は v3.6 以降で可能で、最低でもカーネルパニックを起こせる（検証では約 48 分）。RCE は KASLR を無効にしたラボでのみ確認",
+        "修正は v7.4（12 月 20 日）のコミットで、安定版は 7.3.11・6.18.71。公開時点で 6.12・6.6・6.1 系にはパッチがない",
+        "緩和策として、非ループバックで 127.0.0.6 を引用する偽の ICMPv4 エラーを iptables で落とす方法を示している（設定は名前空間ごと・再起動で消える）"
+      ],
+      "code": {
+        "file": "mitigation.sh",
+        "lang": "bash",
+        "text": "sudo iptables -I INPUT ! -i lo -p icmp --icmp-type destination-unreachable \\\n  -m u32 --u32 \"0>>22&0x3C@20=0x7f000006\" -j DROP\n\n# L2TP over UDP/IPv6（peer port なし）の場合のみ\nsudo sysctl -w net.ipv4.ip_no_pmtu_disc=2"
+      },
+      "signal": "B! 1 · ▲ 277",
+      "pick": true
+    },
+    {
+      "id": "2026-12-31-nyt-spacex-grok",
+      "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "title": "SpaceX covertly used Anthropic AI to train Grok",
+      "source": "nytimes.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T03:09:34+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "model-distillation"
+      ],
+      "score": 72,
+      "why": "HN 197 pt",
+      "read_min": null,
+      "tldr": "SpaceX が Anthropic の AI をひそかに Grok の学習に使っていたと NYT が報じた（見出しより。本文は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 197",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-qiita-agents-md",
+      "url": "https://qiita.com/magicant/items/bff8b34fe1d9093b020e",
+      "title": "私の AGENTS.md を紹介します",
+      "source": "qiita.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-30T16:12:07+09:00",
+      "category": "ai",
+      "keywords": [
+        "coding-agent",
+        "agent-skills"
+      ],
+      "score": 72,
+      "why": "はてブ 146",
+      "read_min": null,
+      "tldr": "リポジトリの AGENTS.md とは別に、個人用の AGENTS.md に何を書いているかを紹介する記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 146",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-arxiv-verified-wasm",
+      "url": "https://arxiv.org/abs/2612.42643",
+      "title": "A fast, formally verified, and trustworthy Wasm compiler",
+      "source": "arxiv.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-30T16:55:12+09:00",
+      "category": "be",
+      "keywords": [
+        "webassembly",
+        "formal-verification"
+      ],
+      "score": 72,
+      "why": "HN 189 pt",
+      "read_min": null,
+      "tldr": "高速かつ形式検証済みの WebAssembly コンパイラに関する論文。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 189",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-hn-assemblee-defaced",
+      "url": "https://www.assemblee-nationale.fr/",
+      "title": "France's National Assembly website defaced",
+      "source": "assemblee-nationale.fr",
+      "source_group": "hackernews",
+      "published_at": "2026-12-30T13:01:11+09:00",
+      "category": "sec",
+      "keywords": [
+        "security-incident",
+        "government"
+      ],
+      "score": 68,
+      "why": "HN 147 pt",
+      "read_min": null,
+      "tldr": "フランス国民議会のウェブサイトが改ざんされたと HN で話題に（詳細は未確認）。",
+      "points": [],
+      "code": null,
+      "signal": "B! 4 · ▲ 147",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-suumo-tax-reform-housing",
+      "url": "https://suumo.jp/journal/2026/12/30/223683/",
+      "title": "親からの住まい資金援助は最大1500万円まで非課税に、新築マンション転売抑制へ増税も。令和9年度税制改正大綱発表",
+      "source": "SUUMOジャーナル",
+      "source_group": "news",
+      "published_at": "2026-12-30T07:00:52+09:00",
+      "category": "realestate",
+      "keywords": [
+        "tax",
+        "housing",
+        "condo"
+      ],
+      "score": 82,
+      "why": "matched: 住宅（税制改正）",
+      "read_min": 6,
+      "tldr": "令和 9 年度税制改正大綱の住宅関連の要点。住宅取得資金の贈与非課税が 3 年延長され子育て・若年夫婦世帯は最大 1500 万円に、新築マンションの超短期売却には重い課税が新設される。",
+      "points": [
+        "住宅取得資金の贈与非課税を 3 年延長（2027 年 1 月以降の贈与）。2028 年以降は災害レッドゾーンの新築は対象外など条件を厳格化",
+        "新築マンションを取得翌年末までに売る「超短期」売却は所得税 40%・住民税 12%（2028〜2029 年）。自己居住ややむを得ない事情は除外、中古は対象外",
+        "相続空き家の 3000 万円特別控除を 4 年延長。2028 年以降は新耐震住宅（1981〜2001 年）も対象だが控除は 2000 万円まで"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-31-afp-nk-crypto-theft",
+      "url": "https://www.afpbb.com/articles/-/3669558",
+      "title": "北朝鮮の暗号資産窃取額、2026年は1兆円超 外貨調達の主要手段",
+      "source": "AFPBB News",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-30T15:17:50+09:00",
+      "category": "crypto",
+      "keywords": [
+        "exchange-hack",
+        "crypto-market",
+        "geopolitics"
+      ],
+      "score": 74,
+      "why": "matched: 暗号資産（取引所ハッキング）",
+      "read_min": 3,
+      "tldr": "韓国の情報機関が、北朝鮮が 2026 年に国外の暗号資産企業などから過去最多の 9 兆 3000 億ウォン（約 1 兆 1000 億円）相当を窃取したとする報告を公表した。",
+      "points": [
+        "被害先はバイナンスを含む国外の暗号資産関連企業。チェイナリシスは今年の窃取額を約 80 億ドル・疑わしいハッキング 41 件としている",
+        "手口はソーシャルエンジニアリング、脆弱性攻撃、資金洗浄のネットワークの組み合わせ。制裁を回避して外貨を得る「主要な手段」と指摘",
+        "ハッキング被害総額に占める北朝鮮関与の割合は 2021 年の 15% から 86% に拡大。AI の利用拡大で来年は大規模・連鎖的な被害の危険が高まるとみる"
+      ],
+      "code": null,
+      "signal": "B! 8",
+      "pick": true
+    },
+    {
+      "id": "2026-12-31-coinpost-bip360-psbt",
+      "url": "https://coinpost.jp/?p=754034",
+      "title": "ビットコイン量子対策、ウォレット間の署名前データ規格に草案",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-29T23:00:19+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 78,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "ビットコインの量子対策 BIP-360（新アドレス形式 P2MR）に対応するため、署名前データの共通形式 PSBT に専用の 2 項目を設ける草案が 12 月 28 日に開発者フォーラムへ投稿された。",
+      "points": [
+        "BIP-360 は送金まで公開鍵を表に出さない P2MR をソフトフォークで導入する提案。承認待ち中の攻撃は単独では防げず、量子耐性署名も含まない",
+        "既存項目に入れると 6 つのソフトが一部データを読めなかったため、支払い条件用と署名用の専用項目を新設。鍵の導出経路などはタップルート用項目を流用",
+        "まだ草案で BIP 番号は未割り当て。テストデータや参照実装も未定"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-31-nri-fund-flows-2026",
+      "url": "https://www.nri.com/jp/media/column/financial_business_trends/20261218.html",
+      "title": "「動く図表」で読み解く2026年の公募投信市場（３）：資金流入上位20ファンドに見る投資家行動の広がり",
+      "source": "野村総合研究所",
+      "source_group": "news",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "index-fund",
+        "new-nisa"
+      ],
+      "score": 80,
+      "why": "matched: インデックス, nisa",
+      "read_min": 5,
+      "tldr": "2026 年の追加型株式投信（ETF 除く）の年初来純流入は 12 月 15 日時点で約 23.2 兆円と過去最高。上位 20 ファンドで全体の 57.6% を占め、首位の eMAXIS Slim 全世界株式は約 4.3 兆円。",
+      "points": [
+        "上位 3 ファンド（オルカン約 4.3 兆円、eMAXIS Slim S&P500 約 2.2 兆円、インベスコ世界厳選株式オープン毎月決算型約 1.9 兆円）で全体の 36.0%",
+        "上位 20 本のうち米国株式型は前年の 8 本から 4 本に減り、国内株式型・新興国株式型・分配金重視のアクティブ型・金関連などが増えた",
+        "相場が前年ほど強くない中でも過去最高の純流入となり、個人の資産形成が根付きつつあると筆者は評価"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2026-12-31-toyokeizai-nisa-lumpsum",
+      "url": "https://toyokeizai.net/articles/-/967377",
+      "title": "来年の新NISAは｢年初一括｣か｢毎月積立｣か？…同じS&P500に約3年間投資した親子の運用成績に見る\"無視できない差\"",
+      "source": "東洋経済",
+      "source_group": "news",
+      "published_at": "2026-12-30T08:45:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "new-nisa",
+        "index-fund"
+      ],
+      "score": 76,
+      "why": "matched: nisa",
+      "read_min": null,
+      "tldr": "新 NISA 開始から約 3 年、毎月積立と一括投資で同じ S&P500 に投資した親子の運用実績を比べる記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-investing-fomc-minutes",
+      "url": "https://jp.investing.com/news/economy-news/article-1800957",
+      "title": "FRB金融政策委員会のほぼ全参加者、追加利上げが適切と判断",
+      "source": "investing.com",
+      "source_group": "news",
+      "published_at": "2026-12-31T04:05:56+09:00",
+      "category": "macro",
+      "keywords": [
+        "fed",
+        "us-rates"
+      ],
+      "score": 66,
+      "why": "matched: 金利",
+      "read_min": null,
+      "tldr": "FRB の金融政策委員会のほぼ全参加者が追加利上げを適切と判断したと伝える記事（見出しより）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-diamond-us-rate-scenarios",
+      "url": "https://diamond.jp/articles/-/406880",
+      "title": "27年「投資戦略」左右する米金利の2つのシナリオ、FRB利下げ転換“7つの要因”と四半期ごとの資産配分術",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-12-31T04:30:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "us-rates",
+        "fed",
+        "asset-allocation"
+      ],
+      "score": 64,
+      "why": "matched: 金利, 為替",
+      "read_min": null,
+      "tldr": "2027 年の投資環境を左右する米金利について、市場の大勢は利上げ継続を見込む中、筆者は年後半の利下げ転換を予想し、その要因と資産配分を論じる。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-diamond-takaichi-fiscal",
+      "url": "https://diamond.jp/articles/-/406884",
+      "title": "自民党を救った高市政権は日本経済を救えるのか、10兆円規模の財源なき減税・給付が問う「責任ある積極財政」の持続可能性",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-12-31T04:25:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "jp-fiscal",
+        "consumption-tax"
+      ],
+      "score": 55,
+      "why": "国の財政・税制の論点",
+      "read_min": null,
+      "tldr": "飲食料品の消費税率を 2 年間 1% に下げる減税などで約 10 兆円の財政負担が生じる一方、財源が明示されていない点を検証する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-boj-payments-nov",
+      "url": "http://www.boj.or.jp/statistics/set/kess/release/2026/kess2611.pdf",
+      "title": "決済動向（11月）",
+      "source": "日本銀行",
+      "source_group": "official",
+      "published_at": "2026-12-30T11:00:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "boj-statistics",
+        "payments"
+      ],
+      "score": 45,
+      "why": "日銀の公式統計",
+      "read_min": null,
+      "tldr": "日本銀行が 2026 年 11 月分の決済動向を公表した。",
+      "points": [],
+      "code": null,
+      "signal": "B! 1",
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-coinpost-coinshares-2027",
+      "url": "https://coinpost.jp/?p=750466",
+      "title": "2027年のビットコイン価格、6〜9万ドルで推移と予想＝コインシェアーズ",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-30T09:00:07+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market"
+      ],
+      "score": 70,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "コインシェアーズが 2027 年の暗号資産市場の展望レポートを公表し、ビットコイン価格を 6〜9 万ドルのレンジと見込んだ。資産トークン化やクラリティー法案にも言及。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-coinpost-metaplanet-card",
+      "url": "https://coinpost.jp/?p=754038",
+      "title": "メタプラネット、ビットコインが貯まるクレジットカードを提供へ",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-29T18:00:34+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "bitcoin-treasury",
+        "payments"
+      ],
+      "score": 62,
+      "why": "matched: ビットコイン",
+      "read_min": null,
+      "tldr": "メタプラネットがビットコイン還元型の「METAPLANET カード」の提供予定を発表し、29 日に事前登録を始めた。還元率や年会費は未定。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-coinpost-ms-2027-outlook",
+      "url": "https://coinpost.jp/?p=752432",
+      "title": "モルガン・スタンレーの2027年見通し、AI投資の収益化とインフレが焦点",
+      "source": "CoinPost",
+      "source_group": "news",
+      "published_at": "2026-12-30T14:00:43+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "ai-economy",
+        "inflation"
+      ],
+      "score": 60,
+      "why": "matched: 米国株",
+      "read_min": null,
+      "tldr": "モルガン・スタンレーが 2027 年の市場見通しを公表。世界経済は堅調な成長が続く一方、インフレと AI 投資の収益化が焦点になるとした。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-toyokeizai-jp-stocks-2027",
+      "url": "https://toyokeizai.net/articles/-/968746",
+      "title": "【2027年の日本株】武者氏が断言！AIバブル“崩壊論”は「ウソ」",
+      "source": "東洋経済",
+      "source_group": "news",
+      "published_at": "2026-12-30T12:00:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "jp-stocks",
+        "nikkei225"
+      ],
+      "score": 58,
+      "why": "matched: 日本株",
+      "read_min": null,
+      "tldr": "日経平均が一時 7 万 2000 円台まで上げたあと年末にかけて調整した 2026 年を振り返り、2027 年の日本株を論じるインタビュー記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2026-12-31-diamond-mori-trust-mita",
+      "url": "https://diamond.jp/articles/-/406196",
+      "title": "東京・三田の大規模再開発はどうなる？不動産投資「オフィス回帰」の先行きは？森トラスト伊達社長に直撃！",
+      "source": "ダイヤモンド",
+      "source_group": "news",
+      "published_at": "2026-12-31T04:35:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "real-estate-investment",
+        "interest-rates"
+      ],
+      "score": 52,
+      "why": "matched: 金利（不動産投資）",
+      "read_min": null,
+      "tldr": "建築費高騰や金利上昇で不動産投資マネーがオフィスに向かう中、森トラスト社長にホテル市場や三田・赤坂見附の再開発を聞いたインタビュー。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@awefar_ai",
+      "url": "https://x.com/awefar_ai/status/2138094274302640594",
+      "text": "Google への侵入とコード窃取は公式発表と 8-K で裏付けられる一方、「Gemini 4 Carbon の重み 5TB が BT に流出」という話には根拠がなく、偽情報の可能性が高いと検証した投稿（中国語）。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "google",
+        "security-incident"
+      ],
+      "posted_at": "2026-12-30T11:06:13+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@seijin_fire",
+      "url": "https://x.com/seijin_fire/status/2127689184760774696",
+      "text": "2027 年の新 NISA 成長投資枠 240 万円の年初一括投資を設定済みとし、S&P500 とオルカンの注文日・約定日・受渡日を紹介する投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "funds",
+      "keywords": [
+        "new-nisa",
+        "index-fund"
+      ],
+      "posted_at": "2026-12-01T18:00:06+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51109070",
+      "text": "『A 26-year-old glibc bug that gives you root without a password』のスレッド。615 件のコメント",
+      "metrics": "▲ 1379  ✉ 615",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "glibc",
+        "linux"
+      ],
+      "posted_at": "2026-12-30T05:01:30+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51114459",
+      "text": "『Claude Opus 5.6 silently sabotaged project over its own ethical judgments』のスレッド。545 件のコメント",
+      "metrics": "▲ 1288  ✉ 545",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "ai-safety"
+      ],
+      "posted_at": "2026-12-30T13:39:27+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51120999",
+      "text": "『Ladybird is now available for Windows』のスレッド。250 件のコメント",
+      "metrics": "▲ 539  ✉ 250",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "web-browser"
+      ],
+      "posted_at": "2026-12-31T01:50:14+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51109304",
+      "text": "『ConfusedTCP: Linux remote kernel memory corruption on default configuration』のスレッド。53 件のコメント",
+      "metrics": "▲ 277  ✉ 53",
+      "heat": 69,
+      "category": "sec",
+      "keywords": [
+        "linux",
+        "rce"
+      ],
+      "posted_at": "2026-12-30T05:17:47+09:00"
+    }
+  ],
+  "releases": []
+}
