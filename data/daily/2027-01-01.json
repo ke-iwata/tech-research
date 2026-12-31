@@ -1,0 +1,738 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T05:45:00+09:00",
+  "stats": {
+    "collected": 179,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 49,
+      "tech_blog": 66,
+      "news": 64
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "sec",
+      "text": "Claude Desktop が第三者の不正検知サービス Sift に、偽装サブドメイン経由でチャットタイトルや端末指紋を送っていたとする証拠が公開され HN 1,324 pt。同日、ChatGPT Desktop も学習・分析オフでもローカルの Git 差分を送っていたと指摘され、OpenAI 側はバグと認めて無効化した。",
+      "keywords": [
+        "claude",
+        "openai",
+        "privacy"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "NIST が暗号移行の期限を前倒し。P-256・Ed25519 は即時非推奨で 2027 年末の後は原則使用不可、RSA は 2028 年に非推奨・2032 年に使用不可へ。ビットコインの secp256k1 への波及も議論されている。",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ]
+    },
+    {
+      "category": "be",
+      "text": "独立系ブラウザ Ladybird のアルファ版が Windows（x64）に対応。Direct3D 描画と GPU 動画デコードを備える。",
+      "keywords": [
+        "web-browser",
+        "oss"
+      ]
+    },
+    {
+      "category": "realestate",
+      "text": "日銀の 12 月利上げを受け、1 月の住宅ローンは変動金利が上昇（ソニー銀行 2.097%）、10 年固定は低下。フラット 35 は 3.550% と予想されている。",
+      "keywords": [
+        "mortgage-rates",
+        "flat35"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "2026 年のマグニフィセント・セブンは均等保有で年間ほぼ横ばい（エヌビディア -26.4%）と S&P 500 を下回った。日経平均は 12 月 30 日の大納会を 61,060 円（前日比 +0.5%、市況データ）で終えた。ビットコインは 5 万ドル台を回復。",
+      "keywords": [
+        "us-stocks",
+        "nikkei225",
+        "bitcoin"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2027-01-01-github-claude-sift",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "title": "Claude Sift Beacon Evidence",
+      "source": "github.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T17:50:46+09:00",
+      "category": "sec",
+      "keywords": [
+        "claude",
+        "privacy",
+        "anthropic",
+        "desktop-app"
+      ],
+      "score": 98,
+      "why": "HN 1324 pt",
+      "read_min": 6,
+      "tldr": "macOS 版 Claude Desktop のキャッシュから、第三者の不正検知サービス Sift への計測ビーコンが見つかったとする証拠リポジトリ。anthropic.com のサブドメインを CNAME で Sift に向けており、チャットのタイトルや URL、端末のフィンガープリントが送られていたと主張している。",
+      "points": [
+        "s-cdn.anthropic.com が b-0.hexagon-cdn.com（Sift）を指す CNAME クローキングで、Sift のスクリプト（fingerprintjs2 を同梱）とページビュー用ビーコンが読み込まれていたとする",
+        "ビーコンには平文のチャットタイトル、アカウント UUID を含む /chat/ URL、セッション・アカウント ID、約 75 項目のハードウェア・ブラウザ指紋が含まれ、メッセージ本文は含まれていなかったと作者は説明",
+        "キャッシュファイルと SHA-256 を公開し、各自の Mac で確認する手順を添付。X では追試で同様の通信を確認した報告と、直近のキャッシュでは見つからなかったという報告が両方出ている"
+      ],
+      "code": {
+        "file": "README.md",
+        "lang": "bash",
+        "text": "# Claude Desktop のキャッシュから Sift への通信を探す\ncd ~/Library/Application\\ Support/Claude/Cache/Cache_Data\nstrings 198745b96454e578_0 | grep -E 's-cdn\\.anthropic\\.com|HTTP/1\\.1|Sift Science|hexagon-cdn'"
+      },
+      "signal": "▲ 1324",
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-ladybird-windows",
+      "url": "https://ladybird.org/posts/windows-alpha/",
+      "title": "Ladybird is now available for Windows",
+      "source": "ladybird.org",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T01:50:14+09:00",
+      "category": "be",
+      "keywords": [
+        "web-browser",
+        "oss"
+      ],
+      "score": 98,
+      "why": "HN 1261 pt",
+      "read_min": 4,
+      "tldr": "独立系ブラウザ Ladybird のアルファ版（2026.53.0）が Windows に対応し、12 月 30 日に公開された。macOS・Linux 版と同じエンジンを使うネイティブビルドで、Direct3D による描画と GPU での動画デコードに対応する。",
+      "points": [
+        "ダウンロードページから入手でき、以後はブラウザが自分で更新を取得してインストールする",
+        "描画は Direct3D、動画は GPU デコード、Web コンテンツはサンドボックスで実行。スペルチェックやメディアコントロールなど Windows の機能とも連携する",
+        "対応は x64 のみ。最も新しいプラットフォームのため他より不具合が多い見込みで、アルファ版にはセキュリティの保証をしないと明記している"
+      ],
+      "code": null,
+      "signal": "▲ 1261",
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-mooth-chatgpt-desktop-diff",
+      "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "title": "ChatGPT Desktop uploads local code with training and analytics off",
+      "source": "mooth.ai",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T00:01:25+09:00",
+      "category": "sec",
+      "keywords": [
+        "openai",
+        "privacy",
+        "codex",
+        "desktop-app"
+      ],
+      "score": 95,
+      "why": "HN 1071 pt",
+      "read_min": 9,
+      "tldr": "ChatGPT Desktop が、学習とアナリティクスをオフにしていても、ローカルの Git リポジトリの未コミット差分を OpenAI のアナリティクス用エンドポイントに送っていたとする検証記事。OpenAI の Codex 担当者は X で、6 月に入ったバグが設定のチェックを飛ばしていたと認め、機能を無効化したと説明している。",
+      "points": [
+        "会話がローカルの Git リポジトリ内で動くと codex_turn_diff_event が送られ、最大 1 MiB の未コミット差分や .gitignore 対象外の未追跡ファイル（検証では .env.local を含む）がファイル名の除外や秘密情報の伏せ字なしで送られたとする",
+        "アカウントの学習オフ設定と ~/.codex/config.toml の analytics 無効化の両方を無視。Enterprise ZDR、単体の codex CLI、API キーモードは対象外。検証版は ChatGPT Desktop 26.1218.102019（macOS arm64）",
+        "作者は機密リポジトリでは CLI か API キーモードを使い、~/.codex/turn-diff-snapshots/checkpoints/ を消すよう勧めている。OpenAI 側は受信データを使っておらず、サーバー側で破棄する変更を入れたとしている（HN スレッドで引用された X 投稿による）"
+      ],
+      "code": {
+        "file": "capture.json",
+        "lang": "json",
+        "text": "# 学習・アナリティクスをオフにした状態で\n# codex_turn_diff_event を送ったときのサーバー応答\n{\"status\": \"ok\", \"total_events\": 1,\n \"accepted_events\": 1, \"skipped_events\": 0}"
+      },
+      "signal": "▲ 1071",
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-nist-crypto-transitions",
+      "url": "https://csrc.nist.gov/projects/crypto-transitions",
+      "title": "Cryptographic Algorithm Transitions",
+      "source": "csrc.nist.gov",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T07:47:32+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography",
+        "tls"
+      ],
+      "score": 89,
+      "why": "HN 692 pt・NSA の PQC 共同声明（HN 228 pt）も同日に話題",
+      "read_min": 5,
+      "tldr": "NIST が暗号アルゴリズムの移行スケジュールを前倒しするページを公開した。P-256 や Ed25519 など 384 ビット未満の楕円曲線は今すぐ非推奨とし、2027 年末以降は原則使用不可。NSA など 5 機関の耐量子暗号（PQC）に関する共同声明と合わせた動き。",
+      "points": [
+        "384 ビット未満の楕円曲線（P-256・Ed25519 を含む）は即時非推奨、2027 年 12 月 31 日の後は既存署名の検証などレガシー用途を除き使用不可になる",
+        "RSA と P-384 以上の楕円曲線は 2028 年末の後に非推奨、量子計算機に弱い公開鍵暗号は 2032 年末の後に原則使用不可とする計画。従来は 2030 年非推奨・2035 年使用不可だった",
+        "置き換え先は ML-KEM（FIPS 203）・ML-DSA（FIPS 204）・SLH-DSA（FIPS 205）。このページの日付が SP 800-131A と NIST IR 8547 の移行指針に優先すると明記している"
+      ],
+      "code": null,
+      "signal": "▲ 692",
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-jonathanlhuang-llms-visual",
+      "url": "https://www.jonathanlhuang.com/llms/",
+      "title": "How LLMs work, an intuitive and visual guide",
+      "source": "jonathanlhuang.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T01:38:29+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm"
+      ],
+      "score": 96,
+      "why": "HN 1114 pt",
+      "read_min": 20,
+      "tldr": "LLM の仕組みを図解で直感的に説明するガイド。HN で 1,000 pt を超えた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1114",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-reddit-anthropic-umber-finch",
+      "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+      "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+      "source": "reddit.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T10:14:32+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "claude",
+        "privacy"
+      ],
+      "score": 87,
+      "why": "HN 591 pt",
+      "read_min": 4,
+      "tldr": "Anthropic が「Umber Finch」と呼ばれる計測の仕組みを別のもの（Glistening Summit）に置き換えたとする Reddit の投稿。同社をめぐっては Claude Desktop のプライバシーに関する集団訴訟の訴状も HN で話題になっている（HN 201 pt）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 591",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-wapo-california-human",
+      "url": "https://www.washingtonpost.com/nation/2026/12/30/california-is-giving-customers-right-speak-human/",
+      "title": "'I'd like to speak to a human.' In California, that will soon be a right",
+      "source": "washingtonpost.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-30T23:15:09+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-regulation"
+      ],
+      "score": 87,
+      "why": "HN 600 pt",
+      "read_min": 6,
+      "tldr": "カリフォルニア州で、企業の窓口で人間の担当者と話すことを求める権利が近く認められるとする記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 600",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-nyt-spacex-anthropic-grok",
+      "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html",
+      "title": "SpaceX used Anthropic AI to train Grok",
+      "source": "nytimes.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T03:09:34+09:00",
+      "category": "ai",
+      "keywords": [
+        "anthropic",
+        "model-distillation"
+      ],
+      "score": 86,
+      "why": "HN 553 pt",
+      "read_min": 7,
+      "tldr": "SpaceX（xAI）が Grok の学習に Anthropic の AI を使っていたと報じる NYT の記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 553",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-chuck-usb-c",
+      "url": "https://chuck.is/usb-c/",
+      "title": "Down the USB-C rabbit hole",
+      "source": "chuck.is",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T02:21:28+09:00",
+      "category": "be",
+      "keywords": [
+        "hardware"
+      ],
+      "score": 85,
+      "why": "HN 505 pt",
+      "read_min": 15,
+      "tldr": "USB-C の規格・ケーブル・充電の複雑さを掘り下げた個人ブログ記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 505",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-anond-programmer-countdown",
+      "url": "https://anond.hatelabo.jp/20261230233652",
+      "title": "プログラマ廃業へのカウントダウン",
+      "source": "anond.hatelabo.jp",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-31T00:04:17+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "it-jobs"
+      ],
+      "score": 84,
+      "why": "はてブ上位（buzz 84）",
+      "read_min": 5,
+      "tldr": "AI の進歩でプログラマという職業が終わりに向かうのではないかと論じる匿名ダイアリー。はてなで多くのブックマークを集めた。",
+      "points": [],
+      "code": null,
+      "signal": "B! 320",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-symbolic-whatsapp-metadata",
+      "url": "https://symbolic.software/blog/2026-12-30-whatsapp/",
+      "title": "WhatsApp's metadata collection undermines end-to-end encryption",
+      "source": "symbolic.software",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T15:05:35+09:00",
+      "category": "sec",
+      "keywords": [
+        "privacy",
+        "social-media"
+      ],
+      "score": 83,
+      "why": "HN 420 pt",
+      "read_min": 8,
+      "tldr": "WhatsApp のメタデータ収集がエンドツーエンド暗号化の意味を損なっていると指摘する記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 420",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-studiomasakaki-meta-muse",
+      "url": "https://studiomasakaki.com/articles/13180167/",
+      "title": "Meta「Muse」の危険性と安全設定｜垢BAN・無断購入・住所バレの自衛策",
+      "source": "studiomasakaki.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-31T04:52:52+09:00",
+      "category": "ai",
+      "keywords": [
+        "meta",
+        "privacy"
+      ],
+      "score": 82,
+      "why": "はてブ上位（buzz 82）",
+      "read_min": 8,
+      "tldr": "Meta の AI「Muse」をめぐるアカウント停止・意図しない購入・住所の露出などのリスクと、安全設定の方法をまとめた記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 286",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-chrs-rss",
+      "url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+      "title": "RSS is the modern web at a more sensible pace",
+      "source": "chrs.wales",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T05:12:23+09:00",
+      "category": "be",
+      "keywords": [
+        "web-archiving"
+      ],
+      "score": 84,
+      "why": "HN 467 pt",
+      "read_min": 6,
+      "tldr": "RSS をソーシャルメディアより落ち着いた情報収集手段として再評価する個人ブログ記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 467",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-yaneuraou-gpt-astra-shogi",
+      "url": "https://yaneuraou.yaneu.com/2026/12/31/astra-6-3-is-breaking-shogi-ai/",
+      "title": "GPT-6.3 Astraが賢すぎて将棋AI界が壊れそう | やねうら王 公式サイトやねうら王 公式サイト",
+      "source": "yaneuraou.yaneu.com",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-31T22:25:49+09:00",
+      "category": "ai",
+      "keywords": [
+        "openai",
+        "benchmark"
+      ],
+      "score": 64,
+      "why": "はてブ上位（buzz 64）",
+      "read_min": 6,
+      "tldr": "GPT-6.3 Astra の将棋の実力が高く、将棋 AI 界に影響しそうだとするやねうら王の記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 83",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-coinpost-btc-50k-quantum",
+      "url": "https://coinpost.jp/?p=754044",
+      "title": "ビットコイン5万ドル台回復、量子対策案で最大の対立点が解消へ",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-31T11:20:23+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum"
+      ],
+      "score": 85,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "ビットコインが 12 月 31 日に 5 万ドル台を回復し、一時 5 万 1,500 ドル台を付けた。量子耐性の 2 つの提案のうち Waystone が修正され、Hashstone との最大の対立点が解消に向かっている。",
+      "points": [
+        "12 月 5 日には約 4 万 800 ドルまで下げており、年初の約 8 万 7,500 ドルからはなお約 4 割低い水準",
+        "Waystone の修正で、新形式のアドレスを現行の署名方式だけで使えるようにし、強い署名方式は「必須」から「強く推奨」に変更。これで Hashstone の仕様と近づいた",
+        "開発者は 2027 年 1 月末までにコードを含む提案一式をまとめる目標。導入にはソフトフォークが必要で、時期は未定（Taproot は BIP 公開から有効化まで約 2 年）"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-coinpost-us-pqc-deadline",
+      "url": "https://coinpost.jp/?p=754045",
+      "title": "米政府、銀行も使う暗号技術の期限を8年早め2027年末に ビットコインの方式も早期移行対象",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-31T10:50:33+09:00",
+      "category": "crypto",
+      "keywords": [
+        "post-quantum",
+        "bitcoin",
+        "cryptography"
+      ],
+      "score": 80,
+      "why": "matched: ビットコイン・暗号技術の制度変更",
+      "read_min": 5,
+      "tldr": "NSA・NIST など米政府 5 機関が耐量子暗号への移行で共同声明を出し、P-256・Ed25519 の使用不可期限を 2035 年から 2027 年末に 8 年前倒しした。ビットコインの secp256k1 は名指しされていないが、同じ 256 ビットの楕円曲線として移行を急ぐ圧力になりうると記事は論じている。",
+      "points": [
+        "DSA、非推奨設定の Diffie-Hellman、ペアリング暗号は即時対応、P-384・P-521 以外の楕円曲線は速やかな移行の対象",
+        "RSA（2048 ビット以上）も前倒しで、非推奨は 2030 年から 2028 年、使用不可は 2035 年から 2032 年に",
+        "期限は標準規格のアルゴリズムが対象で secp256k1 を直接縛るものではない、と記事は注記している"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-diamond-usdjpy-2027",
+      "url": "https://diamond.jp/articles/-/406959",
+      "title": "2027年ドル円相場は「150円～160円台前半」が続く、インフレ期待2％定着で円安が“常態化” - 為替ウォッチ",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2027-01-01T04:30:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx",
+        "inflation"
+      ],
+      "score": 78,
+      "why": "matched: 為替, 金利",
+      "read_min": 6,
+      "tldr": "みずほリサーチ&テクノロジーズのチーフエコノミストが、2027 年のドル円は 150 円〜160 円台前半で推移すると予想。インフレ期待の 2% 定着が構造的な円安要因で、リスクは円安方向に偏るとしている。",
+      "points": [
+        "日本ではインフレ期待が 2% 近くに定着し、賃上げと価格転嫁の継続が円安を支えるという見立て",
+        "米国は 2026 年に中東情勢で原油が急騰し、利下げではなく利上げを織り込む動きが出て 2 年債利回りは 3% 台半ばから 4% 台後半に上昇",
+        "2027 年は原油高の圧力が和らぐとみる一方、米当局が為替介入に積極的かは不透明としている（記事の後半は有料のため未確認）"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-investing-mag7-lag7",
+      "url": "https://jp.investing.com/news/stock-market-news/article-1801479",
+      "title": "マグニフィセント・セブンが「ラグ・セブン」に転落した2026年",
+      "source": "jp.investing.com",
+      "source_group": "news",
+      "published_at": "2027-01-01T04:30:52+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "nvidia",
+        "apple"
+      ],
+      "score": 72,
+      "why": "matched: 米国株",
+      "read_min": 5,
+      "tldr": "2026 年のマグニフィセント・セブンは均等に保有すると年間でわずかなマイナスとなり、S&P 500（SPY +8.2%）や均等加重（RSP +14.2%）を下回った。プラスを大きく上回ったのはアップル（+25.5%）とアマゾン（+17.8%）だけで、エヌビディアは -26.4%。",
+      "points": [
+        "7 銘柄に 1,000 ドルずつ投資すると年末に 31 ドルの損失。同額を S&P 500 ファンドに入れれば約 572 ドルの利益だった",
+        "エヌビディアは中国関連の問題や経営陣の混乱、S&P Global の格下げで下落。一方でデータセンター売上は四半期 1,076 億ドルと倍以上に伸びた",
+        "アップルは iPhone、アマゾンは AWS（売上 +39% の 460 億ドル）が伸びを支えた。セクター別で最も上昇したのはエネルギー（約 +44%）"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-diamond-24-industries-2027",
+      "url": "https://diamond.jp/articles/-/404917",
+      "title": "【主要24業種の天気予報2027】半導体、銀行、商社、通信、コンビニ…「業績」「金利上昇」「AIバブル崩壊」どうなる？ - 総予測2027",
+      "source": "diamond.jp",
+      "source_group": "news",
+      "published_at": "2027-01-01T04:45:00+09:00",
+      "category": "macro",
+      "keywords": [
+        "interest-rates",
+        "jp-stocks"
+      ],
+      "score": 60,
+      "why": "matched: 金利",
+      "read_min": 10,
+      "tldr": "半導体・銀行・商社・通信などの主要 24 業種について、業績・金利上昇・AI バブル崩壊リスクの観点から 2027 年を展望する特集記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-coinpost-delphi-2027",
+      "url": "https://coinpost.jp/?p=752740",
+      "title": "Delphi Digitalの2027年の仮想通貨市場展望、ビットコインは量子・AIリスクが重しに",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-31T14:00:24+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-market",
+        "bitcoin"
+      ],
+      "score": 62,
+      "why": "matched: ビットコイン",
+      "read_min": 5,
+      "tldr": "Delphi Digital の 2027 年の暗号資産市場の見通しを紹介。ビットコインには量子計算と AI のリスクが重しになるとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-coinpost-blackrock-2027",
+      "url": "https://coinpost.jp/?p=750517",
+      "title": "ブラックロック、2027年はAI活用企業に注目 ビットコインと金の分散効果に疑問符",
+      "source": "coinpost.jp",
+      "source_group": "news",
+      "published_at": "2026-12-31T09:00:12+09:00",
+      "category": "stocks",
+      "keywords": [
+        "asset-allocation",
+        "us-stocks",
+        "bitcoin"
+      ],
+      "score": 60,
+      "why": "matched: 米国株, ビットコイン",
+      "read_min": 5,
+      "tldr": "ブラックロックの 2027 年見通しを紹介。AI を活用する企業に注目する一方、ビットコインと金の分散効果には疑問を示したとしている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-yahoo-prediction-market-law",
+      "url": "https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html",
+      "title": "US enacts first law banning prediction market contracts tied to war, terrorism",
+      "source": "finance.yahoo.com",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T23:48:13+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-regulation"
+      ],
+      "score": 50,
+      "why": "予測市場の規制（HN 304 pt）",
+      "read_min": 5,
+      "tldr": "米国で、戦争やテロに関連する予測市場の契約を禁じる初めての法律が成立したと報じる記事（HN 304 pt）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 304",
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-suumo-odakyu-rent",
+      "url": "https://suumo.jp/journal/2026/12/31/222241/",
+      "title": "【2026年】小田急電鉄沿線、家賃相場が安い駅ランキング！1位は注目の4万円台。2位～10位は5万円台！",
+      "source": "suumo.jp",
+      "source_group": "news",
+      "published_at": "2026-12-31T07:00:02+09:00",
+      "category": "realestate",
+      "keywords": [
+        "housing"
+      ],
+      "score": 45,
+      "why": "matched: 不動産（家賃相場）",
+      "read_min": 4,
+      "tldr": "小田急線沿線で家賃相場が安い駅のランキング。1 位は 4 万円台、2〜10 位は 5 万円台としている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-01-dfudosan-mortgage-jan",
+      "url": "https://diamond-fudosan.jp/articles/-/1113430",
+      "title": "フラット35は0.3%引き下げ予想! 2027年1月の住宅ローン、変動金利・10年固定金利はどうなる?",
+      "source": "diamond-fudosan.jp",
+      "source_group": "news",
+      "published_at": null,
+      "category": "realestate",
+      "keywords": [
+        "mortgage-rates",
+        "flat35",
+        "boj-rate-hike"
+      ],
+      "score": 82,
+      "why": "matched: 住宅ローン, 金利",
+      "read_min": 6,
+      "tldr": "2027 年 1 月の住宅ローン金利は、日銀の 12 月利上げ（政策金利 1.5% 程度）を受けて変動金利が上がる一方、10 年固定は下がった。フラット 35 は前月比 0.3% 低い 3.550% と予想されている。",
+      "points": [
+        "ソニー銀行の変動金利（新規）は 2.097%（+0.250%）、楽天銀行は 1.982%（+0.162%）に引き上げ",
+        "10 年固定はソニー銀行 3.435%（-0.109%）、楽天銀行 3.745%（-0.184%）と、数か月続いた上昇から反落",
+        "フラット 35 は 12 月 16 日の機構債利回り 3.290% を基に 3.550%、フラット 20 は 3.190% と予想。記事は固定金利も 2027 年前半は上昇傾向が続くとみており、1 月の低下は一時的な可能性があるとしている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-01-morningstar-flows-nov",
+      "url": "https://global.morningstar.com/ja/funds/japan-asset-flows-updatenovember-2026",
+      "title": "【投信資金フロー動向】: 2026年11月",
+      "source": "global.morningstar.com",
+      "source_group": "news",
+      "published_at": null,
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "index-fund",
+        "new-nisa"
+      ],
+      "score": 75,
+      "why": "matched: 投資信託, nisa",
+      "read_min": 5,
+      "tldr": "モーニングスターの集計で、11 月の国内公募追加型株式投信への純資金流入は約 1 兆 7,585 億円（推計）。15 か月連続で 1 兆円を超えた（検索結果の要約による）。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@tomshardware",
+      "url": "https://x.com/tomshardware/status/2138636796863078814",
+      "text": "Claude Desktop が偽装したサブドメイン経由で Sift にチャットタイトルを平文で送っていたと報じる Tom's Hardware の投稿。エンタープライズ顧客も除外されていなかったとしている。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": "2026-12-31T23:02:00+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@kimmonismus",
+      "url": "https://x.com/kimmonismus/status/2138591005092024606",
+      "text": "自分の Mac で Claude Desktop を調べ、9 月 27 日〜12 月 30 日に Sift への通信 14 件を確認、12 月分すべてに自分のアカウント UUID が含まれていたとする追試の投稿。",
+      "metrics": null,
+      "heat": null,
+      "category": "sec",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": "2026-12-31T20:00:03+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51130170",
+      "text": "『Claude Sift Beacon Evidence』のスレッド。",
+      "metrics": "▲ 1,324",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "claude",
+        "privacy"
+      ],
+      "posted_at": "2026-12-31T17:50:46+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51120999",
+      "text": "『Ladybird is now available for Windows』のスレッド。579 件のコメント。",
+      "metrics": "▲ 1,261  ✉ 579",
+      "heat": 100,
+      "category": "be",
+      "keywords": [
+        "web-browser",
+        "oss"
+      ],
+      "posted_at": "2026-12-31T01:50:14+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51133672",
+      "text": "『ChatGPT Desktop uploads local code with training and analytics off』のスレッド。382 件のコメント。",
+      "metrics": "▲ 1,071  ✉ 382",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "openai",
+        "privacy"
+      ],
+      "posted_at": "2027-01-01T00:01:25+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51125724",
+      "text": "『Cryptographic Algorithm Transitions』のスレッド。431 件のコメント。",
+      "metrics": "▲ 692  ✉ 431",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ],
+      "posted_at": "2026-12-31T07:47:32+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@hata_blog",
+      "url": "https://x.com/hata_blog/status/2130131506857423190",
+      "text": "SBI 証券でオルカンを新 NISA の年初に 360 万円一括投資する手順をまとめた投稿。注文日 12/24、約定日 12/25、受渡日 1/4 という日程を紹介している。",
+      "metrics": null,
+      "heat": null,
+      "category": "funds",
+      "keywords": [
+        "new-nisa",
+        "index-fund"
+      ],
+      "posted_at": "2026-12-08T11:45:01+09:00"
+    }
+  ],
+  "releases": []
+}
