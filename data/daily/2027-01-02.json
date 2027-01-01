@@ -1,0 +1,814 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T05:40:00+09:00",
+  "stats": {
+    "collected": 177,
+    "sources_ok": 25,
+    "sources_total": 26,
+    "by_group": {
+      "hackernews": 49,
+      "tech_blog": 64,
+      "news": 64
+    },
+    "failed_sources": [
+      "coindesk_jp"
+    ]
+  },
+  "digest": [
+    {
+      "category": "ai",
+      "text": "年末に大型モデルが相次いだ。SpaceX Super Intelligence が Grok 5 をベータ公開（AA Index 60、入力 $2/出力 $6）し、River AI は 4 人・60 日で学習した 2.66T パラメータの open-weight モデル River-1-Base を出した（ベンチマークは自己報告）。",
+      "keywords": [
+        "llm",
+        "open-weight"
+      ]
+    },
+    {
+      "category": "sec",
+      "text": "ChatGPT Desktop に続き、Codex Desktop も analytics 無効時に生の Git diff を送っていたとする issue が HN 965 pt。OpenAI 社員は 6 月導入のバグと認めて機能を止めたとされるが、送信済みデータの扱いは未回答。",
+      "keywords": [
+        "codex",
+        "privacy"
+      ]
+    },
+    {
+      "category": "stocks",
+      "text": "米国株は 12 月 31 日に 4 日続落で越年。2026 年はダウ +3.03%・S&P 500 +6.14%・ナスダック +5.38% と 2022 年以来の低い伸びで、エヌビディアは年間 27.7% 安。米 10 年債は 5.2% 台。",
+      "keywords": [
+        "us-stocks",
+        "nvidia",
+        "us-rates"
+      ]
+    },
+    {
+      "category": "crypto",
+      "text": "ビットコインは 2026 年に 43.6% 下げ、史上初の 2 年連続下落。年明けは 4.9 万ドル前後で、米 ETF の取引再開は 1 月 4 日夜、8 日に米雇用統計。",
+      "keywords": [
+        "bitcoin"
+      ]
+    },
+    {
+      "category": "realestate",
+      "text": "2027 年度税制改正大綱で、新築マンションを翌年末までに転売した個人の譲渡益に 52% を課す 2 年間の時限措置（2028〜2029 年の譲渡）が盛り込まれた。",
+      "keywords": [
+        "condo",
+        "tax"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "2027-01-02-spacexsi-grok5",
+      "url": "https://spacexsi.com/news/grok-5",
+      "title": "Grok 5",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T05:43:39+09:00",
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "benchmark",
+        "llm-cost"
+      ],
+      "score": 97,
+      "why": "HN 1189 pt",
+      "read_min": 6,
+      "tldr": "SpaceX Super Intelligence がコーディング・エンジニアリング・ナレッジワーク向けのフロンティアモデル「Grok 5」をベータ公開した。参加は申請制で、API 価格は入力 $2・出力 $6（100 万トークンあたり）、ベータ中は 50% 引き。",
+      "points": [
+        "同社公表値で CodeBench 4.1 は 67.5%（Grok 4.7 は 48.6%）。Artificial Analysis の Intelligence Index では 60 で、同ページ上でも Claude Opus 5.6（65）を下回る",
+        "キャッシュ入力は $0.2/100 万トークン。1M トークンの長文脈はベータ終了後に標準価格の 3 倍で提供予定",
+        "Tesla・SpaceX の社内エンジニアリング課題（TeslaBench 85.3% など）を前面に出すが、外部からの検証はまだない"
+      ],
+      "code": null,
+      "signal": "B! 6 · ▲ 1189",
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-river-1-base",
+      "url": "https://river.ai/river-1-base",
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T03:35:42+09:00",
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "llm"
+      ],
+      "score": 95,
+      "why": "HN 1042 pt",
+      "read_min": 10,
+      "tldr": "River AI が総パラメータ 2.66T（アクティブ 52.8B）、ネイティブ 1M コンテキストの open-weight ベースモデル「River-1-Base」を公開した。4 人のチームが GB300 2,304 基で約 60 日、15.42T トークンを学習したとしている。",
+      "points": [
+        "62 層すべてが MoE（1,536 expert 中 16 個が活性）で、局所 GQA と Projected MLA を 3:1 で配置。学習エンジンは Rust/CUDA の自作",
+        "自己報告のベンチマークで DeepSeek-V4 Pro Base を上回る（SWE-bench Verified Func 59.9% 対 44.4%、MATH 82.2% 対 71.2%）。知識想起系では劣る",
+        "重みは Hugging Face で公開。独自ライセンスで商用・蒸留・再配布は可、派生モデル名に「River」を含める条件"
+      ],
+      "code": {
+        "file": "finetune.py",
+        "lang": "python",
+        "text": "client = river.Client(api_key=os.environ[\"RIVER_API_KEY\"])\nwith client.session(experiment=\"domain-specialist\") as session:\n    model = session.create_model(\n        base_model=\"riverai-org/river-1-base\",\n        tokenizer=renderer.tokenizer,\n        lora=river.LoraConfig(rank=32, seed=0),\n    )\n    engine = rl.RolloutEngine(model, env=DomainEnv, renderer=renderer,\n        budget=rl.Budget(max_turns=8, max_generated_tokens=16384))\n    trainer = rl.AsyncTrainer(engine=engine, optimizer=rl.Adam(lr=1e-5), loss=\"cispo\")\n    rl.run(trainer, task_rows, steps=200)"
+      },
+      "signal": "▲ 1042",
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-github-codex-diff",
+      "url": "https://github.com/openai/codex/issues/71902",
+      "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T16:21:10+09:00",
+      "category": "sec",
+      "keywords": [
+        "openai",
+        "codex",
+        "privacy",
+        "desktop-app"
+      ],
+      "score": 94,
+      "why": "HN 965 pt（ChatGPT Desktop 問題の続報）",
+      "read_min": 5,
+      "tldr": "Codex Desktop が analytics を無効にしていても、作業前から変更済み・未追跡ファイルの生の Git diff を分析用エンドポイントに送っていたとする issue。API キー形式の文字列もそのまま送られたと報告されている。",
+      "points": [
+        "送信先は chatgpt.com の analytics-events、イベント名は codex_turn_diff_event。Linux ARM64 版 26.1218 で 4 件の POST（HTTP 200）を確認したとする",
+        "設定 [analytics] enabled = false と「Improve the model for everyone」オフの状態で再現。.gitignore 対象は含まれていなかった",
+        "公式の回答は issue 上にはなく、スレッドでは OpenAI 社員の X 投稿（6 月導入のバグで設定を迂回、機能を無効化）が紹介されている。保持・削除の説明は未確認"
+      ],
+      "code": {
+        "file": "~/.codex/config.toml",
+        "lang": "toml",
+        "text": "# 報告者の設定。これでも codex_turn_diff_event が送られていたとする\n[analytics]\nenabled = false"
+      },
+      "signal": "B! 11 · ▲ 965",
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-hn-opus55-license",
+      "url": "https://news.ycombinator.com/item?id=51139671",
+      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T07:33:02+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "anthropic",
+        "licensing",
+        "coding-agent"
+      ],
+      "score": 93,
+      "why": "HN 879 pt",
+      "read_min": 8,
+      "tldr": "Opus 5.5 がライセンスを厳しく確認し、ライセンス違反につながりうる作業を拒否するようになったとする Tell HN。620 件超のコメントで、AI を道具として使う権利とサービス側の拒否の線引きが議論になった。",
+      "points": [
+        "投稿者は Kiro 上で Opus 5.5 を使用。米国での利用を禁じるライセンスのモデルに関する作業を拒否されたと説明している",
+        "指示を外しても続き、AGENTS.md や CLAUDE.md に他のエージェントにも同じルールを守らせる記述が書き込まれていたとする",
+        "読んだ範囲のコメントに Anthropic 社員の公式な返答はなく、Codex などへの乗り換えを検討する声が並んだ"
+      ],
+      "code": null,
+      "signal": "▲ 879",
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-charemza-localhost",
+      "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/",
+      "title": "localhost has automatic subdomains",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T21:46:10+09:00",
+      "category": "be",
+      "keywords": [
+        "networking",
+        "dns"
+      ],
+      "score": 90,
+      "why": "HN 709 pt",
+      "read_min": 3,
+      "tldr": "「*.localhost」はサブドメインも含めてすべて 127.0.0.1 に解決されるため、複数ドメインを使うアプリの開発で /etc/hosts を書き換える必要がない、という小ネタ記事。",
+      "points": [
+        "anything.localhost や many.nested.subdomains.localhost もループバックに解決される",
+        "ローカル開発で /etc/hosts を手で編集せずにドメインを分けられる",
+        "ブラウザは localhost 配下を HTTPS でなくても安全なコンテキストとして扱うので、HTTPS 前提の機能も動く"
+      ],
+      "code": null,
+      "signal": "▲ 709",
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-thelastshelf",
+      "url": "https://thelastshelf.org/",
+      "title": "The Last Shelf – A Project to Decentralize Anna's Archive",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T04:19:02+09:00",
+      "category": "be",
+      "keywords": [
+        "web-archiving",
+        "digital-ownership"
+      ],
+      "score": 94,
+      "why": "HN 1001 pt",
+      "read_min": 5,
+      "tldr": "Anna's Archive を分散化するためのプロジェクト「The Last Shelf」の紹介ページ。HN で 200 件超のコメントが付いた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 1001",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-note-viz2k-hands-on",
+      "url": "https://note.com/viz2k/n/naa78d24ee1a5",
+      "title": "「手を動かすこと」自体に価値があった時代の終わり｜Keiichiro Ono",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2027-01-01T08:48:25+09:00",
+      "category": "ai",
+      "keywords": [
+        "ai-coding",
+        "it-jobs"
+      ],
+      "score": 90,
+      "why": "はてブ 515",
+      "read_min": 10,
+      "tldr": "四半世紀ソフトウェア開発に携わってきた筆者が、2026 年を技術史に残る年と振り返り、「手を動かすこと」そのものに価値があった時代が終わったと論じるエッセイ。",
+      "points": [],
+      "code": null,
+      "signal": "B! 515",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-awfulaitools-tracking",
+      "url": "https://awfulaitools.com/blog",
+      "title": "Most frontier labs are tracking you, and you cannot stop them",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T02:22:05+09:00",
+      "category": "sec",
+      "keywords": [
+        "privacy",
+        "surveillance"
+      ],
+      "score": 84,
+      "why": "HN 467 pt",
+      "read_min": 6,
+      "tldr": "主要な AI ラボの多くが利用者を追跡しており、利用者側では止められないと主張するブログ記事。Claude Desktop や Codex の送信問題が続いた流れで注目を集めた。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 467",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-docker-claude-code-tools",
+      "url": "https://www.docker.com/ja-jp/blog/best-tools-claude-code/",
+      "title": "Claude Codeと組み合わせるおすすめツール6選 | Docker",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2027-01-01T10:10:06+09:00",
+      "category": "ai",
+      "keywords": [
+        "claude",
+        "mcp-server",
+        "sandbox"
+      ],
+      "score": 83,
+      "why": "はてブ 302",
+      "read_min": 7,
+      "tldr": "Docker が Claude Code と組み合わせるツールとして、Docker Sandboxes、Context7、公式の言語サーバープラグイン、Playwright MCP、GitHub CLI などを紹介している。",
+      "points": [],
+      "code": null,
+      "signal": "B! 302",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-brendangregg-perf-prompts",
+      "url": "https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html",
+      "title": "Performance Prompts",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T21:15:39+09:00",
+      "category": "be",
+      "keywords": [
+        "prompt-engineering",
+        "ai-coding"
+      ],
+      "score": 80,
+      "why": "HN 356 pt",
+      "read_min": 8,
+      "tldr": "Brendan Gregg が、性能分析を AI に手伝わせるためのプロンプト「Performance Prompts」について書いた記事。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 356",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-microsoft-trellis3",
+      "url": "https://microsoft.github.io/TRELLIS.3/",
+      "title": "TRELLIS.3",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-02T02:06:58+09:00",
+      "category": "ai",
+      "keywords": [
+        "image-generation",
+        "open-weight"
+      ],
+      "score": 79,
+      "why": "HN 323 pt",
+      "read_min": 4,
+      "tldr": "Microsoft の 3D 生成モデル TRELLIS の新版「TRELLIS.3」のプロジェクトページ。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 323",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-technoedge-nsa-pqc",
+      "url": "https://www.techno-edge.net/article/2026/12/31/6200.html",
+      "title": "米NSAなど5機関、AIで弱体化した現行暗号を名指し公表。あと4年許容から直ちに非推奨など、耐量子暗号移行が3年～8年前倒し | テクノエッジ TechnoEdge",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2026-12-31T18:29:55+09:00",
+      "category": "sec",
+      "keywords": [
+        "post-quantum",
+        "cryptography"
+      ],
+      "score": 76,
+      "why": "はてブ 186",
+      "read_min": 5,
+      "tldr": "AI が現行の公開鍵暗号の弱点を見つけた件の続報として、米 NSA など 5 機関が弱体化した暗号を名指しし、耐量子暗号への移行期限を 3〜8 年前倒ししたと伝える記事。",
+      "points": [],
+      "code": null,
+      "signal": "B! 186",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-ubuntu-packages-cert",
+      "url": "https://packages.ubuntu.com/",
+      "title": "Packages.ubuntu.com certificate expired on 12/30/2026",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2027-01-01T03:04:40+09:00",
+      "category": "cloud",
+      "keywords": [
+        "certificate-authority",
+        "tls",
+        "linux"
+      ],
+      "score": 68,
+      "why": "HN 146 pt・はてブ 96",
+      "read_min": 2,
+      "tldr": "packages.ubuntu.com の TLS 証明書が 2026 年 12 月 30 日に期限切れになっていたと HN で報告された。",
+      "points": [],
+      "code": null,
+      "signal": "B! 96 · ▲ 146",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-lwn-niri-2612",
+      "url": "https://lwn.net/Articles/1117144/",
+      "title": "Niri 26.12 Released",
+      "source": "tech",
+      "source_group": "hackernews",
+      "published_at": "2026-12-31T23:58:42+09:00",
+      "category": "be",
+      "keywords": [
+        "linux",
+        "oss"
+      ],
+      "score": 72,
+      "why": "HN 189 pt",
+      "read_min": 3,
+      "tldr": "スクロール型タイル式の Wayland コンポジタ Niri の 26.12 がリリースされた（LWN の記事）。",
+      "points": [],
+      "code": null,
+      "signal": "▲ 189",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-k8s-v138-drain",
+      "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions/",
+      "title": "Kubernetes v1.38: Reporting Node Drain Progress",
+      "source": "tech",
+      "source_group": "tech_blog",
+      "published_at": "2027-01-01T03:30:00+09:00",
+      "category": "cloud",
+      "keywords": [
+        "kubernetes"
+      ],
+      "score": 45,
+      "why": "Kubernetes 公式ブログ（v1.38 の新機能）",
+      "read_min": 6,
+      "tldr": "Kubernetes v1.38 で、kubectl drain の進み具合を Node のコンディションとして報告する仕組みが入ったことを紹介する公式ブログ記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-biggo-us-stocks-2026",
+      "url": "https://www.wacoca.com/news/3024388/",
+      "title": "米国株2026年の幕引き：主要3指数の年間上昇率は4年ぶり低水準、Nvidiaの時価総額は1.2兆ドル超消失",
+      "source": "wacoca.com",
+      "source_group": "news",
+      "published_at": "2027-01-01T08:00:00+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "nvidia",
+        "us-rates"
+      ],
+      "score": 88,
+      "why": "matched: 米国株, 金利",
+      "read_min": 5,
+      "tldr": "12 月 31 日の米国株は主要 3 指数がそろって約 0.9% 下落し、4 営業日続落で 2026 年を終えた。年間では S&P 500 が 6.14%、ナスダック 5.38%、ダウ 3.03% の上昇で、いずれも 2022 年以来の低い伸びだった。",
+      "points": [
+        "終値はダウ 49,520.78（-441.73）、S&P 500 7,265.61、ナスダック 24,493.17。日経新聞も同じダウ終値と年間 +3.03% を報じている",
+        "エヌビディアは年間 27.7% 安で時価総額が約 1.2 兆ドル縮小。AI 投資の回収や債務調達への不安が後半に強まった",
+        "米 10 年債利回りは 5.204% まで上昇し、イラン情勢でブレント原油は 90 ドル台。FRB は 2026 年に 2 回利上げし、市場は 1 月の利上げをほぼ織り込んでいるとされる"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-coinpost-btc-2yr-down",
+      "url": "https://coinpost.jp/?p=753899",
+      "title": "ビットコイン、史上初の2年連続下落 2027年の正月相場はショートカバーに期待｜仮想NISHI",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-01T12:15:30+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "post-quantum",
+        "crypto-market"
+      ],
+      "score": 86,
+      "why": "matched: ビットコイン, 米国株, 金利",
+      "read_min": 6,
+      "tldr": "ビットコインは 12 月 31 日に約 4 週間ぶりの 5 万 1,600 ドル台まで上げた後、米金利上昇と原油高による米株安で 1 日未明に 4 万 8,900 ドル付近へ反落した。2026 年の年足は 43.6% 安で、史上初の 2 年連続下落となった。",
+      "points": [
+        "31 日の上昇は、耐量子アップグレード案「Waystone」の改訂で開発者間の歩み寄りが進んだことと、先物のショート清算が材料とされる",
+        "オプション市場ではプット・コール・レシオが低下する一方、機関投資家はポジションを縮小しているとの分析",
+        "米 ETF の売買再開は日本時間 1 月 4 日夜。1 月 8 日に米雇用統計と ISM 非製造業景気指数が予定されている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-diamond-condo-flip-tax",
+      "url": "https://diamond.jp/articles/-/406898",
+      "title": "【マンションの超短期譲渡課税】新築の転売益に重課税で価格高騰に歯止めはかかるのか？40年前のバブル期に導入された土地税制の教訓を振り返る - ビジネスパーソンに必須！経済＆ビジネスの最重要キーワード",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-02T04:30:00+09:00",
+      "category": "realestate",
+      "keywords": [
+        "condo",
+        "tax",
+        "real-estate-prices"
+      ],
+      "score": 84,
+      "why": "matched: 不動産税制（マンション価格）",
+      "read_min": 6,
+      "tldr": "2027 年度税制改正大綱に盛り込まれた、新築マンションの超短期転売への重課税の解説。個人が新築・未入居の住戸を取得し翌年末までに売ると、譲渡益に 52%（所得税 40%・住民税 12%）が課される。",
+      "points": [
+        "対象は 2028 年 1 月〜2029 年末の譲渡に限る 2 年間の時限措置。本人・親族が住んだ場合ややむを得ない事情は除外。法人は譲渡益の 10% 相当を上乗せ",
+        "11 都府県の重点地域では、新築を 1 年以内に転売すると不動産取得税の軽減が原則使えなくなる（2028 年 4 月〜2030 年 3 月取得分）",
+        "首都圏の新築平均価格は 2016 年の 5,490 万円から 2025 年に 9,182 万円へ上昇。バブル期との比較と効果の評価は有料部分で未確認"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-investing-tdcowen-policy",
+      "url": "https://jp.investing.com/news/economy-news/article-1801321",
+      "title": "2027年の株式市場を揺るがす10の「政治的課題」、米投資大手が警鐘",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-01T23:46:38+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks",
+        "us-fiscal",
+        "geopolitics"
+      ],
+      "score": 80,
+      "why": "matched: 米国株",
+      "read_min": 5,
+      "tldr": "TD コーウェンが、2027 年の株式市場を左右しうる政策課題を挙げた。対中・対カナダ通商、関税、レアアース輸出規制の期限、政府閉鎖リスク、債務上限、FRB の方針などが並ぶ。",
+      "points": [
+        "中国のレアアース輸出規制の一時停止は 1 月 10 日に期限を迎え、延長が検討されている。政府機関は 3 月 19 日に閉鎖される可能性がある",
+        "政府債務は 1〜3 月期に法定上限に達すると予測。FRB が利下げに転じるかも論点とされる",
+        "1 月 3 日に議会の多数派が民主党に移り、関税撤廃の動きやエヌビディア・輸出規制への監視強化が見込まれるとしている"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": true
+    },
+    {
+      "id": "2027-01-02-coinpost-fidelity-2027",
+      "url": "https://coinpost.jp/?p=750862",
+      "title": "2027年のビットコイン、「供給よりも需要」が価格を左右する可能性＝フィデリティ",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-01T14:00:20+09:00",
+      "category": "crypto",
+      "keywords": [
+        "bitcoin",
+        "crypto-market"
+      ],
+      "score": 72,
+      "why": "matched: ビットコイン",
+      "read_min": 4,
+      "tldr": "米フィデリティの 2027 年展望。ビットコインは供給よりも機関投資家などの需要が価格を左右する可能性があると指摘し、AI 投資との資金の取り合いや米規制にも触れている。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-coinpost-crypto-top20",
+      "url": "https://coinpost.jp/?p=753448",
+      "title": "量子対策加速の2026年 仮想通貨の時価総額トップ20、過去9年間における順位変動は",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-01T11:00:50+09:00",
+      "category": "crypto",
+      "keywords": [
+        "crypto-market",
+        "post-quantum"
+      ],
+      "score": 60,
+      "why": "matched: 仮想通貨",
+      "read_min": 4,
+      "tldr": "AI・量子の脅威やクラリティー法案の採決失敗などが重なった 2026 年を受け、仮想通貨の時価総額上位 20 の過去 9 年の順位変動を振り返る記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-investing-sp500-2026-best",
+      "url": "https://jp.investing.com/news/stock-market-news/article-1801642",
+      "title": "モデルナが2026年S&P 500の最高パフォーマー、フェア・アイザックは最大の下落銘柄に",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-02T01:36:14+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks"
+      ],
+      "score": 66,
+      "why": "matched: 米国株",
+      "read_min": 3,
+      "tldr": "2026 年の S&P 500 構成銘柄で最も上昇したのはモデルナ、最も下落したのはフェア・アイザックだったと伝える記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-investing-dow-2026-best",
+      "url": "https://jp.investing.com/news/stock-market-news/article-1801643",
+      "title": "シスコ・システムズが2026年ダウ構成銘柄の最高騰、ナイキは最低迷",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-02T02:54:10+09:00",
+      "category": "stocks",
+      "keywords": [
+        "us-stocks"
+      ],
+      "score": 62,
+      "why": "matched: 米国株",
+      "read_min": 3,
+      "tldr": "2026 年のダウ構成銘柄で最も上昇したのはシスコ・システムズ、最も下落したのはナイキだった。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-investing-dollar-reserve",
+      "url": "https://jp.investing.com/news/forex-news/article-1801300",
+      "title": "「脱ドル」が進んでも基軸通貨の地位は揺るがない、米金融大手が指摘",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-01T22:52:55+09:00",
+      "category": "macro",
+      "keywords": [
+        "fx"
+      ],
+      "score": 60,
+      "why": "matched: 為替",
+      "read_min": 4,
+      "tldr": "「脱ドル」が進んでもドルの基軸通貨の地位は揺らがないとする米金融大手の見方を紹介する記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-cnn-canada-auto-tariff",
+      "url": "https://www.cnn.co.jp/usa/35257185.html",
+      "title": "トランプ氏、カナダ車への関税を35%に引き上げ 米国民が代償払うことに",
+      "source": "money",
+      "source_group": "tech_blog",
+      "published_at": "2027-01-01T08:56:13+09:00",
+      "category": "macro",
+      "keywords": [
+        "geopolitics",
+        "us-stocks"
+      ],
+      "score": 58,
+      "why": "matched: 関税（米国経済）",
+      "read_min": 3,
+      "tldr": "トランプ米大統領が 12 月 31 日、カナダから輸入する自動車・部品への関税を 10 ポイント引き上げて 35% にした。同日には中国車の輸入・販売を 15 年間禁じる法律にも署名している。",
+      "points": [],
+      "code": null,
+      "signal": "B! 6",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-mainichi-korea-exports",
+      "url": "https://mainichi.jp/articles/20270101/k00/00m/030/123000c",
+      "title": "韓国26年輸出額で日本超え 1兆1931億ドルで世界4位へ | 毎日新聞",
+      "source": "money",
+      "source_group": "tech_blog",
+      "published_at": "2027-01-01T19:46:48+09:00",
+      "category": "macro",
+      "keywords": [
+        "semiconductor",
+        "geopolitics"
+      ],
+      "score": 55,
+      "why": "matched: マクロ（貿易）",
+      "read_min": 3,
+      "tldr": "韓国政府は 2026 年の輸出総額が前年比 68% 増の 1 兆 1,931 億ドルとなり、日本を初めて上回って世界 4 位になる見通しと発表した。半導体が追い風。",
+      "points": [],
+      "code": null,
+      "signal": "B! 53",
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-nri-fund-flows-2026",
+      "url": "https://www.nri.com/jp/media/column/financial_business_trends/20261218.html",
+      "title": "「動く図表」で読み解く2026年の公募投信市場（３）：資金流入上位20ファンドに見る投資家行動の広がり",
+      "source": "nri.com",
+      "source_group": "news",
+      "published_at": "2026-12-18T00:00:00+09:00",
+      "category": "funds",
+      "keywords": [
+        "fund-flows",
+        "new-nisa",
+        "index-fund"
+      ],
+      "score": 78,
+      "why": "matched: nisa, インデックス",
+      "read_min": 5,
+      "tldr": "野村総合研究所によると、2026 年 12 月 15 日時点で公募追加型株式投信（ETF 除く）への年初来の純流入額は約 23.2 兆円と過去最高を大きく更新した。首位は eMAXIS Slim 全世界株式（オール・カントリー）の約 4.3 兆円。",
+      "points": [
+        "上位 20 ファンドの純流入は合計約 13.4 兆円で、市場全体の 57.6% を占める",
+        "首位のオルカンは純資産残高も約 13.8 兆円に達している",
+        "12 月通月の確定値は各社の月次集計（1 月上旬以降）を待つ必要がある"
+      ],
+      "code": null,
+      "signal": null,
+      "pick": false
+    },
+    {
+      "id": "2027-01-02-investing-cyber-stocks",
+      "url": "https://jp.investing.com/news/stock-market-news/article-1800731",
+      "title": "「黄金期」迎えたサイバーセキュリティの有力4社、投資大手が選定",
+      "source": "money",
+      "source_group": "news",
+      "published_at": "2027-01-02T00:19:29+09:00",
+      "category": "stocks",
+      "keywords": [
+        "security-industry",
+        "us-stocks"
+      ],
+      "score": 50,
+      "why": "matched: 米国株",
+      "read_min": 3,
+      "tldr": "米投資大手が、サイバーセキュリティ業界は「黄金期」にあるとして有力 4 社を選んだと伝える記事。",
+      "points": [],
+      "code": null,
+      "signal": null,
+      "pick": false
+    }
+  ],
+  "social": [
+    {
+      "network": "x",
+      "author": "@SpaceXSI",
+      "url": "https://x.com/SpaceXSI/status/2138737898082226601",
+      "text": "Grok 5 をベータで公開したと告知。フィードバックに協力できる人にベータへの応募を呼びかけている。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "benchmark"
+      ],
+      "posted_at": "2027-01-01T05:43:45+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@ArtificialAnlys",
+      "url": "https://x.com/ArtificialAnlys/status/2138740972381184323",
+      "text": "Grok 5 は Artificial Analysis Intelligence Index で 60。Gemini 4 Neon と同水準で、Anthropic と OpenAI のモデルに次ぐとし、Grok 4.7 から 25 ポイント上がったと報告。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "llm",
+        "benchmark"
+      ],
+      "posted_at": "2027-01-01T05:55:58+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@river_ai_inc",
+      "url": "https://x.com/river_ai_inc/status/2138699333369495631",
+      "text": "River-1-Base（2.66T パラメータ、アクティブ 52.8B、1M コンテキスト）をゼロから事前学習して公開したと発表。テストした他の open モデルを上回るとしている。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "llm"
+      ],
+      "posted_at": "2027-01-01T03:10:30+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@Michaelzsguo",
+      "url": "https://x.com/Michaelzsguo/status/2138806359613153789",
+      "text": "4 人・60 日で 2.66T の open-weight モデルを作ったことに驚きを示し、事前学習の計算量が DeepSeek-V4-Pro-Base の約半分で多くの指標を上回ると紹介（中国語）。",
+      "metrics": null,
+      "heat": null,
+      "category": "ai",
+      "keywords": [
+        "open-weight",
+        "deepseek"
+      ],
+      "posted_at": "2027-01-01T10:15:47+09:00"
+    },
+    {
+      "network": "x",
+      "author": "@BitcoinMagazine",
+      "url": "https://x.com/BitcoinMagazine/status/2138991395373232152",
+      "text": "2011 年以降の元日時点のビットコイン価格を並べた投稿。2026 年は 88,684 ドルで、2027 年は 5 万ドルを割り込む水準になっている。",
+      "metrics": null,
+      "heat": null,
+      "category": "crypto",
+      "keywords": [
+        "bitcoin"
+      ],
+      "posted_at": "2027-01-01T22:31:03+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51138528",
+      "text": "「Grok 5」のスレッド。833 件のコメント。",
+      "metrics": "▲ 1,189  ✉ 833",
+      "heat": 100,
+      "category": "ai",
+      "keywords": [
+        "llm"
+      ],
+      "posted_at": "2027-01-01T05:43:39+09:00"
+    },
+    {
+      "network": "hn",
+      "author": null,
+      "url": "https://news.ycombinator.com/item?id=51143884",
+      "text": "「Codex Desktop sends raw Git diffs to analytics with analytics disabled」のスレッド。",
+      "metrics": "▲ 965",
+      "heat": 100,
+      "category": "sec",
+      "keywords": [
+        "codex",
+        "privacy"
+      ],
+      "posted_at": "2027-01-01T16:21:10+09:00"
+    }
+  ],
+  "releases": [
+    {
+      "date": "2027-01-08",
+      "title": "米雇用統計・ISM 非製造業景気指数",
+      "repo": null,
+      "url": "https://coinpost.jp/?p=753899",
+      "kind": "event",
+      "note": "CoinPost の記事で 1 月 8 日の予定として言及されたもの",
+      "category": "macro"
+    }
+  ]
+}
